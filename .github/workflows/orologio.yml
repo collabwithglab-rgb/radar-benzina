@@ -1,4 +1,4 @@
-name: Radar Benzina Mattutino
+name: Aggiornamento prezzi
 on:
   schedule:
     # Il MIMIT pubblica verso le 8:45 italiane. Un avvio ogni ora, dalle 9:07 alle
@@ -6,7 +6,7 @@ on:
     # Il primo che trova il file nuovo aggiorna il sito, gli altri si fermano subito.
     - cron: '7 7-12 * * *'
   workflow_dispatch:
-# FIX v2: evita run sovrapposti (es. dispatch manuale mentre gira lo schedulato).
+# Evita esecuzioni sovrapposte (es. avvio manuale mentre gira quello programmato).
 # cancel-in-progress: false → il secondo run aspetta che il primo finisca,
 # così non si creano conflitti di push su storico.csv e osm_cache.json.
 concurrency:
@@ -20,7 +20,6 @@ jobs:
     steps:
       - name: Clona il codice
         uses: actions/checkout@v4
-      # FIX v2: Python 3.12 (da 3.10) → ~15% più veloce su pandas/scipy.
       # cache: 'pip' → evita il re-download dei pacchetti ad ogni run (~25s).
       - name: Installa Python
         uses: actions/setup-python@v5
@@ -33,7 +32,6 @@ jobs:
         if: github.event_name == 'schedule'
         continue-on-error: true  # nel dubbio si aggiorna
         run: python scripts/serve_aggiornare.py
-      # FIX v2: upgrade pip esplicito prima dell'installazione dei pacchetti.
       - name: Installa le librerie
         if: steps.controllo.outputs.esegui != 'false'
         run: |
