@@ -90,7 +90,7 @@ I test end-to-end del sito (`tests/e2e.js`) usano Playwright, si lanciano a mano
 
 1. Fai un fork del repository e abilita i workflow dalla scheda **Actions**.
 2. Importa il fork in [Vercel](https://vercel.com/). `vercel.json` indica già la cartella da pubblicare: non servono comandi di build né variabili d'ambiente.
-3. Avvia a mano il workflow **Radar Benzina Mattutino** per verificare che tutto funzioni. Poi parte da solo ogni giorno.
+3. Avvia a mano il workflow **Aggiornamento prezzi** per verificare che tutto funzioni. Poi parte da solo ogni giorno.
 
 Prima di pubblicarla, cambia questi valori:
 
