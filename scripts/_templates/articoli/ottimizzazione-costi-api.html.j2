@@ -1,0 +1,52 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+{% include '_partials/nota-newsletter.html.j2' %}
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>La trappola dei costi nascosti</h2>
+
+  <p>Nei precedenti articoli ti ho illustrato l'<a href="/articoli/architettura-serverless-zero-costi.html" class="xlink">architettura serverless basata su <code>GitHub Actions</code></a> e la <a href="/articoli/gestione-utenti-stateless.html" class="xlink">gestione utenti in modalità <code>stateless</code></a>. Ma avere un'infrastruttura gratuita non basta se le <code>API</code> che utilizzi hanno limiti severi o costi nascosti.</p>
+
+  <p>Molti progetti promettenti muoiono non appena ricevono un po' di traffico perché superano la quota gratuita delle <code>API</code> esterne. Mappe, geocoding, database e ricerca sono le aree dove i costi tendono a esplodere. Per <a href="/" class="xlink">Radar Benzina</a>, ho dovuto operare un <strong>bilanciamento chirurgico</strong>.</p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>La ricerca: locale anziché remota</h2>
+
+  <p>Di solito, quando un utente cerca un comune, il sito invia una richiesta a un backend (es. un database relazionale o un servizio come Algolia), che restituisce i risultati. Con migliaia di ricerche, il backend si satura o la quota API gratuita finisce.</p>
+
+  <p>La soluzione in Radar Benzina è scaricare l'intero set di dati della regione (un file <code>JSON</code> compatto) direttamente nel browser dell'utente al primo caricamento. La barra di ricerca esegue una <strong><a href="/?focus=1">ricerca istantanea</a> lato client</strong> usando <code>JavaScript</code>. Risultato? Ricerca iperveloce, zero chiamate al server, zero costi.</p>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Mappe gratuite e Geocoding in cache</h2>
+
+  <p>Le <code>API</code> di Google Maps o Mapbox offrono un buon tier gratuito, ma non è infinito. Per mantenere i costi strutturalmente a zero, il progetto usa le <strong>mappe di OpenStreetMap</strong> con <code>Leaflet.js</code>, entrambi open source. Chi preferisce lo stile CARTO può inserire nella mappa una propria chiave.</p>
+
+  <p>Per le coordinate (Geocoding), non chiedo a un'<code>API</code> le coordinate di ogni distributore a ogni richiesta. Sono già nei file del Ministero, che il <a href="/articoli/architettura-serverless-zero-costi.html" class="xlink"><code>cronjob</code> giornaliero</a> scarica. <a href="/#faq-osm" class="xlink">OpenStreetMap</a> serve solo a verificare che nelle posizioni in evidenza ci sia davvero un distributore: l'esito resta per 7 giorni nel file <code>osm_cache.json</code>, così le richieste esterne sono pochissime.</p>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Rate Limiting senza Database</h2>
+
+  <p>Se espongo un endpoint pubblico per l'iscrizione alla newsletter o per l'invio della email di conferma (usando le <code>API</code> Email di Google via SMTP in <code>Python</code>), cosa impedisce a un bot di esaurire la mia quota giornaliera di invii gratuiti di Gmail in 5 minuti?</p>
+  
+  <p>Ho implementato <code>Cloudflare Turnstile</code> (un CAPTCHA invisibile e gratuito) combinato con i limiti nativi delle <code>Vercel Serverless Functions</code>. Questo "scudo" respinge il traffico automatizzato prima ancora che tocchi la logica <code>Python</code> che gestisce le email.</p>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>Massimizzare il Free Tier</h2>
+
+  <p>Quando ho scritto questo articolo Radar Benzina era un repository privato (per tutelare rigorosamente la privacy delle email nel file <code>destinatari.txt</code>; oggi il codice è <a href="/#faq-open-source" class="xlink">pubblico</a>), ma sfruttava già appieno i tier gratuiti offerti dai provider moderni. <code>GitHub Actions</code> offre una generosa quota di minuti mensili gratuiti anche per i progetti privati, perfetti per i cronjob del progetto. <code>Vercel</code>, dal canto suo, fornisce banda abbondante per l'hosting statico sul piano Hobby. Combinando queste risorse ed eliminando la dipendenza da <code>API</code> a pagamento tramite il caching spinto lato client e nel repository stesso, Radar Benzina può scalare a migliaia di visite senza generare un solo centesimo di spesa.</p>
+
+  <div class="article-closing-cta">
+    <p>Nei prossimi articoli (che chiuderanno questa serie tecnica), ci concentreremo sull'ultimo pezzo del puzzle: la <strong><a href="/articoli/sicurezza-anti-bot.html" class="xlink">sicurezza anti-bot</a></strong> avanzata, essenziale quando si lavora senza il cuscino di protezione di infrastrutture premium. Resta sintonizzato! 🚀</p>
+  </div>
+</section>
+
+{% endblock %}

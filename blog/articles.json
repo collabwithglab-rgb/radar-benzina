@@ -1,0 +1,66 @@
+[
+  {
+    "id": "addio-newsletter",
+    "date": "2026-12-24",
+    "title": "Perché ho chiuso la newsletter (e aperto il codice)",
+    "excerpt": "Google ha limitato l'account da cui partivano le email, scambiandole per spam. Radar Benzina resta gratuito sul web, si installa come app e da oggi è open source.",
+    "url": "/articoli/addio-newsletter.html"
+  },
+  {
+    "id": "accessibilita-e-area-personale",
+    "date": "2026-05-25",
+    "title": "Accessibilità e Area Personale: Iper-personalizzazione Stateless a zero compromessi",
+    "excerpt": "Scopri come abbiamo trasformato l'Area Personale in un centro di comando inclusivo, accessibile e velocissimo, mantenendo un'architettura 100% stateless nel rispetto totale della tua privacy.",
+    "url": "/articoli/accessibilita-e-area-personale.html"
+  },
+  {
+    "id": "come-funziona-radarino",
+    "date": "2026-05-23",
+    "title": "Dietro le quinte di Radarino: NLP offline e UX Magica",
+    "excerpt": "Come abbiamo costruito un assistente virtuale velocissimo e context-aware che non ha bisogno di chiamate server, preservando privacy e performance.",
+    "url": "/articoli/come-funziona-radarino.html"
+  },
+  {
+    "id": "sicurezza-anti-bot",
+    "date": "2026-05-08",
+    "title": "Sicurezza anti-bot: CAPTCHA, rate limiting e protezione HMAC",
+    "excerpt": "Come difendere le risorse da abusi automatizzati e scanner email senza esporre dati utente e mantenendo un'infrastruttura serverless senza database.",
+    "url": "/articoli/sicurezza-anti-bot.html"
+  },
+  {
+    "id": "ottimizzazione-costi-api",
+    "date": "2026-05-08",
+    "title": "Ottimizzazione dei costi: Bilanciamento chirurgico di API e task",
+    "excerpt": "Come Radar Benzina gestisce migliaia di visite al mese scaricando mappe gratuite, eseguendo geocoding in cache e azzerando le chiamate API costose tramite ricerca lato client.",
+    "url": "/articoli/ottimizzazione-costi-api.html"
+  },
+  {
+    "id": "gestione-utenti-stateless",
+    "date": "2026-05-08",
+    "title": "Gestione utenti: Double opt-in stateless senza database",
+    "excerpt": "La sfida di implementare iscrizioni e disiscrizioni sicure alla newsletter garantendo l'integrità dei dati tramite firme crittografiche HMAC-SHA256, senza l'uso di un database.",
+    "url": "/articoli/gestione-utenti-stateless.html"
+  },
+  {
+    "id": "architettura-serverless-zero-costi",
+    "date": "2026-05-08",
+    "title": "Architettura Serverless: Pipeline su GitHub Actions, frontend su Vercel, zero costi",
+    "excerpt": "Scopri come ho costruito Radar Benzina senza database o server a pagamento, sfruttando l'efficienza chirurgica di GitHub Actions come cronjob e Vercel come Edge CDN.",
+    "url": "/articoli/architettura-serverless-zero-costi.html"
+  },
+  {
+    "id": "sfida-seo-radar-benzina",
+    "date": "2026-05-08",
+    "title": "La sfida tecnica dietro la SEO: farsi trovare a costo zero",
+    "excerpt": "Dal JSON-LD alla sitemap generata dinamicamente con Python: come ho ottimizzato Radar Benzina per i motori di ricerca mantenendo architettura serverless e costi a zero.",
+    "url": "/articoli/sfida-seo-radar-benzina.html"
+  },
+  {
+    "id": "perche-nato-progetto",
+    "date": "2026-05-07",
+    "title": "Perché è nato questo progetto",
+    "excerpt": "Il bisogno di monitorare i prezzi della benzina era reale, ma le alternative erano lente, piene di pubblicità e richiedevano un login obbligatorio. Così è nato Radar Benzina: da una semplice newsletter automatica a una piattaforma web completa.",
+    "url": "/articoli/perche-nato-progetto.html",
+    "pinned": true
+  }
+]

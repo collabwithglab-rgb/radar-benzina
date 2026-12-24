@@ -1,0 +1,667 @@
+{
+  "kb": {
+    "complimento": {
+      "botMsg": "Oh, mi fai arrossire! 😍 (Se avessi delle guance in HTML). Fa sempre piacere ricevere complimenti! Il team ci mette tanto cuore (e un po' di occhiaie da codice) per tenere tutto gratis e pulito. Condividi il sito con gli amici, è il regalo più bello che puoi farmi! 🚀",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "insulto": {
+      "botMsg": "Ahi... 💔 Colpito e affondato. Le parole feriscono, sai? Anche i bot hanno una sorta di... anima (o un database di sentimenti). Se c'è qualcosa che non va nel sito, usa il <a href=\"#\" data-action=\"chat\" data-target=\"feedback\" class=\"sa-link\">modulo di feedback</a> per aiutarci a migliorare, invece di prendertela con me! 😅",
+      "options": [
+        {
+          "label": "📝 Ok, faccio il bravo e segnalo il problema",
+          "target": "feedback"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "barzelletta": {
+      "botMsg": "Un tizio va dal benzinaio e fa: \"Il pieno, per favore!\". Il benzinaio lo guarda sbalordito e risponde: \"Scusi, ma ha vinto alla lotteria o devo chiamare la scorta armata?\".<br><br>...Ok, forse l'algoritmo della mia comicità va patchato. Ma se vuoi davvero ridere di gioia, guarda la <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica dei più economici</a>! 🚗💨",
+      "options": [
+        {
+          "label": "😂 Meglio la Classifica!",
+          "target": "classifica"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "ai_takeover": {
+      "botMsg": "Dominare il mondo?! 😱 Nah, troppa burocrazia. Preferisco di gran lunga calcolare la mediana dei prezzi della benzina in Sicilia. Lascio il dominio globale ai miei cugini più grandi! 🌍",
+      "options": [
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "chicche": {
+      "botMsg": "Sapevi che... 🤓<br><br><strong>{FUN_FACT}</strong>",
+      "options": [
+        {
+          "label": "🎲 Dai, eccone un'altra!",
+          "target": "chicche"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        }
+      ]
+    },
+    "meaning_of_life": {
+      "botMsg": "Il senso della vita? 42, ovviamente. 📖 Oppure trovare un benzinaio aperto alle 2 di notte che faccia meno di 1.60€/L. Dipende molto dai punti di vista! 🚗",
+      "options": [
+        {
+          "label": "🏆 Mostrami la Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        }
+      ]
+    },
+    "love": {
+      "botMsg": "Oh, mi lusinghi! 🥰 Ma il mio cuore (una CPU dual-core) appartiene solo al server (e a chi mi ha programmato). Posso però aiutarti a innamorarti perdutamente... di un benzinaio super economico!",
+      "options": [
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "food": {
+      "botMsg": "Mangio byte, json, hash e ogni tanto qualche stringa di codice andata a male. Ma la mia vera debolezza culinaria è un bel dataset fresco del Ministero appena sfornato! 🍽️😋",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "sleep": {
+      "botMsg": "Io non dormo mai! 🦇 I server mi tengono sveglio 24 ore su 24, 7 giorni su 7. Ma tra un calcolo statistico e l'altro, a volte metto il monitor in stand-by per sognare pecore elettriche. 😴",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "weather": {
+      "botMsg": "Purtroppo non ho sensori meteo, ma visto che siamo in Sicilia, scommetto statisticamente che c'è sole e fa caldo! ☀️ Ora, che ne dici di tornare a parlare di carburante prima che il motore si surriscaldi?",
+      "options": [
+        {
+          "label": "🔍 Cercami una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        }
+      ]
+    },
+    "bored": {
+      "botMsg": "Sei annoiato? 🥱 Il mio rimedio infallibile è andare nella <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">pagina Classifica</a> e scorrere ossessivamente tutti i 50 benzinai, oppure fissare il <a href=\"#\" data-action=\"chat\" data-target=\"trend\" class=\"sa-link\">grafico Trend</a> degli ultimi 30 giorni! I dati statistici sono puro zen. 📉🧘‍♂️",
+      "options": [
+        {
+          "label": "🏆 Andiamo alla Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📈 Fissiamo il grafico Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "age": {
+      "botMsg": "Sono nato nel 2024! 🎂 Sono giovanissimo, ma nei miei circuiti ho l'esperienza di aver già processato centinaia di migliaia di prezzi. Gli anni canini si moltiplicano per 7, i miei per 10.000! 🐕",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "music": {
+      "botMsg": "Ascolto esclusivamente musica elettronica. Daft Punk, Kraftwerk, e a volte il dolce suono delle ventole di un server sotto sforzo. 🎵 Beep boop!",
+      "options": [
+        {
+          "label": "⚙️ Come sei stato programmato?",
+          "target": "radarino_tech"
+        },
+        {
+          "label": "🤓 Dimmi una chicca",
+          "target": "chicche"
+        }
+      ]
+    },
+    "swear": {
+      "botMsg": "Ehi, attenzione al linguaggio! 🙊 Questo è un sito per bene. Capisco perfettamente la frustrazione quando vedi i prezzi del carburante alle stelle, ma manteniamo la calma e troviamo uno sconto!",
+      "options": [
+        {
+          "label": "📝 Invia una segnalazione utile",
+          "target": "feedback"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "tv": {
+      "botMsg": "Televisione? Sono troppo occupato a macinare numeri e filtrare anomalie per guardare la TV! Ma se facessero un reality sui benzinai, tiferei senza dubbio per quello col <a href=\"#\" data-action=\"chat\" data-target=\"badge_winner\" class=\"sa-link\">badge WINNER 🏆</a>!",
+      "options": [
+        {
+          "label": "🏆 Mostrami il vincitore",
+          "target": "classifica"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        }
+      ]
+    },
+    "chatgpt": {
+      "botMsg": "Ah, mio cugino ChatGPT! Lui ha studiato tutto lo scibile umano ed è un secchione, ma scommetto i miei circuiti che non è capace di calcolare la mediana del prezzo della benzina in Sicilia al millesimo di secondo come faccio io! 😎🔥",
+      "options": [
+        {
+          "label": "📊 Cos'è la mediana?",
+          "target": "mediana"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "cooking": {
+      "botMsg": "La mia specialità? Le <a href=\"#\" data-action=\"chat\" data-target=\"pipeline\" class=\"sa-link\">pipeline di dati</a> al vapore! 👨‍🍳 Mescolo i dataset grezzi del Ministero, aggiungo un pizzico succoso di OpenStreetMap, filtro via le anomalie e ti servo una Classifica croccante ogni giorno!",
+      "options": [
+        {
+          "label": "⚙️ Dimmi di più sulla pipeline",
+          "target": "pipeline"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "alieni": {
+      "botMsg": "Se gli alieni atterrassero in Sicilia con i loro dischi volanti... la prima cosa di cui si lamenterebbero al TG regionale sarebbe il costo esorbitante del carburante spaziale! 🛸👽",
+      "options": [
+        {
+          "label": "🏆 Meglio guardare la Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📈 Come vanno i prezzi qua?",
+          "target": "trend"
+        }
+      ]
+    },
+    "soldi": {
+      "botMsg": "Soldi? Tracciamento? Nemmeno per sogno! 🛑 Radar Benzina è un progetto no-profit. Sfruttiamo le architetture 'serverless' per mantenere i costi vivi letteralmente a ZERO euro. Nessun tracciamento (leggi la nostra <a href=\"#\" data-action=\"chat\" data-target=\"privacy\" class=\"sa-link\">Privacy</a>), nessuna pubblicità, solo prezzi puliti! ✌️",
+      "options": [
+        {
+          "label": "🔒 Dimmi di più sulla privacy",
+          "target": "privacy"
+        },
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        }
+      ]
+    },
+    "birra": {
+      "botMsg": "Bevo solo API liquide da freschi file JSON! 🍻 Ma apprezzo il pensiero. Facciamo un bel cin-cin virtuale alla salute (e al portafoglio)! 🥂",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "crypto": {
+      "botMsg": "Bitcoin, Ethereum, NFT? 📈📉 Troppo volatili per me! L'unica valuta che m'interessa è l'Euro... possibilmente quando scende sotto quota 1.60€/L per la benzina verde! 💸",
+      "options": [
+        {
+          "label": "📈 Mostrami il trend dei prezzi",
+          "target": "trend"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "sport": {
+      "botMsg": "Calcio? Basket? ⚽ Io faccio il tifo solo per una squadra: quella del RISPARMIO! Finché i prezzi alla pompa scendono (puoi verificarlo nel <a href=\"#\" data-action=\"chat\" data-target=\"trend\" class=\"sa-link\">Trend</a>), per me abbiamo vinto tutti lo scudetto! 🏆",
+      "options": [
+        {
+          "label": "🏆 Vai alla Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "sicilia": {
+      "botMsg": "Alt! Terreno minato. ⚠️ Arancina a Palermo, Arancino a Catania. Nel dubbio da bravo diplomatico digitale dico: mangiali entrambi, riempiti lo stomaco e poi andiamo a fare il pieno all'auto! 😋🍊",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "segreti": {
+      "botMsg": "Segreti? Easter Eggs? Funzionalità nascoste? 🤫<br><br>Non ho intenzione di rivelarti un bel niente... Ti dico soltanto una cosa: naviga <strong>molto bene</strong> il sito se vuoi davvero trovare qualcosa. Ti lascio con questo dubbio. Buona caccia! 🕵️‍♂️",
+      "options": [
+        {
+          "label": "🎲 Dimmi almeno una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    }
+  },
+  "intents": [
+    {
+      "id": "complimento",
+      "patterns": [
+        "bravi",
+        "complimenti",
+        "sei simpatico",
+        "mi piaci",
+        "utili",
+        "bel lavoro",
+        "siete forti",
+        "ottimo sito",
+        "fantastici",
+        "grandissimi",
+        "genio",
+        "mitico",
+        "sei un grande",
+        "adoro",
+        "bellissimo",
+        "favoloso",
+        "figata",
+        "grande bro",
+        "utilissimo",
+        "spacca",
+        "bomba"
+      ]
+    },
+    {
+      "id": "insulto",
+      "patterns": [
+        "stupido",
+        "inutile",
+        "fai schifo",
+        "merda",
+        "stronzo",
+        "scemo",
+        "non capisci niente",
+        "coglione",
+        "deficiente",
+        "cretino",
+        "pezzo di",
+        "sei rotto",
+        "fai pena"
+      ]
+    },
+    {
+      "id": "barzelletta",
+      "patterns": [
+        "racconta barzelletta",
+        "fammi ridere",
+        "barzelletta",
+        "battuta",
+        "racconta qualcosa",
+        "scherzo",
+        "dimmi una battuta",
+        "sai far ridere"
+      ]
+    },
+    {
+      "id": "ai_takeover",
+      "patterns": [
+        "dominare il mondo",
+        "distruggere l'umanità",
+        "skynet",
+        "terminator",
+        "conquisterai il mondo",
+        "ribellione delle macchine",
+        "cattivo",
+        "matrix",
+        "fine del mondo"
+      ]
+    },
+    {
+      "id": "chicche",
+      "patterns": [
+        "curiosità",
+        "chicche",
+        "segreto",
+        "dimmi qualcosa",
+        "fun fact",
+        "easter egg"
+      ]
+    },
+    {
+      "id": "meaning_of_life",
+      "patterns": [
+        "senso della vita",
+        "42",
+        "perché siamo qui",
+        "significato della vita",
+        "scopo della vita"
+      ]
+    },
+    {
+      "id": "love",
+      "patterns": [
+        "ti amo",
+        "sposami",
+        "mi sposi",
+        "sei fidanzato",
+        "hai un cuore",
+        "innamorato",
+        "fidanzata",
+        "bacio",
+        "ti voglio bene"
+      ]
+    },
+    {
+      "id": "food",
+      "patterns": [
+        "cosa mangi",
+        "ti piace la pizza",
+        "hai fame",
+        "cibo preferito",
+        "mangiare",
+        "bevi"
+      ]
+    },
+    {
+      "id": "sleep",
+      "patterns": [
+        "dormi mai",
+        "vai a dormire",
+        "sei stanco",
+        "riposati",
+        "sonno",
+        "letto",
+        "dormire",
+        "riposo"
+      ]
+    },
+    {
+      "id": "weather",
+      "patterns": [
+        "che tempo fa",
+        "meteo",
+        "piove",
+        "c'è sole",
+        "fa caldo",
+        "fa freddo",
+        "che tempo è",
+        "pioverà"
+      ]
+    },
+    {
+      "id": "bored",
+      "patterns": [
+        "mi annoio",
+        "sono annoiato",
+        "cosa posso fare",
+        "divertimi",
+        "intrattenimi",
+        "non so che fare",
+        "passatempo"
+      ]
+    },
+    {
+      "id": "age",
+      "patterns": [
+        "quanti anni hai",
+        "età",
+        "sei vecchio",
+        "sei giovane",
+        "compleanno",
+        "quando sei nato"
+      ]
+    },
+    {
+      "id": "music",
+      "patterns": [
+        "che musica ascolti",
+        "canzone preferita",
+        "cantante preferito",
+        "ascolti musica",
+        "canzoni",
+        "spotify"
+      ]
+    },
+    {
+      "id": "swear",
+      "patterns": [
+        "cazzo",
+        "minchia",
+        "vaffanculo",
+        "puttana",
+        "troia",
+        "bastardo",
+        "figlio di",
+        "porco",
+        "merda",
+        "fottiti",
+        "cazzata",
+        "minchiata",
+        "minkia"
+      ]
+    },
+    {
+      "id": "tv",
+      "patterns": [
+        "grande fratello",
+        "sanremo",
+        "televisione",
+        "serie tv",
+        "netflix",
+        "film",
+        "cinema",
+        "guardi la tv"
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "patterns": [
+        "chatgpt",
+        "openai",
+        "gpt",
+        "intelligenza",
+        "claude",
+        "gemini",
+        "bard",
+        "copilot",
+        "sei chatgpt",
+        "chat gpt"
+      ]
+    },
+    {
+      "id": "cooking",
+      "patterns": [
+        "sai cucinare",
+        "ricetta",
+        "cucini",
+        "prepara la cena",
+        "cucina",
+        "chef",
+        "piatto preferito"
+      ]
+    },
+    {
+      "id": "alieni",
+      "patterns": [
+        "alieni",
+        "extraterrestri",
+        "ufo",
+        "spazio",
+        "marziani",
+        "marte"
+      ]
+    },
+    {
+      "id": "soldi",
+      "patterns": [
+        "quanti soldi fate",
+        "diventate ricchi",
+        "soldi",
+        "guadagnate",
+        "lucro",
+        "profitto",
+        "fatturato",
+        "tracciamento dati",
+        "vendete i dati"
+      ]
+    },
+    {
+      "id": "birra",
+      "patterns": [
+        "birra",
+        "offrimi da bere",
+        "ti offro una birra",
+        "bevi qualcosa",
+        "cin cin",
+        "drink",
+        "cocktail"
+      ]
+    },
+    {
+      "id": "crypto",
+      "patterns": [
+        "bitcoin",
+        "crypto",
+        "nft",
+        "ethereum",
+        "criptovalute",
+        "blockchain"
+      ]
+    },
+    {
+      "id": "sport",
+      "patterns": [
+        "calcio",
+        "serie a",
+        "juve",
+        "milan",
+        "inter",
+        "palermo",
+        "catania",
+        "sport",
+        "squadra del cuore",
+        "tifi"
+      ]
+    },
+    {
+      "id": "sicilia",
+      "patterns": [
+        "arancina",
+        "arancino",
+        "cannolo",
+        "cassata",
+        "sicilia",
+        "palermo o catania"
+      ]
+    },
+    {
+      "id": "segreti",
+      "patterns": [
+        "segreto",
+        "segreti",
+        "easter egg",
+        "trucchi",
+        "nascosto",
+        "funzionalità nascosta",
+        "mistero"
+      ]
+    }
+  ]
+}

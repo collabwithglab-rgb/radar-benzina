@@ -1,0 +1,98 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+<script>
+/* I vecchi link di disiscrizione arrivano qui con email e token nell'URL: li togliamo subito. */
+if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+</script>
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>In breve</h2>
+
+  <p>Il report di <a href="/" class="xlink">Radar Benzina</a> via email <strong>non esiste più</strong>. Il sito invece resta esattamente dov'è: gratuito, senza pubblicità, senza account, con i prezzi aggiornati ogni giorno.</p>
+
+  <p>Se eri iscritto non devi fare nulla: non riceverai altre email. Per avere i prezzi sempre a portata di mano puoi <a href="/#faq-pwa" class="xlink">installare Radar Benzina come app</a> sul telefono o sul computer.</p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>Perché ho chiuso la newsletter</h2>
+
+  <p>Il motivo è molto meno poetico di quanto vorrei. Le email partivano da un <strong>normalissimo account Gmail</strong>: ogni mattina, in automatico, una per ogni iscritto. Era il modo più semplice per tenere tutto a costo zero, e da marzo ha fatto il suo dovere.</p>
+
+  <p>Il problema è che, visti da fuori, tanti messaggi quasi identici spediti ogni giorno somigliano parecchio allo spam. E infatti Google li ha <strong>segnalati come tali</strong> e ha <strong>limitato il mio account</strong>.</p>
+
+  <p>Potevo passare a un servizio di invio professionale, certo. Ma avrebbe voluto dire un altro pezzo da mantenere e, prima o poi, dei costi. Radar Benzina è nato <a href="/#faq-gratuito" class="xlink">gratuito al 100%</a> e così deve restare. L'email era <em>uno</em> dei modi per leggere dati che sul sito ci sono già tutti.</p>
+
+  <p>In nove mesi il sistema ha spedito <strong>oltre 5.000 email</strong>, tutte in automatico, senza che nessuno premesse un pulsante. Per rispetto della privacy non condivido statistiche su chi era iscritto. Ma c'era chi quella mail la apriva ogni mattina, e chiuderla <strong>mi dispiace davvero</strong>. D'ora in poi resta l'applicazione, e va bene così.</p>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Quanto lavoro c'è dietro</h2>
+
+  <p>Dietro Radar Benzina non c'è un'azienda: ci sono solo io, studente universitario e <strong>unico sviluppatore</strong>, con l'aiuto dell'intelligenza artificiale. Un po' dal Mac, un po' dal computer fisso. Prima di aprire il codice mi sono tolto la curiosità di fare due conti con la cronologia di GitHub:</p>
+
+  <ul>
+    <li><strong>tra le 200 e le 250 ore</strong> di lavoro, stimate dagli orari delle modifiche;</li>
+    <li><strong>63 giornate</strong> passate sul codice, quasi tutte tra marzo e maggio 2026;</li>
+    <li><strong>1.044 modifiche</strong> salvate, senza contare gli aggiornamenti automatici dei prezzi. Il record è di <strong>66 in un solo giorno</strong>, il 26 maggio;</li>
+    <li><strong>232 di queste fatte di notte</strong>, tra mezzanotte e le quattro. Più di una su cinque;</li>
+    <li><strong>circa 90.000 righe</strong> scritte, e più della metà poi cancellate o rifatte;</li>
+    <li><strong>centinaia di milioni di token</strong> di intelligenza artificiale: è una stima a spanne, perché a ogni richiesta l'AI rilegge anche il codice che c'è già.</li>
+  </ul>
+
+  <p>Tutto questo per rispondere a una domanda sola: <em>"dove costa meno la benzina oggi?"</em>. Messa così sembra una follia. Ma se anche una sola persona risparmia qualche euro al pieno, per me il valore è <strong>inestimabile</strong>.</p>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Com'era: una delle ultime email</h2>
+
+  <p>Radar Benzina è <a href="/articoli/perche-nato-progetto.html" class="xlink">nato proprio come newsletter</a>, molto prima di avere un sito. Mi sembrava giusto salutarla con una foto: questo è il report del 24 dicembre 2026.</p>
+
+  <figure class="article-figure">
+    <img src="/img/blog/ultima-newsletter.jpg" width="1280" height="4740" alt="Report email di Radar Benzina del 24 dicembre 2026: medie nazionali, grafico degli ultimi 30 giorni e Top 3 dei distributori più economici in Sicilia" class="article-img" style="max-height:none" loading="lazy">
+    <figcaption class="article-figcaption">La prima parte del report del 24 dicembre 2026: medie, andamento e Top 3 Sicilia. Sotto continuava con i prezzi comune per comune.</figcaption>
+  </figure>
+
+  <p>Tutto quello che vedi qui è ancora disponibile: le medie sono in <a href="/" class="xlink">homepage</a>, l'andamento nella pagina <a href="/trend.html" class="xlink">Trend</a>, i distributori più economici nella <a href="/classifica.html" class="xlink">Classifica</a>.</p>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>Al posto dell'email: l'app</h2>
+
+  <p>Radar Benzina si può installare come una vera app, <strong>senza passare dallo store</strong>. Si apre a schermo intero, ha la sua icona e si aggiorna da sola:</p>
+
+  <ul>
+    <li><strong>iPhone e iPad:</strong> apri il sito con Safari, tocca Condividi e poi «Aggiungi a schermata Home».</li>
+    <li><strong>Android:</strong> apri il sito con Chrome, tocca il menu con i tre puntini e poi «Installa app».</li>
+    <li><strong>Mac:</strong> con Safari scegli File e poi «Aggiungi al Dock»; con Chrome o Edge clicca l'icona Installa nella barra dell'indirizzo.</li>
+    <li><strong>Windows:</strong> con Chrome o Edge clicca l'icona Installa nella barra dell'indirizzo.</li>
+  </ul>
+
+  <p>Trovi la <a href="/#faq-pwa" class="xlink">guida passo per passo</a> nelle domande frequenti.</p>
+</section>
+
+<!-- SEZIONE 6 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">06</span>Il progetto diventa open source</h2>
+
+  <p>C'è anche una buona notizia. Il codice di Radar Benzina era privato soprattutto per proteggere gli indirizzi degli iscritti. Senza newsletter quel motivo non c'è più, quindi <strong>ho aperto tutto</strong>: da oggi chiunque può leggere come vengono calcolati i prezzi, controllare che i conti tornino, proporre miglioramenti o creare la propria versione.</p>
+
+  <p>Il codice è su <a href="https://github.com/collabwithglab-rgb/radar-benzina" class="xlink" target="_blank" rel="noopener">GitHub</a>, con licenza MIT. Gli indirizzi email degli iscritti <strong>non</strong> fanno parte del codice pubblicato.</p>
+</section>
+
+<!-- SEZIONE 7 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">07</span>E il mio indirizzo email?</h2>
+
+  <p>Non viene più usato per nessun invio e il sito non raccoglie più indirizzi. Per qualsiasi richiesta sui tuoi dati, compresa la cancellazione, scrivi a <a href="mailto:collab.with.glab@gmail.com" class="xlink">collab.with.glab@gmail.com</a>. I dettagli sono nella pagina <a href="/legale.html" class="xlink">Privacy</a>.</p>
+
+  <div class="article-closing-cta">
+    <p>A chi ha aperto quella mail ogni mattina: <strong>grazie davvero</strong>. È da lì che è partito tutto. Radar Benzina continua, ti aspetto sul <a href="/">sito</a>! 🚀</p>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,777 @@
+{
+  "kb": {
+    "start": {
+      "botMsg": "{GREETING}! 👋 Sono <strong>Radarino</strong>, l'anima (e i circuiti) di Radar Benzina. Analizzo decine di migliaia di dati ogni giorno per farti risparmiare sul pieno! 🚗💨<br><br>Sei pronto a partire? Puoi esplorare la <a href=\"/\" class=\"sa-link\" target=\"_blank\">Mappa</a>, guardare la <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica</a>, o chiedere a me.<br><br>Come posso esserti utile oggi?",
+      "options": [
+        {
+          "label": "📊 Come funziona?",
+          "target": "come_funziona"
+        },
+        {
+          "label": "🔍 Trova stazioni",
+          "target": "ricerca"
+        },
+        {
+          "label": "🏆 La Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📱 Installa l'app",
+          "target": "pwa"
+        }
+      ]
+    },
+    "frustrazione": {
+      "botMsg": "Ehi, percepisco che qualcosa non sta andando per il verso giusto! 😥 Fai un respiro profondo. Sono solo un piccolo bot, ma sono qui apposta per aiutarti a risolvere il problema nel modo più veloce possibile. Cosa ti sta facendo arrabbiare?",
+      "options": [
+        {
+          "label": "🚨 Voglio segnalare un problema",
+          "target": "feedback"
+        },
+        {
+          "label": "🧭 Dammi una Roadmap del sito",
+          "target": "roadmap"
+        },
+        {
+          "label": "🏠 Ricominciamo da capo",
+          "target": "start"
+        }
+      ]
+    },
+    "roadmap": {
+      "botMsg": "Ti serve una bussola? 🧭 Ecco le mie mini-roadmap per orientarti! Quale sezione del sito vuoi esplorare?",
+      "options": [
+        {
+          "label": "🏠 Roadmap Mappa/Home",
+          "target": "roadmap_home"
+        },
+        {
+          "label": "🏆 Roadmap Classifica",
+          "target": "roadmap_classifica"
+        },
+        {
+          "label": "📈 Roadmap Trend",
+          "target": "roadmap_trend"
+        },
+        {
+          "label": "🦮 Roadmap Area Personale",
+          "target": "roadmap_default"
+        }
+      ]
+    },
+    "roadmap_home": {
+      "botMsg": "<strong>Roadmap Mappa/Home Page:</strong><br>1️⃣ Cerca la tua città o brand nella barra di ricerca della <a href=\"/\" class=\"sa-link\" target=\"_blank\">Home Page</a>.<br>2️⃣ Usa il pulsante GPS 📍 per trovare sùbito le pompe vicine a te.<br>3️⃣ Clicca sul pulsante <a href=\"/#ricerca\" class=\"sa-link\">Filtri</a> per nascondere velocemente i distributori troppo cari.<br>4️⃣ Clicca sull'icona 👁️ per attivare la magica <a href=\"#\" data-action=\"chat\" data-target=\"focusmode\" class=\"sa-link\">Focus Mode</a> (mappa a tutto schermo).",
+      "options": [
+        {
+          "label": "🔍 Insegnami a cercare",
+          "target": "ricerca"
+        },
+        {
+          "label": "🗺️ Spiegami i pin sulla Mappa",
+          "target": "mappa"
+        },
+        {
+          "label": "🔙 Torna alle roadmap",
+          "target": "roadmap"
+        }
+      ]
+    },
+    "roadmap_classifica": {
+      "botMsg": "<strong>Roadmap Classifica:</strong><br>1️⃣ Nella pagina <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica</a> trovi il Podio Top 3 della Sicilia e le Top 3 per Comune.<br>2️⃣ Il più economico del podio riceve il badge dorato 🏆 <a href=\"#\" data-action=\"chat\" data-target=\"badge_winner\" class=\"sa-link\">Winner</a>.<br>3️⃣ Usa l'interruttore <strong>Solo affidabili</strong> in alto per nascondere i prezzi marcati come incerti.",
+      "options": [
+        {
+          "label": "🏆 Come si entra in classifica?",
+          "target": "classifica"
+        },
+        {
+          "label": "🔙 Torna alle roadmap",
+          "target": "roadmap"
+        }
+      ]
+    },
+    "roadmap_trend": {
+      "botMsg": "<strong>Roadmap Grafico Trend:</strong><br>1️⃣ La pagina <a href=\"/trend.html\" class=\"sa-link\" target=\"_blank\">Trend</a> mostra l'andamento del prezzo <a href=\"#\" data-action=\"chat\" data-target=\"mediana\" class=\"sa-link\">Mediano</a> regionale degli ultimi 90 giorni.<br>2️⃣ È uno strumento perfetto per capire a colpo d'occhio se conviene fare il pieno oggi o aspettare domani!",
+      "options": [
+        {
+          "label": "⚖️ Cos'è il prezzo Mediano?",
+          "target": "mediana"
+        },
+        {
+          "label": "🔙 Torna alle roadmap",
+          "target": "roadmap"
+        }
+      ]
+    },
+    "roadmap_default": {
+      "botMsg": "<strong>Roadmap Area Personale:</strong><br>1️⃣ Cliccando su <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a> nel menu potrai impostare la tua città di default e il carburante preferito (Benzina o Gasolio).<br>2️⃣ Sempre in quella pagina, puoi cambiare l'aspetto del sito (es. <a href=\"#\" data-action=\"chat\" data-target=\"temascuro\" class=\"sa-link\">Tema Scuro</a>) e usare le funzioni per l'accessibilità visiva.",
+      "options": [
+        {
+          "label": "🦮 Portami all'Area Personale",
+          "target": "accessibilita"
+        },
+        {
+          "label": "🔙 Torna alle roadmap",
+          "target": "roadmap"
+        }
+      ]
+    },
+    "greeting": {
+      "botMsg": "Ehilà! 👋 Che piacere vederti. Sono il tuo <strong>smistatore di fiducia</strong> per tutto ciò che riguarda Radar Benzina. Che missione abbiamo oggi? Ricorda che puoi sempre saltare alla <a href=\"/\" class=\"sa-link\" target=\"_blank\">Home/Mappa</a> o sbirciare la <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica Regionale</a>.",
+      "options": [
+        {
+          "label": "📊 Come funziona?",
+          "target": "come_funziona"
+        },
+        {
+          "label": "📍 Usa GPS",
+          "target": "gps"
+        },
+        {
+          "label": "⚙️ Come sei stato creato?",
+          "target": "radarino_tech"
+        }
+      ]
+    },
+    "identity": {
+      "botMsg": "Io sono <strong>Radarino</strong> 🤖! Tranquillo, non sono un'IA ribelle pronta a dominare il mondo. Sono un infallibile <strong>smistatore di informazioni</strong>, conosco a memoria ogni angolo di questo sito e sono qui per guidarti! ✨",
+      "options": [
+        {
+          "label": "👨‍💻 Chi ti ha creato?",
+          "target": "creatore"
+        },
+        {
+          "label": "⚙️ Come funzioni tecnicamente?",
+          "target": "radarino_tech"
+        },
+        {
+          "label": "🛑 Quali sono i tuoi limiti?",
+          "target": "radarino_limiti"
+        }
+      ]
+    },
+    "creatore": {
+      "botMsg": "Il mio 'papà' digitale è <strong>Giuseppe Pappalardo</strong> (classe 2004)! 👨‍💻 Sono stato sviluppato nel suo tempo libero tra un esame universitario e l'altro per risolvere un problema semplice: trovare benzina a poco prezzo in Sicilia senza app lente e piene di pubblicità. 🛑",
+      "options": [
+        {
+          "label": "🎬 Scopri i retroscena (La Vera Storia)",
+          "target": "la_vera_storia"
+        },
+        {
+          "label": "💻 Siete Open Source?",
+          "target": "opensource"
+        },
+        {
+          "label": "🤝 Come posso aiutarvi?",
+          "target": "condividere"
+        }
+      ]
+    },
+    "scopo": {
+      "botMsg": "Radar Benzina è nato per un bisogno semplice: avere uno strumento veloce, pulito e senza <strong>login obbligatori</strong> per risparmiare sul pieno in Sicilia. Niente distrazioni, solo dati nudi e crudi aggiornati ogni giorno. ⛽",
+      "options": [
+        {
+          "label": "🎬 Perché Peppe l'ha fatto? (I retroscena)",
+          "target": "la_vera_storia"
+        },
+        {
+          "label": "💰 Perché è tutto gratis?",
+          "target": "costi"
+        },
+        {
+          "label": "🤝 Come posso aiutarvi?",
+          "target": "condividere"
+        }
+      ]
+    },
+    "la_vera_storia": {
+      "botMsg": "Ti svelo un segreto: Radar Benzina non è nato per fare soldi, ma come una <strong>sfida personale estrema</strong>. 🚀<br><br>Giuseppe ha sputato sangue per <strong>oltre 3 mesi e mezzo</strong> per costruire l'architettura perfetta. Ha affrontato mille problemi, spinto <strong>più di 870 commit su GitHub</strong> e rilasciato <strong>130+ versioni interne</strong> prima della <strong>1.0</strong> pubblica. Il suo vero obiettivo? Fare <strong>Networking</strong>, conoscere altre menti curiose e dimostrare sul campo le sue competenze.<br><br>Se apprezzi questa follia tecnica, il modo migliore per dare senso a tutto questo codice è <a href=\"#\" data-action=\"chat\" data-target=\"pwa\" class=\"sa-link\">installare l'app</a> e usarla ogni giorno, <a href=\"#\" data-action=\"chat\" data-target=\"condividere\" class=\"sa-link\">condividerla con gli amici</a> oppure curiosare nel <a href=\"https://github.com/collabwithglab-rgb/radar-benzina\" class=\"sa-link\" target=\"_blank\">codice, ora aperto a tutti</a>! 🔥",
+      "options": [
+        {
+          "label": "📱 Installo l'app! (Gratis)",
+          "target": "pwa"
+        },
+        {
+          "label": "📲 Condividi il sito",
+          "target": "condividere"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "condividere": {
+      "botMsg": "Il passaparola è la nostra benzina! ⛽ (Scusa la battuta).<br>Il regalo più grande che puoi farci è girare il sito ai tuoi amici o parenti su WhatsApp: <br><br>👉 <a href=\"#\" data-action=\"share\" class=\"sa-link\">📲 Condividi con un amico (Clicca qui)</a><br><br>E già che ci sei, <a href=\"#\" data-action=\"chat\" data-target=\"pwa\" class=\"sa-link\">installa l'app</a> per avere i prezzi sempre a portata di tap. Mastichi un po' di codice? <a href=\"#\" data-action=\"chat\" data-target=\"contribuire\" class=\"sa-link\">Puoi darci una mano su GitHub</a>!",
+      "options": [
+        {
+          "label": "👏 Siete dei grandi!",
+          "target": "complimento"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "thanks": {
+      "botMsg": "{TRANSITION}È una gioia per i miei transistor esserti stato utile! ✨ C'è qualche altro mistero che vuoi svelare o sei pronto a partire?",
+      "options": [
+        {
+          "label": "👋 Sono a posto, grazie!",
+          "target": "goodbye"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "goodbye": {
+      "botMsg": "Roger! 🫡 Vado a rimettermi in standby. Guida con prudenza, occhio agli autovelox e... ricordati di fare il pieno dove conviene! 🚗💨 A presto!",
+      "options": [
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "help": {
+      "botMsg": "Allarme rosso rientrato! 🚨 Sono qui apposta per salvarti. Posso farti da cicerone tra i meandri del sito, spiegarti come usare la <a href=\"/\" class=\"sa-link\" target=\"_blank\">Mappa interattiva</a>, leggere la <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica</a> o aiutarti con problemi tecnici. Qual è l'obiettivo?",
+      "options": [
+        {
+          "label": "🧭 Dammi una Roadmap del sito",
+          "target": "roadmap"
+        },
+        {
+          "label": "🔍 Aiutami con la ricerca",
+          "target": "ricerca"
+        },
+        {
+          "label": "🏷️ Non capisco i badge",
+          "target": "legenda"
+        },
+        {
+          "label": "📝 Ho un problema tecnico",
+          "target": "feedback"
+        }
+      ]
+    },
+    "contatti": {
+      "botMsg": "Se hai bisogno di parlarci direttamente, puoi scriverci un'email all'indirizzo <strong><a href=\"mailto:collab.with.glab@gmail.com\" style=\"color:inherit\">collab.with.glab@gmail.com</a></strong>. Ti risponderemo il prima possibile! 📧",
+      "options": [
+        {
+          "label": "📝 Apri modulo segnalazione",
+          "target": "feedback"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "bentornato": {
+      "botMsg": "Bentornato! 🤖 Spero che il link ti sia stato utile. Hai trovato quello che cercavi o esploriamo un altro argomento?",
+      "options": [
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "feedback": {
+      "botMsg": "Adoriamo i feedback! Che sia un suggerimento geniale o una segnalazione di bug, scrivici un'email a <strong><a href=\"mailto:collab.with.glab@gmail.com\" style=\"color:inherit\">collab.with.glab@gmail.com</a></strong>. Leggiamo tutto, promesso! 🙏",
+      "action": "show_tally",
+      "options": [
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "lentezza_performance": {
+      "botMsg": "Il sito ti sembra lento, si blocca o fa scaldare troppo il telefono? 🥵 Nessun problema! Radar Benzina ha delle potentissime funzioni di ottimizzazione estreme. Vai nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a> e cerca la sezione <strong>🚀 Performance e Ottimizzazione</strong>. Attivando 'Sfondo Semplice' e 'Font di Sistema' il sito diventerà letteralmente un razzo a costo zero per la batteria!",
+      "options": [
+        {
+          "label": "🦮 Portami all'Area Personale",
+          "target": "roadmap_default"
+        },
+        {
+          "label": "📝 Segnala un altro problema",
+          "target": "feedback"
+        }
+      ]
+    },
+    "unknown": {
+      "botMsg": "Ehm... mi hai beccato in castagna! 🌰 I miei circuiti logici non hanno trovato una risposta esatta per questa domanda. Prova a usare parole diverse, oppure naviga tu stesso verso la <a href=\"/\" class=\"sa-link\" target=\"_blank\">Home Page</a> o scegli una scorciatoia qui sotto! 👇",
+      "options": [
+        {
+          "label": "🧭 Dammi una Roadmap",
+          "target": "roadmap"
+        },
+        {
+          "label": "🤓 Sapevi che... (Chicca)",
+          "target": "chicche"
+        },
+        {
+          "label": "📊 Come funziona il sito?",
+          "target": "come_funziona"
+        },
+        {
+          "label": "📝 Segnala un problema",
+          "target": "feedback"
+        }
+      ]
+    },
+    "escalation": {
+      "botMsg": "Mi dispiace non essere riuscito ad aiutarti in modo automatico. 😔 Ti invito a contattare il team umano inviando un'email a <strong><a href=\"mailto:collab.with.glab@gmail.com\" style=\"color:inherit\">collab.with.glab@gmail.com</a></strong>.",
+      "action": "show_tally",
+      "options": [
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        }
+      ]
+    },
+    "radarino_tech": {
+      "botMsg": "Il mio oscuro segreto? 🤫 Non sono una costosa Intelligenza Artificiale (non consumo centinaia di litri d'acqua per rispondere). Sono un leggerissimo e geniale algoritmo NLP offline scritto in puro JavaScript!<br><br>👉 <a href=\"/articoli/come-funziona-radarino.html\" class=\"sa-link\" target=\"_blank\">Leggi \"Dietro le quinte di Radarino\" sul Blog</a>",
+      "options": [
+        {
+          "label": "⚙️ Cos'è la Pipeline dati?",
+          "target": "pipeline"
+        },
+        {
+          "label": "💻 Guarda il codice (Open Source)",
+          "target": "opensource"
+        },
+        {
+          "label": "🛑 Quali sono i tuoi limiti?",
+          "target": "radarino_limiti"
+        }
+      ]
+    },
+    "radarino_limiti": {
+      "botMsg": "Essendo un bot super veloce e orientato alla privacy, <strong>non navigo su internet</strong>, non traccio i tuoi dati e... <strong>non ho i prezzi in tempo reale</strong>! ⏳<br><br>Il mio cervello viene aggiornato con tutti i prezzi siciliani una sola volta al giorno, estraendo i dati ufficiali e scartando le anomalie.",
+      "options": [
+        {
+          "label": "🕒 Dimmi di più sull'aggiornamento",
+          "target": "aggiornamento"
+        },
+        {
+          "label": "🔒 Dimmi di più sulla Privacy",
+          "target": "privacy"
+        }
+      ]
+    },
+    "login_account": {
+      "botMsg": "Niente account, niente password da ricordare! 🎉 Abbiamo scelto di mantenere Radar Benzina aperto e libero per tutti. Puoi usare tutte le funzioni, inclusi i 'Preferiti' e la ricerca GPS, senza doverti mai registrare. Meno burocrazia, più risparmio!<br><br>👉 <a href=\"/#faq-privacy\" class=\"sa-link\">Leggi la nostra rigorosa policy sulla Privacy e Zero Cookie</a>",
+      "options": [
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        }
+      ]
+    },
+    "gestore_update": {
+      "botMsg": "Sei un gestore di un distributore? Ciao e benvenuto! 👋 Noi scarichiamo i dati dei prezzi esclusivamente dal portale ufficiale del Ministero (Osservaprezzi). Per far comparire la tua pompa o aggiornare il prezzo su Radar Benzina, ti basta aggiornarlo regolarmente sul portale governativo: noi lo acquisiremo automaticamente la mattina successiva! 📊",
+      "options": [
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "fuori_sicilia": {
+      "botMsg": "Attualmente il nostro radar è sintonizzato solo sulla bellissima Sicilia! 🍋 Focalizzandoci esclusivamente sull'isola riusciamo a mantenere il sito super veloce e le classifiche ultra precise. Chissà, magari in futuro attraverseremo lo Stretto! ⛴️",
+      "options": [
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "costo_live": {
+      "botMsg": "Non posso dirti un prezzo preciso qui nella chat perché i dati cambiano, ma posso portarti dove serve! 🚀 Usa la <a href='/' class='sa-link' target='_blank'>Barra di ricerca nella Home</a> per cercare la tua città, oppure sbircia la <a href='/classifica.html' class='sa-link' target='_blank'>Classifica Regionale</a> per trovare i migliori distributori della tua zona.",
+      "options": [
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "perche_sicilia": {
+      "botMsg": "Perché Radar Benzina funziona solo in Sicilia? Semplice: Peppe (il creatore) è siciliano doc e studia Economia Aziendale all'UniCT di Catania. 🌋<br><br>Ha creato questo strumento per risolvere un problema concreto sul suo territorio. Non ci sono piani per espandersi nel resto d'Italia: Radar Benzina è nato qui e rimarrà un'esclusiva orgogliosamente siciliana! 🍋",
+      "options": [
+        {
+          "label": "🎬 La Vera Storia del progetto",
+          "target": "la_vera_storia"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    }
+  },
+  "intents": [
+    {
+      "id": "frustrazione",
+      "patterns": [
+        "arrabbiato",
+        "incazzato",
+        "che palle",
+        "fa schifo",
+        "deluso",
+        "confuso",
+        "nervoso",
+        "non funziona niente",
+        "mi sono perso",
+        "sono stanco",
+        "non ci riesco",
+        "pessimo",
+        "terribile"
+      ]
+    },
+    {
+      "id": "roadmap",
+      "patterns": [
+        "roadmap",
+        "guida della pagina",
+        "come funziona questa pagina",
+        "orientami",
+        "cosa posso fare qui",
+        "aiutami a navigare",
+        "panoramica",
+        "menu",
+        "mappa del sito"
+      ]
+    },
+    {
+      "id": "greeting",
+      "patterns": [
+        "ciao",
+        "ehi",
+        "hey",
+        "salve",
+        "buongiorno",
+        "buonasera",
+        "buonanotte",
+        "ola",
+        "buondì",
+        "hello",
+        "we",
+        "bella",
+        "yo",
+        "ue",
+        "buongiornissimo",
+        "nuovo",
+        "sono nuovo",
+        "ciao radarino",
+        "hey radarino"
+      ]
+    },
+    {
+      "id": "identity",
+      "patterns": [
+        "chi sei",
+        "come ti chiami",
+        "sei umano",
+        "sei un bot",
+        "sei un robot",
+        "intelligenza",
+        "intelligenza artificiale",
+        "il tuo nome",
+        "chi sei tu",
+        "radarino",
+        "cosa sei",
+        "presentati",
+        "parlami di te",
+        "di cosa ti occupi"
+      ]
+    },
+    {
+      "id": "creatore",
+      "patterns": [
+        "chi ha creato",
+        "giuseppe pappalardo",
+        "chi è giuseppe",
+        "creatore",
+        "autore",
+        "sviluppatore",
+        "fondatore",
+        "ideatore",
+        "chi ti ha fatto",
+        "chi è il tuo capo",
+        "chi comanda",
+        "di chi è il sito",
+        "università",
+        "studi",
+        "facoltà",
+        "anni"
+      ]
+    },
+    {
+      "id": "thanks",
+      "patterns": [
+        "grazie",
+        "perfetto",
+        "ottimo",
+        "fantastico",
+        "bravo",
+        "gentile",
+        "ok",
+        "va bene",
+        "capito",
+        "chiaro",
+        "grazie mille",
+        "utilissimo",
+        "top",
+        "grandioso",
+        "wow",
+        "grazie radarino",
+        "tnx",
+        "thx",
+        "figata",
+        "grande bro",
+        "utilissimo"
+      ]
+    },
+    {
+      "id": "condividere",
+      "patterns": [
+        "condividi",
+        "condividere",
+        "amici",
+        "passaparola",
+        "girare il link",
+        "farti conoscere",
+        "aiutarti",
+        "supportare",
+        "come posso aiutarvi",
+        "condivido",
+        "mando agli amici"
+      ]
+    },
+    {
+      "id": "scopo",
+      "patterns": [
+        "perché è nato",
+        "scopo del progetto",
+        "motivo",
+        "perché l'hai fatto",
+        "storia",
+        "come è nato",
+        "perché l'ha creato",
+        "obiettivi",
+        "perchè esiste"
+      ]
+    },
+    {
+      "id": "help",
+      "patterns": [
+        "aiuto",
+        "non so",
+        "spiega",
+        "come si fa",
+        "come si usa",
+        "cosa posso fare",
+        "non capisco",
+        "mi aiuti",
+        "sos",
+        "help",
+        "ho bisogno di aiuto",
+        "sono perso",
+        "guidami"
+      ]
+    },
+    {
+      "id": "contatti",
+      "patterns": [
+        "contatti",
+        "email contatto",
+        "scrivervi",
+        "supporto email",
+        "scrivere",
+        "mail",
+        "e-mail",
+        "indirizzo email",
+        "contattarvi",
+        "parlare con voi"
+      ]
+    },
+    {
+      "id": "feedback",
+      "patterns": [
+        "bug",
+        "problema",
+        "segnala",
+        "segnalazione",
+        "ticket",
+        "umano",
+        "persona",
+        "amministratore",
+        "non funziona",
+        "rotto",
+        "errore sito",
+        "prezzi sbagliati",
+        "distributore chiuso",
+        "errore mappa",
+        "segnalare",
+        "modulo"
+      ]
+    },
+    {
+      "id": "lentezza_performance",
+      "patterns": [
+        "lento",
+        "lentissimo",
+        "telefono caldo",
+        "surriscalda",
+        "scatta",
+        "lag",
+        "lagga",
+        "pesante",
+        "carica piano",
+        "scarica batteria",
+        "consuma batteria",
+        "lentezza",
+        "telefono brucia",
+        "si blocca",
+        "bloccato"
+      ]
+    },
+    {
+      "id": "radarino_tech",
+      "patterns": [
+        "come sei fatto",
+        "linguaggio di programmazione",
+        "javascript",
+        "algoritmo del bot",
+        "come capisci",
+        "il tuo cervello",
+        "sei un ai vera",
+        "come funzioni tu",
+        "come ragioni",
+        "come sei stato programmato"
+      ]
+    },
+    {
+      "id": "radarino_limiti",
+      "patterns": [
+        "cosa non sai fare",
+        "quali sono i tuoi limiti",
+        "i tuoi difetti",
+        "sei in tempo reale",
+        "rispondi a tutto",
+        "sai tutto",
+        "aggiornato in tempo reale",
+        "prezzi in tempo reale"
+      ]
+    },
+    {
+      "id": "login_account",
+      "patterns": [
+        "login",
+        "account",
+        "registrazione",
+        "password",
+        "registrami",
+        "registrandosi",
+        "password",
+        "creare account",
+        "accedere"
+      ]
+    },
+    {
+      "id": "gestore_update",
+      "patterns": [
+        "sono un gestore",
+        "gestore",
+        "benzinaio",
+        "aggiornare il prezzo",
+        "inserire la mia pompa",
+        "aggiungere distributore",
+        "la mia stazione non c'è"
+      ]
+    },
+    {
+      "id": "fuori_sicilia",
+      "patterns": [
+        "roma",
+        "milano",
+        "calabria",
+        "fuori sicilia",
+        "altre regioni",
+        "tutta italia",
+        "nazionale",
+        "napoli",
+        "nord italia"
+      ]
+    },
+    {
+      "id": "costo_live",
+      "patterns": [
+        "quanto costa a",
+        "il più economico a",
+        "prezzo a",
+        "dimmi il prezzo a",
+        "quanto sta la benzina a",
+        "dove costa meno a"
+      ]
+    },
+    {
+      "id": "perche_sicilia",
+      "patterns": [
+        "solo sicilia",
+        "perche sicilia",
+        "perché sicilia",
+        "tutta italia",
+        "resto d'italia",
+        "espandersi",
+        "altre regioni",
+        "unict",
+        "catania",
+        "università di catania"
+      ]
+    }
+  ]
+}

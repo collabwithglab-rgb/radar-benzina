@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+
+# Claude Code local settings
+.claude/
+.superpowers/
+.agents/
+
+# Environment / secrets
+.env
+.env.*
+
+# Dati personali (vecchia lista iscritti newsletter): mai nel repo
+destinatari.txt
+
+# Logs
+logs/
+*.log
+
+# Cache locale CSV MIMIT
+cache_mimit/
+.DS_Store
+
+# Test E2E (Playwright)
+tests/node_modules/
+tests/package-lock.json
+tests/package.json
+
+# Graphify local knowledge graph
+graphify-out/

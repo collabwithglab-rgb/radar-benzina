@@ -1,0 +1,32 @@
+{
+  "province_sicilia": [
+    "AG", "CL", "CT", "EN", "ME", "PA", "RG", "SR", "TP"
+  ],
+  "zone_interesse": [
+    "Belpasso",
+    "Catania",
+    "Gravina di Catania",
+    "Mascalucia",
+    "Misterbianco",
+    "Paternò",
+    "Ragalna"
+  ],
+  "range_prezzi": {
+    "benzina": [1.20, 2.60],
+    "gasolio": [1.20, 2.60]
+  },
+  "regole_fallback": {
+    "Paternò": {
+      "metodo": "radice",
+      "chiave": "PATERN"
+    },
+    "Piano Tavola": {
+      "metodo": "ignora_spazi",
+      "chiave": "PIANOTAVOLA"
+    },
+    "San Pietro Clarenza": {
+      "metodo": "radice",
+      "chiave": "CLARENZA"
+    }
+  }
+}

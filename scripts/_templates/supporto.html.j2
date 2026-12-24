@@ -1,0 +1,67 @@
+{% extends "_base.html.j2" %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ bp }}/css/support_assistant.css?v={{ asset_v }}">
+{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:100px">
+  <a href="/" class="back-link sa-hide-on-focus">&#8592; Torna alla home</a>
+</div>
+
+<section class="section" style="padding-top:48px;padding-bottom:96px">
+  <div class="container" style="max-width:520px;margin:0 auto;text-align:center">
+    <div class="sa-hide-on-focus" style="font-size:48px;margin-bottom:18px;line-height:1">&#128075;</div>
+    <div class="section-tag sa-hide-on-focus" style="display:inline-block;margin-bottom:14px">Supporto</div>
+    <h1 class="page-title sa-hide-on-focus" style="margin-bottom:12px;font-size:clamp(26px,5vw,40px)">Assistente Radar Benzina</h1>
+    <p class="page-subtitle sa-hide-on-focus" style="margin-bottom:40px;max-width:420px;margin-left:auto;margin-right:auto">
+      Scegli una delle domande per trovare subito la risposta, oppure invia una segnalazione al team.
+    </p>
+
+    <!-- ASSISTANT CHAT -->
+    <div class="sa-container" id="saContainer" role="region" aria-label="Radarino Supporto">
+      <div class="sa-ambient-glow" aria-hidden="true"></div>
+      <div class="sa-header">
+        <div class="sa-avatar" aria-hidden="true">🤖</div>
+        <div class="sa-header-info">
+          <h3 class="sa-title">Radarino</h3>
+          <span class="sa-subtitle"><span class="sa-status-dot"></span> Online</span>
+        </div>
+        <div class="sa-header-actions">
+          <button id="saResetBtn" class="sa-action-btn" aria-label="Azzera chat" title="Azzera chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          </button>
+          <button id="saFocusToggle" class="sa-action-btn sa-focus-btn" aria-label="Espandi chat a tutto schermo">
+            <svg class="sa-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
+            <svg class="sa-icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M4 14h6v6"></path><path d="M20 10h-6V4"></path><path d="M14 10l7-7"></path><path d="M3 21l7-7"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sa-aura" id="saAura" aria-hidden="true"></div>
+      <div class="sa-chat-area" id="saChatArea" aria-live="polite" aria-atomic="false">
+        <!-- Messages injected via JS -->
+      </div>
+      <div class="sa-options-area" id="saChipsArea" role="group" aria-label="Opzioni di risposta" style="display: none;">
+        <!-- Chips injected via JS -->
+      </div>
+      <div class="sa-input-area">
+        <div class="sa-autocomplete-container" id="saAutocomplete" aria-hidden="true"></div>
+        <input type="text" id="saInput" class="sa-input" placeholder="Scrivi un messaggio..." aria-label="Scrivi un messaggio all'assistente">
+        <button id="saSendBtn" class="sa-send-btn" aria-label="Invia messaggio" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+
+
+
+    <!-- Cross-link ad altre sezioni -->
+    <div class="faq-blog-bridge sa-hide-on-focus" style="margin-top:0;text-align:center">
+      <p>Scopri come sfruttare Radarino al meglio <a href="/articoli/come-funziona-radarino.html#guida" class="xlink">qui</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script defer src="{{ bp }}/js/radarino_data.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/support_assistant.js?v={{ asset_v }}"></script>
+{% endblock %}

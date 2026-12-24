@@ -1,0 +1,1250 @@
+{
+  "kb": {
+    "come_funziona": {
+      "botMsg": "Tutto il processo avviene in <strong>4 Fasi</strong> super veloci ogni giorno:<br><br><strong>1. Acquisizione Dati:</strong> Scarichiamo i prezzi ufficiali dal Ministero.<br><strong>2. Pulizia e controlli:</strong> 14 passaggi scartano i dati inutilizzabili e segnano come INCERTO i prezzi sospetti.<br><strong>3. Mediana:</strong> Calcoliamo la mediana siciliana e quella italiana, senza i prezzi incerti.<br><strong>4. Pubblicazione:</strong> Generiamo il <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Podio Sicilia e le Top 3 comunali</a> servendo file leggerissimi e istantanei!<br><br>👉 <a href=\"/articoli/come-funziona-radarino.html\" class=\"sa-link\" target=\"_blank\">Leggi l'articolo completo di approfondimento</a>",
+      "options": [
+        {
+          "label": "⚙️ Come sei stato creato tu?",
+          "target": "radarino_tech"
+        },
+        {
+          "label": "📺 Mostrami i Tutorial guidati",
+          "target": "tutorial"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "carburante": {
+      "botMsg": "Cerchi il prezzo migliore per il tuo veicolo? ⛽ Puoi esplorare la <a href=\"/\" class=\"sa-link\" target=\"_blank\">Mappa in Home Page</a> per trovare le stazioni vicine, o consultare la <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica Regionale</a> dei più economici!<br><br>Scegli come vuoi procedere:",
+      "options": [
+        {
+          "label": "🔍 Insegnami a cercare",
+          "target": "ricerca"
+        },
+        {
+          "label": "🏆 Portami alla Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📍 Usa il mio GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "ricerca": {
+      "botMsg": "La ricerca è il cuore del sito. 🔎 In <a href=\"/\" class=\"sa-link\" target=\"_blank\">Home Page</a> trovi una barra intelligente: puoi scrivere il tuo <strong>comune</strong> (es. Palermo), il <strong>brand</strong> (es. Eni) o perfino un <strong>indirizzo</strong>.<br><br>Sotto la barra ci sono i <a href=\"/#ricerca\" class=\"sa-link\">Filtri Magici</a>: con un tap puoi nascondere i distributori cari o mostrare solo quelli col badge <em>AFFIDABILE</em>. 🪄<br><br>Vuoi scoprire come usare i <a href=\"#\" data-action=\"chat\" data-target=\"preferiti\" class=\"sa-link\">Preferiti</a> o provare la magica <a href=\"#\" data-action=\"chat\" data-target=\"focusmode\" class=\"sa-link\">Focus Mode</a>?<br><br>👉 <a href=\"/#faq-ricerca\" class=\"sa-link\">Scopri tutti i trucchi per usare al meglio la barra di ricerca</a><br><br>👉 <a href=\"/#faq-filtri\" class=\"sa-link\">Impara a usare i filtri intelligenti per nascondere i distributori cari</a>",
+      "options": [
+        {
+          "label": "⭐ Come salvo i Preferiti?",
+          "target": "preferiti"
+        },
+        {
+          "label": "👁️ Cos'è la Focus Mode?",
+          "target": "focusmode"
+        },
+        {
+          "label": "👤 Area Personale",
+          "target": "accessibilita"
+        }
+      ]
+    },
+    "gps": {
+      "botMsg": "Se sei in viaggio, dimentica la tastiera! 🛑 Premi il grande pulsante blu <strong>'Usa GPS' (📍)</strong>. Il browser ti chiederà il permesso e bam: ti mostrerà solo le stazioni in un raggio che puoi scegliere tu (da 3 a 25 km).<br><br>Ah, una rassicurazione: la tua posizione <strong>non viene MAI inviata ai nostri server</strong>. Il calcolo della distanza avviene tutto dentro il tuo telefono, per una privacy assoluta. 🛡️<br><br>Una volta attivati i dati, dove li visualizziamo? Direttamente sulla <a href=\"#\" data-action=\"chat\" data-target=\"mappa\" class=\"sa-link\">Mappa Interattiva</a>!",
+      "options": [
+        {
+          "label": "🗺️ Spiegami la Mappa",
+          "target": "mappa"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        }
+      ]
+    },
+    "mappa": {
+      "botMsg": "I risultati appaiono su una Mappa Interattiva fluida (basata su OpenStreetMap). I distributori sono dei pallini colorati: <strong>verde</strong> per la benzina, <strong>blu</strong> per il gasolio, metà e metà se ci sono entrambi, <strong>rosso</strong> se un prezzo è INCERTO (vuoi <a href=\"#\" data-action=\"chat\" data-target=\"legenda\" class=\"sa-link\">capire i badge e i colori</a>?). 🎨<br><br>Il tocco di classe? Se tocchi un pallino e poi clicchi 'Indicazioni stradali', <strong>si apre direttamente Google Maps o Waze</strong> sul tuo telefono per guidarti alla pompa! 🚀",
+      "options": [
+        {
+          "label": "🏷️ Spiegami i Colori (Legenda)",
+          "target": "legenda"
+        },
+        {
+          "label": "👁️ Cos'è la Focus Mode?",
+          "target": "focusmode"
+        }
+      ]
+    },
+    "preferiti": {
+      "botMsg": "Hai un benzinaio di fiducia sotto casa? Clicca sulla <strong>stellina (★)</strong> in alto a destra nella sua scheda! Verrà salvato nei tuoi preferiti e sarà sempre disponibile in cima alla pagina, senza doverlo cercare di nuovo.<br><br><em>Non serve registrarsi, i preferiti sono salvati in modo sicuro nella memoria del tuo browser!</em>",
+      "options": [
+        {
+          "label": "👁️ E la Focus Mode?",
+          "target": "focusmode"
+        },
+        {
+          "label": "🎨 Posso personalizzare il sito?",
+          "target": "personalizzazione"
+        }
+      ]
+    },
+    "focusmode": {
+      "botMsg": "Usi Radar Benzina dal computer? Prova il pulsante <strong>'Cerca in focus mode'</strong> vicino alla <a href=\"/#ricerca\" class=\"sa-link\">barra di ricerca</a>. Espanderà la mappa a tutto schermo, trasformando il sito in una dashboard immersiva perfetta per esplorare l'intera regione! 🗺️ È particolarmente utile se hai un monitor grande e vuoi rimuovere ogni distrazione visiva analizzando decine di stazioni contemporaneamente.",
+      "options": [
+        {
+          "label": "👤 Scopri l'Area Personale",
+          "target": "accessibilita"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "tutorial": {
+      "botMsg": "Non ti preoccupare, sono qui apposta per darti una mano! 🤗 Posso mostrarti esattamente dove toccare sullo schermo per usare il sito, guidandoti passo dopo passo in modo semplicissimo.<br><br>Cosa ti piacerebbe imparare a fare oggi?<br><br>👉 <a href=\"/?tutorial=true\" class=\"sa-link\">Voglio imparare a cercare un benzinaio vicino a me</a><br>👉 <a href=\"/classifica.html?tutorial=true\" class=\"sa-link\">Voglio vedere i benzinai più economici di tutta l'isola</a>",
+      "options": [
+        {
+          "label": "📍 Preferisco usare il GPS (è più facile)",
+          "target": "gps"
+        },
+        {
+          "label": "📊 Spiegami solo a cosa serve il sito",
+          "target": "come_funziona"
+        },
+        {
+          "label": "📞 Ho bisogno di contattarvi",
+          "target": "feedback"
+        }
+      ]
+    },
+    "classifica": {
+      "botMsg": "La <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Pagina Classifica</a> è il nostro fiore all'occhiello! 🏆 Ogni giorno pubblichiamo il Podio Top 3 della Sicilia e le Top 3 dei comuni in evidenza, sia per Benzina che per Gasolio.<br><br>Vuoi scoprire i retroscena? Scegli cosa approfondire: <br>1️⃣ <a href=\"#\" data-action=\"chat\" data-target=\"top3_regole\" class=\"sa-link\">Come si entra in classifica e chi filtriamo?</a> <br>2️⃣ <a href=\"#\" data-action=\"chat\" data-target=\"risparmio\" class=\"sa-link\">Come calcoliamo matematicamente il Risparmio?</a>",
+      "options": [
+        {
+          "label": "🥇 Chi vince la Top 3?",
+          "target": "top3_regole"
+        },
+        {
+          "label": "💸 Come calcolate il Risparmio?",
+          "target": "risparmio"
+        },
+        {
+          "label": "📈 Mostrami i Trend regionali",
+          "target": "trend"
+        }
+      ]
+    },
+    "top3_regole": {
+      "botMsg": "Entrare in Top 3 non è facile! 🥇 Il distributore deve avere un prezzo imbattibile al Self-Service, aggiornato negli ultimi 10 giorni e non marcato come anomalia statistica (<a href=\"/#faq-anomalia\" class=\"sa-link\">INCERTO</a>). Spesso a vincere l'oro sono le <a href=\"#\" data-action=\"chat\" data-target=\"pompe_bianche\" class=\"sa-link\">Pompe Bianche</a>!",
+      "options": [
+        {
+          "label": "💸 Spiegami il calcolo del Risparmio",
+          "target": "risparmio"
+        },
+        {
+          "label": "🏆 Torna alla Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "trend": {
+      "botMsg": "I prezzi stanno salendo o scendendo? Scoprilo nella <a href=\"/trend.html\" class=\"sa-link\" target=\"_blank\">Pagina Trend</a>. Mostriamo un grafico interattivo con le fluttuazioni degli ultimi 90 giorni, Sicilia e Italia a confronto. 📉<br><br>Dietro le quinte, calcoliamo la mediana esatta giorno per giorno e la confrontiamo per darti un polso reale del mercato, ignorando le anomalie o gli errori di battitura dei benzinai! Perfetto per decidere se fare il pieno oggi o aspettare domani.<br><br>👉 <a href=\"/#faq-calcolo-medie\" class=\"sa-link\">Approfondisci il calcolo matematico delle medie regionali</a>",
+      "options": [
+        {
+          "label": "🚦 Come funziona il Semaforo?",
+          "target": "semaforo"
+        },
+        {
+          "label": "🏆 Vedi chi vince oggi in Classifica!",
+          "target": "classifica"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "semaforo": {
+      "botMsg": "Hai notato il <strong>Semaforo del Pieno 🚦</strong> nella pagina Andamento? È un vero e proprio strumento di analisi predittiva!<br><br>Non fa una banale media, ma usa una <strong>Regressione Lineare sui dati degli ultimi 7 giorni</strong>. Capisce la pendenza del mercato e valuta benzina e gasolio in modo indipendente.<br><br>Se i prezzi salgono ti dà il <strong>Verde</strong> (Fai il pieno oggi), se scendono ti dà il <strong>Rosso</strong> (Metti 20€ e aspetta). E se la benzina sale ma il gasolio scende? Te lo dice chiaramente segnalando un <strong>Andamento misto</strong>! 📈📉",
+      "options": [
+        {
+          "label": "📈 Mostrami il Grafico Trend",
+          "target": "trend"
+        },
+        {
+          "label": "🏆 Vai alla Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "pwa_assistenza_ios-iphone": {
+      "botMsg": "Ti serve una mano per installare l'app sul tuo iPhone? 📱 Sono qui per aiutarti! Segui questi passaggi rapidi:",
+      "options": [
+        {
+          "label": "🍎 Mostrami i passaggi",
+          "target": "pwa_ios"
+        },
+        {
+          "label": "🆘 Non trovo il tasto condividi",
+          "target": "pwa_ios_trouble"
+        }
+      ]
+    },
+    "pwa_assistenza_ios-ipad": {
+      "botMsg": "Ti serve una mano per installare l'app sul tuo iPad? 📱 Sono qui per aiutarti! Segui questi passaggi rapidi:",
+      "options": [
+        {
+          "label": "🍎 Mostrami i passaggi",
+          "target": "pwa_ios"
+        },
+        {
+          "label": "🆘 Non trovo il tasto condividi",
+          "target": "pwa_ios_trouble"
+        }
+      ]
+    },
+    "pwa_assistenza_android": {
+      "botMsg": "Ti serve una mano per installare l'app sul tuo Android? 🤖 Sono qui per aiutarti! Segui questi passaggi rapidi:",
+      "options": [
+        {
+          "label": "🤖 Mostrami i passaggi",
+          "target": "pwa_android"
+        },
+        {
+          "label": "🆘 Non trovo il tasto installa",
+          "target": "pwa_android_trouble"
+        }
+      ]
+    },
+    "pwa_assistenza_desktop": {
+      "botMsg": "Ti serve una mano per installare l'app sul tuo Computer? 💻 Sono qui per aiutarti! Segui questi passaggi rapidi:",
+      "options": [
+        {
+          "label": "💻 Mostrami i passaggi",
+          "target": "pwa_desktop"
+        },
+        {
+          "label": "🆘 Non trovo l'icona",
+          "target": "pwa_desktop_trouble"
+        }
+      ]
+    },
+    "pwa_ios_trouble": {
+      "botMsg": "Se non vedi il tasto Condividi, controlla due cose:\n\n1) Sei su Facebook o Instagram? Tocca l'icona della bussola 🧭 in basso a destra per aprire in Safari puro.\n2) Sei già su Safari ma la barra in basso è sparita? Scorri la pagina leggermente verso l'alto (o tocca l'indirizzo in basso) e si alzerà il pannello inferiore. Se lì vedi tre puntini (•••) accanto al nome del sito, toccali: il tasto Condividi è nascosto lì dentro!\n\n(Nota: a volte, nel menu Condividi, devi scorrere la lista fino in fondo o toccare 'Modifica azioni' per far apparire 'Aggiungi a schermata Home').",
+      "options": [
+        {
+          "label": "✅ Risolto, grazie!",
+          "target": "start"
+        },
+        {
+          "label": "🚨 Voglio segnalare un problema",
+          "target": "feedback"
+        }
+      ]
+    },
+    "pwa_android_trouble": {
+      "botMsg": "Se non vedi 'Aggiungi a schermata Home', assicurati di usare Google Chrome puro e non l'app di ricerca Google o il browser di Facebook. Dal menu in alto a destra seleziona 'Apri in Chrome'. Inoltre, su alcuni modelli Samsung o Xiaomi la voce potrebbe chiamarsi 'Installa app'.",
+      "options": [
+        {
+          "label": "✅ Risolto, grazie!",
+          "target": "start"
+        },
+        {
+          "label": "🚨 Voglio segnalare un problema",
+          "target": "feedback"
+        }
+      ]
+    },
+    "pwa_desktop_trouble": {
+      "botMsg": "Controlla due cose:<br><br>1️⃣ <strong>Che browser usi?</strong> L'icona 'Installa' compare su Google Chrome, Microsoft Edge, Brave e Opera. Con Firefox prova ad aprire il sito in uno di questi.<br><br>2️⃣ <strong>Sei su Mac con Safari?</strong> Lì l'icona non c'è: clicca <strong>File</strong> in alto e poi <strong>'Aggiungi al Dock'</strong>. Se la voce manca, il tuo macOS è precedente a Sonoma: usa Chrome e il gioco è fatto!<br><br>(Nota: se l'app è già installata l'icona sparisce. Cercala nel menu Start o tra le Applicazioni).<br><br>👉 <a href=\"/#faq-pwa\" class=\"sa-link\">Guida passo passo per installare l'app</a>",
+      "options": [
+        {
+          "label": "✅ Risolto, grazie!",
+          "target": "start"
+        },
+        {
+          "label": "🚨 Voglio segnalare un problema",
+          "target": "feedback"
+        }
+      ]
+    },
+    "pwa": {
+      "botMsg": "Lo sapevi? Radar Benzina può essere installata come un'app vera e propria sul tuo telefono o computer, senza passare dagli Store e senza occupare memoria! 📱💻<br><br>Su quale dispositivo vuoi installarla?<br><br>👉 <a href=\"/#faq-pwa\" class=\"sa-link\">Guida passo passo per installare l'app</a>",
+      "options": [
+        {
+          "label": "🍏 iPhone / iPad",
+          "target": "pwa_ios"
+        },
+        {
+          "label": "🤖 Android",
+          "target": "pwa_android"
+        },
+        {
+          "label": "💻 Computer",
+          "target": "pwa_desktop"
+        }
+      ]
+    },
+    "pwa_ios": {
+      "botMsg": "Su <strong>iPhone e iPad</strong> l'installazione è manuale ma semplicissima se sai dove cliccare. Segui questi passi con attenzione:<br><br>1️⃣ Apri questa pagina usando <strong>Safari</strong>. (Se sei dentro Facebook o Chrome non funzionerà! Tocca l'icona a forma di bussola 🧭 in basso a destra per uscirne e aprire Safari).<br><br>2️⃣ In Safari, se la barra in basso è scomparsa, <strong>scorri la pagina leggermente verso l'alto</strong> (o tocca l'indirizzo in basso). Riapparirà la barra degli strumenti.<br><br>3️⃣ Tocca il tasto <strong>Condividi</strong> (è l'icona quadrata con la freccia rivolta verso l'alto 📤 che si trova in mezzo). <em>Nota: se al posto del tasto Condividi vedi tre puntini (•••) accanto al nome del sito, toccali: il tasto Condividi è nascosto lì dentro!</em><br><br>4️⃣ Ora si aprirà un pannello bianco. <strong>Scorrilo verso l'alto</strong> (come fai su Instagram) finché non vedi l'opzione <strong>'Aggiungi a schermata Home' ➕</strong>. Toccala!<br><br>5️⃣ Conferma toccando 'Aggiungi' in alto a destra. Fatto! Troverai Radar Benzina tra le app del tuo telefono. 🎉",
+      "options": [
+        {
+          "label": "✅ Fatto, ci sono riuscito!",
+          "target": "start"
+        },
+        {
+          "label": "🆘 Non ci riesco / Non trovo il tasto",
+          "target": "pwa_ios_trouble"
+        },
+        {
+          "label": "🤖 E su Android?",
+          "target": "pwa_android"
+        }
+      ]
+    },
+    "pwa_android": {
+      "botMsg": "Su <strong>Android</strong> bastano letteralmente 2 secondi! 🚀<br><br>1️⃣ Assicurati di essere su <strong>Google Chrome</strong> o Samsung Internet. Se hai aperto questa pagina da Facebook o dall'App di Google, non funzionerà! (Nel caso, cerca i tre puntini e scegli 'Apri in Chrome').<br><br>2️⃣ Una volta in Chrome, tocca i <strong>3 puntini verticali (⋮)</strong> in alto a destra, proprio accanto alla barra dell'indirizzo dove c'è scritto il nome del sito.<br><br>3️⃣ Nel menu che si apre scorri e tocca la voce <strong>'Aggiungi a schermata Home'</strong> (nota bene: su alcuni modelli di telefono potrebbe chiamarsi <strong>'Installa app'</strong>).<br><br>4️⃣ Conferma quando ti chiede se vuoi aggiungerla alla Home.<br><br>Tutto qui! Tra pochi secondi vedrai l'icona di Radar Benzina sul tuo schermo. 🎉",
+      "options": [
+        {
+          "label": "✅ Fatto, ci sono riuscito!",
+          "target": "start"
+        },
+        {
+          "label": "🆘 Non ci riesco / Non trovo il tasto",
+          "target": "pwa_android_trouble"
+        },
+        {
+          "label": "🍏 E su iPhone?",
+          "target": "pwa_ios"
+        }
+      ]
+    },
+    "pwa_desktop": {
+      "botMsg": "L'installazione su computer (PC o Mac) ti permette di avere Radar Benzina nel tuo menu Start o sul Dock! 💻<br><br>🪟 <strong>Windows</strong> (e Mac con Chrome o Edge):<br><br>1️⃣ Apri il sito usando un browser moderno come <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, o <strong>Brave</strong>.<br><br>2️⃣ Guarda in alto a destra, <strong>dentro la barra bianca</strong> dove scrivi l'indirizzo del sito (esattamente alla fine del link).<br><br>3️⃣ Lì noterai una piccolissima icona a forma di <strong>monitor con una freccia verso il basso</strong> (in Edge c'è il logo di un'App con un '+'). Passandoci sopra col mouse apparirà la scritta 'Installa'.<br><br>4️⃣ Cliccaci sopra e conferma. Fatto! Si aprirà come un programma vero e proprio, comodissimo da tenere aperto mentre lavori. 📊<br><br>🍎 <strong>Mac con Safari</strong> (da macOS Sonoma in poi): apri il sito, clicca <strong>File</strong> nella barra dei menu in alto e scegli <strong>'Aggiungi al Dock'</strong>. Tutto qui!",
+      "options": [
+        {
+          "label": "✅ Fatto, ci sono riuscito!",
+          "target": "start"
+        },
+        {
+          "label": "🆘 Non ci riesco / Non trovo il tasto",
+          "target": "pwa_desktop_trouble"
+        },
+        {
+          "label": "📱 E sul telefono?",
+          "target": "pwa"
+        }
+      ]
+    },
+    "accessibilita": {
+      "botMsg": "Crediamo in un web 100% inclusivo! ♿ Radar Benzina ha una <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale</a> avanzatissima, dove puoi cucire l'interfaccia su misura per te, senza account (salviamo tutto in locale).<br><br>👉 <a href=\"/articoli/accessibilita-e-area-personale.html\" class=\"sa-link\" target=\"_blank\">Leggi l'articolo sull'Area Personale Stateless</a><br><br>Cosa ti interessa esplorare?",
+      "options": [
+        {
+          "label": "👁️ Accessibilità Visiva",
+          "target": "a11y_visiva"
+        },
+        {
+          "label": "🧠 Accessibilità Cognitiva",
+          "target": "a11y_cognitiva"
+        },
+        {
+          "label": "⚙️ Gestione Dati e Privacy",
+          "target": "a11y_dati"
+        }
+      ]
+    },
+    "personalizzazione": {
+      "botMsg": "Nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a> (la tua Area Personale) puoi impostare il <strong>Comune di riferimento</strong> (per vedere sùbito i prezzi della tua zona), il <strong>Carburante preferito</strong> (che farà da filtro base ovunque), e perfino scegliere quale <strong>Schermata iniziale</strong> aprire in automatico! E da oggi puoi anche personalizzare il <strong>Colore Principale</strong> (scegliendo tra verde, blu, viola o ambra) e attivare il <strong>Layout Compatto</strong> per visualizzare più stazioni alla volta senza scorrere. 🛠️<br><br>👉 <a href=\"/#faq-personalizzazione\" class=\"sa-link\">Tutte le opzioni per cucire il sito su misura per te</a><br><br>👉 <a href=\"/accessibilita.html#apHomeZone\" class=\"sa-link\">Vai all'Area Personale e modifica</a>",
+      "options": [
+        {
+          "label": "👤 Vedi l'Area Personale",
+          "target": "a11y_visiva"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "temascuro": {
+      "botMsg": "Se preferisci non accecarti di notte, attiva l'interruttore del <strong>Tema Scuro</strong> (Dark Mode) nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a>. I tuoi occhi ti ringrazieranno!<br><br>E se hai un telefono moderno, devi assolutamente provare la variante <a href=\"#\" data-action=\"chat\" data-target=\"oled\" class=\"sa-link\">OLED</a>! 🔋<br><br>👉 <a href=\"/accessibilita.html#apVariant\" class=\"sa-link\">Vai all'impostazione Tema OLED</a>",
+      "options": [
+        {
+          "label": "🖤 Spiegami il tema OLED",
+          "target": "oled"
+        },
+        {
+          "label": "👁️ Vai all'Accessibilità Visiva",
+          "target": "a11y_visiva"
+        }
+      ]
+    },
+    "risparmio": {
+      "botMsg": "Sulla <a href=\"/\" class=\"sa-link\" target=\"_blank\">homepage</a> o nella <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">classifica</a>, vicino ai vincitori, vedrai un badge verde. 💶 Calcoliamo la differenza tra il prezzo di quel benzinaio e la <strong>mediana regionale</strong>, e calcoliamo quanto risparmi su una spesa di 50 €.<br><br>Spesso vedere un '+3 €' ti fa capire al volo che quel distributore merita una deviazione! Vuoi analizzare anche il <a href=\"#\" data-action=\"chat\" data-target=\"trend\" class=\"sa-link\">Trend regionale</a>?<br><br>👉 <a href=\"/#faq-risparmio\" class=\"sa-link\">Leggi come calcoliamo il risparmio netto stimato per un pieno</a>",
+      "options": [
+        {
+          "label": "📈 Mostrami il Trend regionale",
+          "target": "trend"
+        },
+        {
+          "label": "⚖️ E rispetto all'Italia?",
+          "target": "confrontoitalia"
+        }
+      ]
+    },
+    "gpl_metano": {
+      "botMsg": "Al momento tracciamo solo <strong>Benzina e Gasolio</strong>, che coprono la stragrande maggioranza del mercato. 🚗<br>Perché? Vogliamo mantenere il sito ultra-veloce. Il database ministeriale è immenso: scartando Metano e GPL riduciamo le dimensioni dei file JSON del 40%, permettendo all'App di caricarsi all'istante anche su reti mobili lente. Ma... mai dire mai per il futuro! 😉",
+      "options": [
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "autostrada": {
+      "botMsg": "Sì, tracciamo anche i distributori in <strong>Autostrada</strong>! 🛣️ Tuttavia, raramente li vedrai nella nostra <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Top 50</a>. A causa delle accise diverse e dei costi di gestione h24, i prezzi in autostrada sono fisiologicamente molto più alti rispetto ai distributori cittadini.",
+      "options": [
+        {
+          "label": "🔍 E le pompe bianche?",
+          "target": "pompe_bianche"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "pompe_bianche": {
+      "botMsg": "Le famose <strong>Pompe Bianche</strong> (distributori indipendenti o senza logo famoso) sono spesso le regine della nostra <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica</a>! 👑<br>Non pagando enormi costi di marketing, riescono a tenere i prezzi molto più bassi. E un segreto: il carburante spesso esce esattamente dalle stesse raffinerie (come quella di Priolo in Sicilia) dei grandi brand! 🤫",
+      "options": [
+        {
+          "label": "🛣️ E i distributori in autostrada?",
+          "target": "autostrada"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "sconti_fedelta": {
+      "botMsg": "Il nostro algoritmo è un giudice inflessibile ⚖️: valuta solo ed esclusivamente il <strong>prezzo base al Self-Service</strong> comunicato al Ministero. Ignoriamo totalmente punti fedeltà, tessere punti, app brandizzate o sconti personali, per garantire un confronto matematico e imparziale al 100%.",
+      "options": [
+        {
+          "label": "💸 Come calcolate il Risparmio esatto?",
+          "target": "risparmio"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        }
+      ]
+    },
+    "province": {
+      "botMsg": "Copriamo capillarmente tutte e 9 le province della Sicilia: <strong>Agrigento, Caltanissetta, Catania, Enna, Messina, Palermo, Ragusa, Siracusa e Trapani</strong>. Ovunque tu sia nell'isola, abbiamo i prezzi aggiornati! 🍋",
+      "options": [
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "orari": {
+      "botMsg": "Per garantire la massima velocità, non tracciamo gli orari di apertura dei distributori. 🕒 Ma non temere! La maggior parte delle stazioni offre il Self-Service h24. Per sicurezza, ti consiglio di cercare il nome del distributore su Google Maps!",
+      "options": [
+        {
+          "label": "🔍 Torna alla ricerca",
+          "target": "ricerca"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "pagamento": {
+      "botMsg": "Vuoi pagare con Carta, Bancomat, Satispay o Contanti? 💳 Quasi tutti i distributori italiani accettano carte di debito e credito al Self-Service. Tuttavia, siccome i terminali possono subire guasti, non abbiamo un filtro specifico per i metodi di pagamento attivi in tempo reale.",
+      "options": [
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "problema_pompa": {
+      "botMsg": "Ahi! La pompa ha fatto i capricci o ti ha mangiato i soldi? 😱 Mi spiace tantissimo! Noi monitoriamo solo i prezzi, non gestiamo gli impianti. Cerca un numero verde incollato sulla colonnina del Self-Service per farti rimborsare, oppure chiedi al gestore appena apre! 🛠️",
+      "options": [
+        {
+          "label": "📝 Segnala la stazione in app",
+          "target": "feedback"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "consigli_risparmio": {
+      "botMsg": "Vuoi il segreto per consumare meno carburante? 🤫 Oltre a scegliere la stazione più economica con la nostra <a href='/classifica.html' class='sa-link' target='_blank'>Classifica</a>, ricorda: guida in modo fluido, controlla spesso la pressione delle gomme e non abusare dell'aria condizionata! 🚗💨",
+      "options": [
+        {
+          "label": "🏆 Portami alla Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📈 Vediamo i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "radarino_funziona": {
+      "botMsg": "Io non sono un'intelligenza artificiale generativa che si inventa le cose. Sono un motore NLP *Stateless* basato su regole e pattern predefiniti. Questo significa che non imparo dai tuoi dati e non uso server per analizzare le tue domande, garantendo privacy totale e zero costi! 🛡️<br><br>👉 <a href=\"/articoli/come-funziona-radarino.html\" class=\"sa-link\" target=\"_blank\">Leggi l'articolo del blog su come sono stato creato!</a>",
+      "options": [
+        {
+          "label": "📖 Leggi l'articolo tecnico",
+          "target": "/articoli/come-funziona-radarino.html"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "a11y_visiva": {
+      "botMsg": "Per gli occhi stanchi o sensibili, abbiamo fatto magie! ✨ Puoi ingrandire il <strong>Testo</strong>, attivare l'<strong>Alto Contrasto</strong> e cambiare il <strong>Colore Principale</strong> dell'app.<br><br>Ma il vero capolavoro è la Modalità per <a href=\"#\" data-action=\"chat\" data-target=\"daltonismo\" class=\"sa-link\">Daltonici</a> o la variante <a href=\"#\" data-action=\"chat\" data-target=\"oled\" class=\"sa-link\">OLED</a> per il tema scuro!<br><br>👉 <a href=\"/accessibilita.html#apFont\" class=\"sa-link\">Vai alle impostazioni visive</a>",
+      "options": [
+        {
+          "label": "🎨 Come si usa il Tema Scuro/OLED?",
+          "target": "temascuro"
+        },
+        {
+          "label": "🤓 Modalità Daltonismo",
+          "target": "daltonismo"
+        },
+        {
+          "label": "🧠 Scopri l'A11y Cognitiva",
+          "target": "a11y_cognitiva"
+        }
+      ]
+    },
+    "a11y_cognitiva": {
+      "botMsg": "Per abbattere il carico cognitivo, offriamo strumenti potentissimi. Puoi attivare il <strong>Font per Dislessia</strong>, aumentare la <strong>Spaziatura del testo</strong> o disattivare le animazioni di transizione.<br><br>Sei facilmente distraibile? Puoi provare la modalità <a href=\"#\" data-action=\"chat\" data-target=\"dati_essenziali\" class=\"sa-link\">Dati Essenziali</a> o forzare l'Allineamento a sinistra e l'evidenziazione fissa dei Link! 🎯<br><br>👉 <a href=\"/accessibilita.html#apDyslexia\" class=\"sa-link\">Vai alle impostazioni cognitive</a>",
+      "options": [
+        {
+          "label": "📖 Spiegami il Font Dislessia",
+          "target": "dislessia"
+        },
+        {
+          "label": "🛑 Cos'è Dati Essenziali?",
+          "target": "dati_essenziali"
+        },
+        {
+          "label": "⚙️ Gestione Dati e Privacy",
+          "target": "a11y_dati"
+        }
+      ]
+    },
+    "a11y_dati": {
+      "botMsg": "La pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a> non è solo grafica. Puoi impostare la tua schermata iniziale preferita, decidere l'<strong>Ordinamento predefinito del GPS</strong> (per distanza o per prezzo), e perfino decidere di <a href=\"#\" data-action=\"chat\" data-target=\"nascondi_incerti\" class=\"sa-link\">nascondere per sempre i prezzi sballati</a>.<br><br>Ah, e siccome non usiamo database, c'è un pulsante magico per la <strong>Distruzione Dati</strong> in un clic! 🧨<br><br>👉 <a href=\"/accessibilita.html#apSortPref\" class=\"sa-link\">Vai alla gestione dati</a>",
+      "options": [
+        {
+          "label": "🗑️ Come cancello i miei dati?",
+          "target": "reset_dati"
+        },
+        {
+          "label": "🔴 Nascondi Prezzi Incerti",
+          "target": "nascondi_incerti"
+        },
+        {
+          "label": "🔍 Torna alla Ricerca",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "daltonismo": {
+      "botMsg": "La modalità <strong>Colori Accessibili</strong> per daltonici è fantastica. Regola le frequenze del rosso e del verde per renderle più distinguibili e aggiunge icone esplicite (✅ e ⚠️) ai badge colorati, così non devi affidarti solo al colore! Puoi attivarla nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a>. 👁️<br><br>👉 <a href=\"/accessibilita.html#apColorblind\" class=\"sa-link\">Vai all'impostazione Daltonismo</a>",
+      "options": [
+        {
+          "label": "👁️ Torna all'A11y Visiva",
+          "target": "a11y_visiva"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        }
+      ]
+    },
+    "dislessia": {
+      "botMsg": "Abbiamo integrato un <strong>Font ad Alta Leggibilità</strong> (senza grazie e con lettere ben distinte). Accoppiato con l'opzione 'Spaziatura Testo', riduce l'affollamento visivo e rende la lettura della mappa e delle tabelle infinitamente più rilassante se hai la dislessia! 📖<br><br>👉 <a href=\"/accessibilita.html#apDyslexia\" class=\"sa-link\">Vai all'impostazione Font Dislessia</a>",
+      "options": [
+        {
+          "label": "🧠 Torna all'A11y Cognitiva",
+          "target": "a11y_cognitiva"
+        },
+        {
+          "label": "🔍 Vai a provare la Ricerca",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "oled": {
+      "botMsg": "Se usi il Tema Scuro e hai uno smartphone moderno con schermo OLED (o AMOLED), nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a> puoi selezionare la variante tema <strong>OLED</strong>. Lo sfondo diventerà 'Nero Assoluto' (#000000): i pixel neri si spegneranno fisicamente, salvando tantissima batteria! 🔋📱<br><br>👉 <a href=\"/accessibilita.html#apVariant\" class=\"sa-link\">Vai all'impostazione OLED</a>",
+      "options": [
+        {
+          "label": "🎨 Posso cambiare colore principale?",
+          "target": "personalizzazione"
+        },
+        {
+          "label": "📈 Fissiamo il grafico Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "dati_essenziali": {
+      "botMsg": "La modalità estrema <strong>Dati Essenziali</strong> è perfetta se vuoi zero distrazioni. Nasconde le mappe geografiche, i loghi dei grandi brand e i grafici, lasciando a schermo solo il testo puro, pulito e compatto. 🧘‍♂️ Minimalismo puro!<br><br>👉 <a href=\"/accessibilita.html#apEssential\" class=\"sa-link\">Vai all'impostazione Dati Essenziali</a>",
+      "options": [
+        {
+          "label": "🧠 Torna all'A11y Cognitiva",
+          "target": "a11y_cognitiva"
+        },
+        {
+          "label": "🏆 Guarda la Classifica Minimal",
+          "target": "classifica"
+        }
+      ]
+    },
+    "nascondi_incerti": {
+      "botMsg": "Il nostro algoritmo segnala i prezzi palesemente falsi o vecchi con il bollino rosso 🔴. Se ti danno fastidio e non vuoi nemmeno vederli sulla mappa, puoi attivare <strong>Nascondi Incerti</strong> nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a>. Quei distributori spariranno letteralmente dal sito finché non aggiorneranno i prezzi correttamente! 🥷<br><br>👉 <a href=\"/accessibilita.html#apHideIncerti\" class=\"sa-link\">Vai all'impostazione Nascondi Incerti</a>",
+      "options": [
+        {
+          "label": "⚙️ Gestione Dati",
+          "target": "a11y_dati"
+        },
+        {
+          "label": "🔍 Prova a cercare stazioni",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "reset_dati": {
+      "botMsg": "La tua privacy per noi è legge. 🛡️ Non essendoci account cloud, tutto ciò che personalizzi (come la stazione preferita o il comune di default) viene salvato nella memoria del tuo browser. Se premi <strong>Elimina tutti i dati</strong> in fondo alla pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a>, il sito ripartirà letteralmente da zero. E noi non sapremo mai nulla di te!<br><br>👉 <a href=\"/accessibilita.html#apHardReset\" class=\"sa-link\">Vai a Elimina Dati</a>",
+      "options": [
+        {
+          "label": "📭 E la vecchia newsletter?",
+          "target": "newsletter"
+        },
+        {
+          "label": "⚙️ Torna a Gestione Dati",
+          "target": "a11y_dati"
+        }
+      ]
+    },
+    "nascondi_radarino": {
+      "botMsg": "Ti sto antipatico o vuoi semplicemente un'interfaccia ultra-pulita? 🥺 Nessun problema! Vai nella pagina <a href=\"/accessibilita.html\" class=\"sa-link\" target=\"_blank\">Area Personale 👤</a> e scorri fino alla sezione <strong>Comfort ed Extra</strong>. Lì troverai un interruttore magico per <strong>Nascondere l'Assistente Radarino</strong>. Sparirò per sempre in un battito di ciglia (finché non decidi di riattivarmi).<br><br>👉 <a href=\"/accessibilita.html#apNoRadarino\" class=\"sa-link\">Vai all'impostazione Nascondi Radarino</a>",
+      "options": [
+        {
+          "label": "⚙️ Gestione Dati e Privacy",
+          "target": "a11y_dati"
+        },
+        {
+          "label": "👤 Torna all'Area Personale",
+          "target": "accessibilita"
+        }
+      ]
+    }
+  },
+  "intents": [
+    {
+      "id": "radarino_funziona",
+      "patterns": [
+        "come sei fatto",
+        "come funzioni tu",
+        "come sei stato programmato",
+        "chi ti ha creato",
+        "come sei programmato",
+        "intelligenza artificiale",
+        "sei un ai",
+        "sei chatgpt",
+        "come sei costruito",
+        "radarino",
+        "sei un bot"
+      ]
+    },
+    {
+      "id": "come_funziona",
+      "patterns": [
+        "come funziona",
+        "come funziona il sito",
+        "spiegami come funziona",
+        "come calcolate",
+        "algoritmo del sito",
+        "a che serve",
+        "cosa fate",
+        "qual è lo scopo",
+        "come elaborate i dati",
+        "che sito è"
+      ]
+    },
+    {
+      "id": "carburante",
+      "patterns": [
+        "diesel",
+        "gasolio",
+        "benzina",
+        "carburante",
+        "fare il pieno",
+        "pieno",
+        "verde",
+        "senza piombo",
+        "nafta"
+      ]
+    },
+    {
+      "id": "ricerca",
+      "patterns": [
+        "ricerca",
+        "cercare",
+        "trovare",
+        "cerco",
+        "trovo",
+        "dove",
+        "quale",
+        "vicino",
+        "vicina",
+        "stazione",
+        "distributore",
+        "pompa",
+        "benzinaro",
+        "benzinaia",
+        "filtri",
+        "come trovo",
+        "dove conviene"
+      ]
+    },
+    {
+      "id": "gps",
+      "patterns": [
+        "gps",
+        "posizione",
+        "localizzazione",
+        "vicino a me",
+        "attorno a me",
+        "dintorni",
+        "raggio",
+        "km",
+        "geolocalizzazione",
+        "trovami",
+        "la mia posizione"
+      ]
+    },
+    {
+      "id": "mappa",
+      "patterns": [
+        "mappa",
+        "cartina",
+        "openstreetmap",
+        "colori mappa",
+        "icone",
+        "navigatore",
+        "indicazioni",
+        "navigare",
+        "apri su maps",
+        "andare",
+        "waze",
+        "google maps"
+      ]
+    },
+    {
+      "id": "preferiti",
+      "patterns": [
+        "preferiti",
+        "stellina",
+        "stella",
+        "salvare",
+        "ricordare",
+        "stazioni salvate",
+        "i miei distributori",
+        "segnalibri",
+        "stazione di fiducia"
+      ]
+    },
+    {
+      "id": "focusmode",
+      "patterns": [
+        "focus mode",
+        "schermo intero",
+        "tutto schermo",
+        "ingrandisci",
+        "ingrandisci mappa",
+        "dashboard",
+        "visualizzazione estesa"
+      ]
+    },
+    {
+      "id": "tutorial",
+      "patterns": [
+        "tutorial",
+        "guida",
+        "come funziona la ricerca",
+        "spiegazione",
+        "aiuto mappa",
+        "wizard",
+        "passo passo",
+        "visita guidata",
+        "aiuto pratico",
+        "aiutami a capire",
+        "aiuto",
+        "aiutami",
+        "non capisco niente",
+        "è difficile",
+        "come si usa",
+        "sono anziano",
+        "spiegami semplice",
+        "cosa devo fare",
+        "non riesco",
+        "aiutatemi",
+        "mi sento perso",
+        "sono negato con la tecnologia",
+        "non so usare il computer",
+        "aiutami passo passo",
+        "dammi una mano",
+        "imbranato",
+        "non sono capace",
+        "non ci capisco niente",
+        "aiuto",
+        "aiutami"
+      ]
+    },
+    {
+      "id": "classifica",
+      "patterns": [
+        "classifica",
+        "top",
+        "migliori",
+        "economici",
+        "economico",
+        "convenienti",
+        "vincitori",
+        "primi",
+        "classifiche",
+        "podio",
+        "i più economici",
+        "dove costa meno",
+        "meno caro",
+        "costa poco",
+        "meno costoso",
+        "più basso",
+        "basso",
+        "bassi",
+        "dove sta la classifica"
+      ]
+    },
+    {
+      "id": "trend",
+      "patterns": [
+        "trend",
+        "grafico",
+        "andamento",
+        "storico",
+        "salendo",
+        "scendendo",
+        "aumentato",
+        "diminuito",
+        "fluttuazioni",
+        "statistiche mensili",
+        "prezzi medi"
+      ]
+    },
+    {
+      "id": "semaforo",
+      "patterns": [
+        "semaforo",
+        "semaforo pieno",
+        "conviene fare il pieno",
+        "quando fare benzina",
+        "fare benzina oggi",
+        "previsioni",
+        "previsione",
+        "regressione lineare",
+        "algoritmo semaforo",
+        "consiglio pieno"
+      ]
+    },
+    {
+      "id": "pwa",
+      "patterns": [
+        "pwa",
+        "app",
+        "applicazione",
+        "installare",
+        "telefono",
+        "ios",
+        "android",
+        "scaricare",
+        "app store",
+        "play store",
+        "sul cellulare",
+        "scaricare app",
+        "installare app",
+        "come scaricare",
+        "come installare",
+        "iphone",
+        "ipad",
+        "mac",
+        "computer",
+        "aifon",
+        "telefonino",
+        "windows",
+        "linux",
+        "sul computer",
+        "sul pc",
+        "su pc",
+        "sul mac",
+        "aggiungi al dock",
+        "schermata home",
+        "installare su iphone",
+        "installare su android",
+        "installare su mac",
+        "installare su windows",
+        "app per iphone",
+        "app per android",
+        "app per mac",
+        "app per windows",
+        "disinstallare",
+        "disinstalla",
+        "come la tolgo"
+      ]
+    },
+    {
+      "id": "accessibilita",
+      "patterns": [
+        "accessibilità",
+        "caratteri",
+        "testo",
+        "font",
+        "contrasto",
+        "animazioni",
+        "colori",
+        "ingrandire",
+        "leggibilità",
+        "dislessia",
+        "ipovedenti",
+        "inclusivo",
+        "colore principale",
+        "layout compatto",
+        "densità",
+        "trasparenze",
+        "piccolo",
+        "non ci vedo",
+        "occhiali"
+      ]
+    },
+    {
+      "id": "personalizzazione",
+      "patterns": [
+        "personalizzazione",
+        "personalizzare",
+        "impostazioni",
+        "area personale",
+        "comune di riferimento",
+        "carburante preferito",
+        "schermata iniziale",
+        "modifica sito",
+        "preferenze",
+        "nascondere prezzi",
+        "interfaccia",
+        "grafica",
+        "modificare interfaccia",
+        "cambiare interfaccia",
+        "modificare grafica",
+        "cambiare grafica",
+        "aspetto del sito",
+        "colori sito",
+        "cambiare colori"
+      ]
+    },
+    {
+      "id": "temascuro",
+      "patterns": [
+        "tema scuro",
+        "dark mode",
+        "notte",
+        "scuro",
+        "sfondo nero",
+        "luna",
+        "chiaro",
+        "sole",
+        "cambiare tema",
+        "luce",
+        "tema chiaro"
+      ]
+    },
+    {
+      "id": "nascondi_radarino",
+      "patterns": [
+        "nascondere radarino",
+        "nascondi radarino",
+        "nasconditi",
+        "spegni radarino",
+        "disattiva assistente",
+        "non ti voglio",
+        "come ti nascondo",
+        "togliere chat",
+        "eliminare radarino",
+        "leva radarino",
+        "nascondo radarino",
+        "disattiva radarino",
+        "togli radarino"
+      ]
+    },
+    {
+      "id": "province",
+      "patterns": [
+        "province",
+        "città",
+        "palermo",
+        "catania",
+        "messina",
+        "agrigento",
+        "siracusa",
+        "trapani",
+        "enna",
+        "ragusa",
+        "caltanissetta",
+        "regione",
+        "tutta la sicilia"
+      ]
+    },
+    {
+      "id": "risparmio",
+      "patterns": [
+        "risparmio",
+        "risparmiare",
+        "50 euro",
+        "calcolo risparmio",
+        "quanto risparmio",
+        "differenza di prezzo",
+        "risparmia",
+        "costa",
+        "prezzo",
+        "prezzi",
+        "calcola il risparmio",
+        "calcolare il risparmio"
+      ]
+    },
+    {
+      "id": "gpl_metano",
+      "patterns": [
+        "gpl",
+        "metano",
+        "elettrico",
+        "colonnine",
+        "macchina elettrica",
+        "auto elettrica",
+        "altri carburanti",
+        "gas"
+      ]
+    },
+    {
+      "id": "autostrada",
+      "patterns": [
+        "autostrada",
+        "autostrade",
+        "a18",
+        "a19",
+        "a20",
+        "casello",
+        "viaggio in autostrada"
+      ]
+    },
+    {
+      "id": "pompe_bianche",
+      "patterns": [
+        "pompa bianca",
+        "pompe bianche",
+        "eni",
+        "q8",
+        "esso",
+        "marca",
+        "brand",
+        "senza marca",
+        "marche famose",
+        "marche"
+      ]
+    },
+    {
+      "id": "sconti_fedelta",
+      "patterns": [
+        "sconto",
+        "sconti",
+        "tessera fedeltà",
+        "carta fedeltà",
+        "punti",
+        "app fedeltà",
+        "cashback",
+        "payback"
+      ]
+    },
+    {
+      "id": "orari",
+      "patterns": [
+        "orari",
+        "aperto",
+        "chiuso",
+        "apertura",
+        "chiusura",
+        "di notte",
+        "notturno",
+        "domenica",
+        "festivi",
+        "orario"
+      ]
+    },
+    {
+      "id": "pagamento",
+      "patterns": [
+        "pagare",
+        "pagamento",
+        "carta",
+        "bancomat",
+        "contanti",
+        "satispay",
+        "pos",
+        "credito",
+        "debito",
+        "carte",
+        "paypal"
+      ]
+    },
+    {
+      "id": "problema_pompa",
+      "patterns": [
+        "rotta",
+        "guasta",
+        "mangiato soldi",
+        "bloccata",
+        "fuori servizio",
+        "erogatore",
+        "soldi persi",
+        "non funziona la pompa",
+        "rubato i soldi",
+        "fregato"
+      ]
+    },
+    {
+      "id": "consigli_risparmio",
+      "patterns": [
+        "consumare meno",
+        "risparmiare di più",
+        "consigli",
+        "trucchi",
+        "consumi",
+        "consumo",
+        "come risparmio",
+        "risparmio extra"
+      ]
+    },
+    {
+      "id": "daltonismo",
+      "patterns": [
+        "daltonismo",
+        "daltonico",
+        "non vedo i colori",
+        "colori sballati",
+        "colori accessibili"
+      ]
+    },
+    {
+      "id": "dislessia",
+      "patterns": [
+        "dislessia",
+        "leggibilità",
+        "spaziatura",
+        "difficoltà a leggere",
+        "font dislessia"
+      ]
+    },
+    {
+      "id": "oled",
+      "patterns": [
+        "oled",
+        "amoled",
+        "nero assoluto",
+        "tema nero",
+        "risparmio batteria",
+        "nero vero"
+      ]
+    },
+    {
+      "id": "dati_essenziali",
+      "patterns": [
+        "dati essenziali",
+        "modalità estrema",
+        "minimalismo",
+        "zero distrazioni",
+        "solo testo",
+        "modalità testo"
+      ]
+    },
+    {
+      "id": "nascondi_incerti",
+      "patterns": [
+        "nascondi incerti",
+        "nascondere errori",
+        "togli badge rosso",
+        "filtro rossi",
+        "rimuovere prezzi falsi"
+      ]
+    },
+    {
+      "id": "reset_dati",
+      "patterns": [
+        "cancella dati",
+        "elimina dati",
+        "hard reset",
+        "ripristina app",
+        "svuota cache",
+        "reset"
+      ]
+    }
+  ]
+}

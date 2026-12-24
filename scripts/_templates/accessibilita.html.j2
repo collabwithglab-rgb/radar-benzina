@@ -1,0 +1,441 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<style>
+.perf-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.pb-basso {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.pb-medio {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.pb-alto {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.ap-highlight {
+  animation: ap-flash 2.5s ease-out;
+}
+@keyframes ap-flash {
+  0% { background-color: color-mix(in srgb, var(--accent, #2563eb) 20%, transparent); box-shadow: 0 0 0 2px var(--accent, #2563eb); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0 transparent; }
+}
+</style>
+<script>
+window.highlightSetting = function(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const group = el.closest('.ap-group');
+    if (group) {
+        group.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        group.classList.remove('ap-highlight');
+        void group.offsetWidth; // Trigger reflow
+        group.classList.add('ap-highlight');
+    } else {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+};
+</script>
+<div class="container" style="padding-top:100px; padding-bottom:24px;">
+  <a href="/" class="back-link">&#8592; Torna alla home</a>
+</div>
+
+<div class="container">
+  {% set id = 'accessibilita' %}
+{% set radarino_messages = [
+    "Sapevi che puoi cambiare il mio colore? 🎨 Se il verde di base non ti fa impazzire, puoi farmi diventare blu, viola o ambra in un attimo. Sono un vero camaleonte digitale!<br><br><button onclick=\"window.highlightSetting('apAccent')\" class='sa-link sa-btn-patch'>Personalizza Colore</button>",
+    "Hai un telefono con schermo OLED? 📱 Usa lo stile 'OLED' per avere uno sfondo nero assoluto. In questo modo i pixel si spengono completamente e risparmi un bel po' di batteria!<br><br><button onclick=\"window.highlightSetting('apVariant')\" class='sa-link sa-btn-patch'>Prova Tema OLED</button>",
+    "La batteria piange o il telefono si surriscalda? 🥵 Disattiva le transizioni e i movimenti complessi. Il sito diventerà un po' meno 'cinematografico' ma molto più reattivo, come una vecchia Panda che non si ferma mai.<br><br><button onclick=\"window.highlightSetting('apMotion')\" class='sa-link sa-btn-patch'>Riduci Animazioni</button>",
+    "Se hai una connessione lentissima, c'è un trucco: attiva il 'Font di Sistema'. Invece di scaricare il nostro font elegante, userò quello che hai già nel telefono. Il caricamento sarà letteralmente istantaneo! ⚡<br><br><button onclick=\"window.highlightSetting('apSysFont')\" class='sa-link sa-btn-patch'>Font di Sistema</button>",
+    "Io sono fiero dei miei bollini rossi (INCERTI). 🔴 Segnalano le stazioni che hanno prezzi un po' sospetti. Se però preferisci non vederli affatto e guardare solo quelli affidabili, puoi nasconderli in un colpo solo.<br><br><button onclick=\"window.highlightSetting('apHideIncerti')\" class='sa-link sa-btn-patch'>Nascondi Incerti</button>",
+    "Stanco di distrazioni? 🧘‍♂️ La modalità 'Dati Essenziali' spazza via mappe, loghi enormi e grafici, lasciandoti solo il puro testo dei prezzi. Ideale per chi va di fretta.<br><br><button onclick=\"window.highlightSetting('apEssential')\" class='sa-link sa-btn-patch'>Dati Essenziali</button>",
+    "Noi non abbiamo database nascosti e non ti profiliamo. 🛡️ Tutte queste impostazioni vivono solo nel tuo browser (Stateless). Vuoi fare tabula rasa e dimenticare tutto? Un clic e sparisce ogni traccia.<br><br><button onclick=\"window.highlightSetting('apHardReset')\" class='sa-link sa-btn-patch'>Elimina i miei dati</button>",
+    "Usi quasi sempre e solo la Classifica o il Grafico? 🏆 Non perdere tempo nella Mappa: scegli su quale pagina vuoi atterrare automaticamente non appena apri Radar Benzina.<br><br><button onclick=\"window.highlightSetting('apStartPageSelect')\" class='sa-link sa-btn-patch'>Scegli Pagina Avvio</button>",
+    "Rosso e Verde ti sembrano troppo simili? Nessun problema! 🚦 Con la Modalità Daltonici aggiungo delle chiare icone testuali accanto ai prezzi e regolo le tinte per non farti confondere.<br><br><button onclick=\"window.highlightSetting('apColorblind')\" class='sa-link sa-btn-patch'>Modalità Daltonici</button>",
+    "I testi ti sembrano tutti ammassati? 📖 Aumenta la Spaziatura del testo. È come far prendere una boccata d'aria alle lettere, riducendo la confusione visiva e facilitando la lettura veloce.<br><br><button onclick=\"window.highlightSetting('apSpacing')\" class='sa-link sa-btn-patch'>Spazia Testo</button>",
+    "Vuoi il massimo della velocità senza compromessi estetici? 🚀 Attivando lo 'Sfondo Semplice' disabiliti griglie animate e bagliori al neon, mantenendo solo un colore piatto ultra-leggero.<br><br><button onclick=\"window.highlightSetting('apSimpleBg')\" class='sa-link sa-btn-patch'>Sfondo Semplice</button>",
+    "Hai un'auto Diesel e non ti importa nulla della Benzina (o viceversa)? ⛽ Imposta il tuo carburante preferito. Filtrerò in automatico classifiche e mappe ogni volta che apri il sito.<br><br><button onclick=\"window.highlightSetting('apFuelPref')\" class='sa-link sa-btn-patch'>Carburante Preferito</button>",
+    "Preferisci avere tutto sott'occhio senza dover scrollare chilometri di pagina? 📏 Il Layout Compatto riduce gli spazi vuoti tra una stazione e l'altra, strizzando i risultati in una sola schermata.<br><br><button onclick=\"window.highlightSetting('apCompact')\" class='sa-link sa-btn-patch'>Layout Compatto</button>",
+    "Diciamo la verità: parlo troppo? 🤐 Se non sopporti questi miei banner informativi sparsi per le pagine, puoi semplicemente spegnermi. (Tranquillo, non mi offendo!).<br><br><button onclick=\"window.highlightSetting('apNoRadarino')\" class='sa-link sa-btn-patch'>Nascondi Radarino</button>",
+    "Sotto al sole estivo siciliano si fa fatica a leggere lo schermo. ☀️ Usa l'Alto Contrasto per rendere i contorni e i testi molto più netti e leggibili anche con forte luminosità esterna.<br><br><button onclick=\"window.highlightSetting('apContrast')\" class='sa-link sa-btn-patch'>Alto Contrasto</button>",
+    "Effetti vetro e trasparenze (Blur) sono belli da vedere, ma faticosi per i telefoni più anziani. 🧱 Scegli 'Sfondo solido' per rimuovere le trasparenze e far letteralmente volare i menu.<br><br><button onclick=\"window.highlightSetting('apNoGlass')\" class='sa-link sa-btn-patch'>Disattiva Trasparenze</button>",
+    "Fai fatica a leggere i prezzi o tieni il telefono lontano? 👓 Niente zoom impacciati: aumenta direttamente la grandezza del testo da qui e l'intera interfaccia si adatterà in automatico.<br><br><button onclick=\"window.highlightSetting('apFontGrande')\" class='sa-link sa-btn-patch'>Ingrandisci Testo</button>",
+    "Soffri di Dislessia o le lettere tendono a 'ballare'? 🧩 Abbiamo un font speciale, studiato appositamente per chi ha difficoltà di lettura. Lettere più pulite, spaziate e leggibili.<br><br><button onclick=\"window.highlightSetting('apDyslexia')\" class='sa-link sa-btn-patch'>Font Dislessia</button>",
+    "Quando cerchi col GPS preferisci vedere subito chi costa meno (Prezzo) o chi è girato dietro l'angolo (Distanza)? 📍 Imposta il tuo ordine predefinito per non cambiarlo ogni volta.<br><br><button onclick=\"window.highlightSetting('apSortPref')\" class='sa-link sa-btn-patch'>Ordinamento GPS</button>",
+    "Se non capisci a prima vista cosa sia cliccabile e cosa no, niente panico. 🔗 Evidenzia i link per mettere una vistosa sottolineatura permanente a tutto ciò che puoi toccare.<br><br><button onclick=\"window.highlightSetting('apHighlightLinks')\" class='sa-link sa-btn-patch'>Evidenzia Link</button>"
+] %}
+  {% include '_partials/radarino-banner.html.j2' %}
+</div>
+<section class="section" style="padding-top:24px;padding-bottom:96px">
+  <div class="container ap-wrap">
+    <div class="section-tag" style="display:inline-block;margin-bottom:12px">Area personale</div>
+    <h1 class="page-title" style="margin-bottom:10px;font-size:clamp(26px,5vw,40px)">Personalizza la tua esperienza</h1>
+    <p class="page-subtitle" style="margin-bottom:34px">
+      Queste impostazioni restano salvate <strong>su questo dispositivo</strong>. Se cambi telefono o cancelli i dati del browser, ripartono da zero. Nessun account, nessun dato inviato online.
+    </p>
+
+    <!-- Toast "Salvato" -->
+    <div id="apSaved" role="status" aria-live="polite" style="display:none;position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--accent,#2563eb);color:#fff;padding:8px 20px;border-radius:999px;font-size:13px;font-weight:600;z-index:9999;pointer-events:none">Salvato</div>
+
+    <!-- ==================== 0. RICERCA ==================== -->
+    <div id="apSearchGroup" style="margin-bottom:32px;">
+      <div class="search-wrap" style="max-width:100%; margin:0;">
+        <div class="search-box">
+          <input type="search" class="search-input" id="apSearchInput" placeholder="Cerca un'impostazione (es. colore, testo)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" style="padding-right:48px;" />
+          <span class="search-icon">&#128269;</span>
+          <button type="button" class="search-clear" id="apSearchClear" aria-label="Cancella ricerca" style="right:12px;">&times;</button>
+        </div>
+      </div>
+      <div id="apSearchEmpty" style="display:none;text-align:center;padding:16px 0 0;color:var(--text3);font-size:13px;">Nessuna impostazione trovata. Prova con altre parole.</div>
+    </div>
+
+    <!-- ==================== 1. IL TUO SPAZIO ==================== -->
+    <h3 class="faq-group-title" style="margin-top:24px">📍 Il Tuo Spazio</h3>
+
+    <!-- 1. IL TUO COMUNE -->
+    <div class="ap-group">
+      <h2>Il tuo comune <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Il tuo punto di partenza ogni mattina: i prezzi pi&ugrave; bassi del giorno nel comune che ti interessa. Stessi dati del sito, nessun calcolo nuovo, nessun account.</p>
+      <div class="ap-row">
+        <label for="apHomeZone" style="font-weight:500">Comune di riferimento</label>
+        <select id="apHomeZone" class="ap-select" aria-label="Comune di riferimento" style="flex:0 0 auto;min-width:170px"></select>
+      </div>
+      <span id="apHomeState" class="ap-hint" aria-live="polite" style="display:none"></span>
+      <div id="apHomeCard" class="ap-home-card" role="region" aria-label="Prezzi del comune scelto" hidden></div>
+      <div class="ap-quicklinks" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px">
+        <a href="/classifica.html" class="xlink">Classifica completa &#8594;</a>
+        <a href="/#ricerca" class="xlink">Cerca una stazione &#8594;</a>
+        <a href="/trend.html" class="xlink">Andamento storico &#8594;</a>
+      </div>
+    </div>
+
+    <!-- 1.5 STAZIONI PREFERITE -->
+    <div class="ap-group" id="apFavGroup" style="display:none;">
+      <h2>Le tue stazioni preferite <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Le stazioni che hai salvato per averle sempre a portata di mano.</p>
+      <div id="apFavList" style="display:flex;flex-direction:column;gap:12px;margin-top:16px;"></div>
+    </div>
+
+    <!-- 8. AVVIO SU AREA PERSONALE -->
+    <div class="ap-group">
+      <h2>Apri sempre questa pagina <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Scegli la tua schermata iniziale preferita. Appena digiti l'indirizzo del sito o usi un tuo preferito, atterrerai magicamente subito sulla pagina che desideri, saltando la Mappa standard.</p>
+      <div class="ap-row">
+        <label for="apStartPageSelect" style="font-weight:500">Avvia su</label>
+        <select id="apStartPageSelect" class="ap-select" aria-label="Pagina di avvio" style="flex:0 0 auto;min-width:170px">
+          <option value="home">Home (Mappa)</option>
+          <option value="focus">Focus Mode (Ricerca)</option>
+          <option value="classifica">Classifica</option>
+          <option value="trend">Andamento Storico</option>
+          <option value="accessibilita">Area Personale</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 8.5 ORDINAMENTO GPS PREDEFINITO -->
+    <div class="ap-group">
+      <h2>Ordinamento di Ricerca (GPS) <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Scegli come ordinare di default i risultati quando usi la ricerca geolocalizzata (per evitare di doverlo cambiare ogni volta).</p>
+      <div class="ap-seg" id="apSortPref" role="group" aria-label="Ordinamento Ricerca">
+        <button type="button" data-val="dist" aria-pressed="true">Distanza (Pi&ugrave; vicini)</button>
+        <button type="button" data-val="price" aria-pressed="false">Prezzo (Pi&ugrave; economici)</button>
+      </div>
+    </div>
+
+    <!-- 2. CARBURANTE PREFERITO -->
+    <div class="ap-group">
+      <h2>Carburante preferito <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Imposta il tuo filtro globale per Mappa, Ricerca e Classifiche. Decidi quale carburante vuoi avere subito a portata di mano appena apri il sito.</p>
+      <div class="ap-seg" id="apFuelPref" role="group" aria-label="Carburante preferito">
+        <button type="button" data-val="benzina" aria-pressed="true">Benzina</button>
+        <button type="button" data-val="gasolio" aria-pressed="false">Gasolio</button>
+        <button type="button" data-val="entrambi" aria-pressed="false">Entrambi</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== 2. ACCESSIBILITÀ VISIVA ==================== -->
+    <h3 class="faq-group-title" style="margin-top:48px">👁️ Accessibilit&agrave; Visiva</h3>
+
+    <!-- 3. GRANDEZZA TESTO -->
+    <div class="ap-group">
+      <h2>Grandezza del testo <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Aumenta o riduci in proporzione tutti i testi dell'applicazione. L'impaginazione si adatterà automaticamente in modo fluido senza mai rompere l'interfaccia.</p>
+      <div class="ap-seg" id="apFont" role="group" aria-label="Grandezza del testo">
+        <button type="button" data-val="70" aria-pressed="false">Molto piccolo</button>
+        <button type="button" data-val="90" aria-pressed="false">Piccolo</button>
+        <button type="button" data-val="100" aria-pressed="true">Normale</button>
+        <button type="button" data-val="112" aria-pressed="false" id="apFontGrande">Grande</button>
+        <button type="button" data-val="125" aria-pressed="false">Molto grande</button>
+      </div>
+    </div>
+
+    <!-- 3.5 FONT ALTA LEGGIBILITÀ -->
+    <div class="ap-group">
+      <h2>Font ad alta leggibilit&agrave; <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Cambia il font in uno stile senza grazie e pi&ugrave; spaziato, ottimizzato per facilitare la lettura a chi ha dislessia.</p>
+      <div class="ap-row">
+        <span>Font dislessia</span>
+        <button type="button" class="ap-toggle" id="apDyslexia" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- 3.6 SPAZIATURA TESTO -->
+    <div class="ap-group">
+      <h2>Spaziatura del testo <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Aumenta lo spazio tra le righe e le lettere per ridurre l'affollamento visivo e migliorare la concentrazione.</p>
+      <div class="ap-row">
+        <span>Testo pi&ugrave; spaziato</span>
+        <button type="button" class="ap-toggle" id="apSpacing" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- 5.5 DALTONISMO -->
+    <div class="ap-group">
+      <h2>Modalit&agrave; per daltonici <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Aggiunge icone esplicite (&#9989; o &#9888;&#65039;) ai badge e regola i colori rosso e verde per renderli pi&ugrave; facilmente distinguibili.</p>
+      <div class="ap-row">
+        <span>Colori accessibili</span>
+        <button type="button" class="ap-toggle" id="apColorblind" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== 3. ASPETTO E TEMA ==================== -->
+    <h3 class="faq-group-title" style="margin-top:48px">🎨 Aspetto e Tema</h3>
+
+    <!-- 9. TEMA CHIARO/SCURO (info) -->
+    <div class="ap-group">
+      <h2>Tema chiaro / scuro <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Il tema si cambia con il pulsante &#9728;/&#9789; in basso a destra, su ogni pagina. La scelta resta salvata.</p>
+    </div>
+
+    <!-- COLORE PRINCIPALE -->
+    <div class="ap-group">
+      <h2>Colore Principale <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Personalizza il colore dei bottoni e delle selezioni in tutta l'app.</p>
+      <div class="ap-seg" id="apAccent" role="group" aria-label="Colore Principale">
+        <button type="button" data-val="default" aria-pressed="true">Verde (Default)</button>
+        <button type="button" data-val="blue" aria-pressed="false">Blu</button>
+        <button type="button" data-val="purple" aria-pressed="false">Viola</button>
+        <button type="button" data-val="amber" aria-pressed="false">Ambra</button>
+      </div>
+    </div>
+
+    <!-- 7. STILE TEMA -->
+    <div class="ap-group">
+      <h2>Stile del tema <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Una variante estetica dai toni caldi e tenui per sfondi e box, applicabile sia sul tema chiaro che scuro. Meno contrasto, più relax visivo.</p>
+      <div class="ap-seg" id="apVariant" role="group" aria-label="Stile del tema">
+        <button type="button" data-val="default" aria-pressed="true">Standard</button>
+        <button type="button" data-val="soft" aria-pressed="false">Morbido</button>
+        <button type="button" data-val="oled" aria-pressed="false">OLED</button>
+      </div>
+    </div>
+
+    <!-- 5. ALTO CONTRASTO -->
+    <div class="ap-group">
+      <h2>Alto contrasto <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Aumenta il contrasto di testo e bordi. I colori dei badge restano invariati.</p>
+      <div id="apContrastHint" class="ap-hint" style="display:none;color:var(--accent,#2563eb)">Il tuo dispositivo preferisce contrasto elevato &mdash; puoi attivarlo qui.</div>
+      <div class="ap-row">
+        <span>Contrasto elevato</span>
+        <button type="button" class="ap-toggle" id="apContrast" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+
+
+
+    <!-- ==================== 3.5 PERFORMANCE E OTTIMIZZAZIONE ==================== -->
+    <h3 class="faq-group-title" style="margin-top:48px">🚀 Performance e Ottimizzazione</h3>
+
+    <!-- DISATTIVA TRASPARENZE -->
+    <div class="ap-group">
+      <h2>Disattiva Trasparenze <span class="perf-badge pb-basso">Impatto: Quasi Zero 🚀</span></h2>
+      <p class="ap-hint">Rimuove l'effetto vetro sfocato da menu e card, rendendoli solidi e opachi. Alleggerisce moltissimo il carico di rendering.</p>
+      <div class="ap-row">
+        <span>Sfondo solido</span>
+        <button type="button" class="ap-toggle" id="apNoGlass" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- RIDUCI ANIMAZIONI -->
+    <div class="ap-group">
+      <h2>Riduci le animazioni <span class="perf-badge pb-basso">Impatto: Zero 🚀</span></h2>
+      <p class="ap-hint">Disattiva transizioni e movimenti complessi. Utile per risparmiare preziosa CPU e migliorare la stabilità su dispositivi datati.</p>
+      <div id="apMotionHint" class="ap-hint" style="display:none;color:var(--accent,#2563eb)">Il tuo dispositivo preferisce animazioni ridotte &mdash; puoi attivarle qui.</div>
+      <div class="ap-row">
+        <span>Animazioni ridotte</span>
+        <button type="button" class="ap-toggle" id="apMotion" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- SFONDO SEMPLICE -->
+    <div class="ap-group">
+      <h2>Sfondo Semplice <span class="perf-badge pb-basso">Impatto: Zero 🚀</span></h2>
+      <p class="ap-hint">Nasconde la griglia animata e il bagliore al neon, mantenendo solo un colore piatto per massimizzare la durata della batteria.</p>
+      <div class="ap-row">
+        <span>Sfondo essenziale</span>
+        <button type="button" class="ap-toggle" id="apSimpleBg" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- FONT DI SISTEMA -->
+    <div class="ap-group">
+      <h2>Font di Sistema <span class="perf-badge pb-basso">Impatto: Leggerissimo</span></h2>
+      <p class="ap-hint">Usa il font gi&agrave; installato nel tuo dispositivo invece del font personalizzato, per un caricamento del testo totalmente istantaneo e a zero consumo di dati.</p>
+      <div class="ap-row">
+        <span>Font nativo</span>
+        <button type="button" class="ap-toggle" id="apSysFont" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- ==================== 4. COMFORT ED EXTRA ==================== -->
+    <h3 class="faq-group-title" style="margin-top:48px">⚡ Comfort ed Extra</h3>
+
+    <!-- 6. NASCONDI INCERTI -->
+    <div class="ap-group">
+      <h2>Nascondi i prezzi incerti <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Nasconde automaticamente i prezzi segnalati come sospetti da <strong>tutte</strong> le schermate (Classifiche, Mappa e Ricerca). Di base è disattivato: preferiamo mostrarteli con un bollino rosso per la massima trasparenza.</p>
+      <div class="ap-row">
+        <span>Nascondi incerti</span>
+        <button type="button" class="ap-toggle" id="apHideIncerti" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- DISATTIVA RADARINO -->
+    <div class="ap-group">
+      <h2>Nascondi l'Assistente Radarino <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Disattiva il banner dell'assistente virtuale Radarino presente in varie pagine del sito. Ideale per chi desidera un'interfaccia ancora più pulita.</p>
+      <div class="ap-row">
+        <span>Nascondi Radarino</span>
+        <button type="button" class="ap-toggle" id="apNoRadarino" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- LAYOUT COMPATTO -->
+    <div class="ap-group">
+      <h2>Densit&agrave; Liste (Layout compatto) <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Riduce le spaziature e compatta le classifiche e i risultati di ricerca per farti vedere pi&ugrave; stazioni in una sola schermata senza dover scorrere.</p>
+      <div class="ap-row">
+        <span>Layout compatto</span>
+        <button type="button" class="ap-toggle" id="apCompact" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+
+
+    <!-- HIGHLIGHT LINKS -->
+    <div class="ap-group">
+      <h2>Evidenzia i Link <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Sottolineatura permanente per tutto ci&ograve; che &egrave; cliccabile, utile per orientarsi pi&ugrave; facilmente nei testi.</p>
+      <div class="ap-row">
+        <span>Link sottolineati</span>
+        <button type="button" class="ap-toggle" id="apHighlightLinks" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- LEFT ALIGN -->
+    <div class="ap-group">
+      <h2>Allinea a Sinistra <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">Forza l'allineamento a bandiera (a sinistra) per tutti i testi e i titoli dell'app, disattivando le centrature originali.</p>
+      <div class="ap-row">
+        <span>Testo a sinistra</span>
+        <button type="button" class="ap-toggle" id="apLeftAlign" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+    <!-- 10. SCORCIATOIE -->
+    <div class="ap-group">
+      <h2>Le tue scorciatoie <span class="perf-badge pb-basso">Impatto: Basso</span></h2>
+      <p class="ap-hint">I preferiti e la ricerca a schermo intero (focus mode) sono nella pagina di ricerca.</p>
+      <div class="ap-row">
+        <a href="/#ricerca" class="xlink">Vai alla ricerca e ai preferiti &#8594;</a>
+      </div>
+    </div>
+
+
+    <!-- ==================== 5. MODALITÀ ESTREME ==================== -->
+    <h3 class="faq-group-title" style="margin-top:48px; color:var(--amber,#f59e0b);">⚠️ Modalit&agrave; Estreme</h3>
+
+    <!-- ESSENTIAL -->
+    <div class="ap-group" style="border-color:var(--amber-glow,rgba(245,158,11,0.15));">
+      <h2>Dati Essenziali <span class="perf-badge pb-basso">Impatto: Zero 🚀</span></h2>
+      <p class="ap-hint">Nasconde mappa geografica, loghi grandi e grafici dei trend. Rimane solo il puro testo, ideale per abbattere le distrazioni.</p>
+      <div class="ap-row">
+        <span style="font-weight:600">Focus testuale</span>
+        <button type="button" class="ap-toggle" id="apEssential" aria-pressed="false" style="flex:0 0 auto;min-width:96px">Attiva</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== 6. GESTIONE DATI ==================== -->
+    <h3 class="faq-group-title" style="margin-top:48px">🛠️ Gestione Dati</h3>
+    
+    <!-- Reset -->
+    <style>
+      .ap-btn-info summary::-webkit-details-marker { display: none; }
+      .ap-btn-info summary { list-style: none; }
+      .ap-btn-info[open] summary svg { transform: rotate(180deg); }
+      .ap-btn-info summary svg { transition: transform 0.2s ease; }
+    </style>
+    <div class="ap-reset" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:16px;flex-wrap:wrap;">
+      
+      <!-- RIPRISTINA -->
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column;">
+        <button type="button" id="apReset" style="width:100%;font-size:12px;padding:10px 14px;background:var(--surface,rgba(255,255,255,.05));color:var(--text2,#94a3b8);border:1px solid var(--card-border,rgba(255,255,255,.1));border-radius:12px;cursor:pointer;transition:all 0.2s;">Ripristina impostazioni</button>
+        <details class="ap-btn-info" style="margin-top:8px;text-align:center;">
+          <summary style="font-size:11px;font-weight:600;color:var(--text3);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:4px;opacity:0.8;">Info <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div style="font-size:11.5px;color:var(--text3);margin-top:6px;line-height:1.4;">Resetta solo testo, animazioni, contrasto e stile del tema.</div>
+        </details>
+      </div>
+
+      <!-- COPIA LINK -->
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column;">
+        <button type="button" id="apExportPrefs" style="width:100%;font-size:12px;font-weight:600;padding:10px 14px;background:transparent;color:var(--blue,#3b82f6);border:1px solid rgba(59,130,246,0.3);border-radius:12px;cursor:pointer;transition:all 0.2s;">Copia link impostazioni</button>
+        <details class="ap-btn-info" style="margin-top:8px;text-align:center;">
+          <summary style="font-size:11px;font-weight:600;color:var(--text3);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:4px;opacity:0.8;">Info <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div style="font-size:11.5px;color:var(--text3);margin-top:6px;line-height:1.4;">Genera un link per portare le preferenze su un altro dispositivo.</div>
+        </details>
+      </div>
+
+      <!-- ELIMINA DATI -->
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column;">
+        <button type="button" id="apHardReset" style="width:100%;font-size:12px;padding:10px 14px;background:transparent;color:var(--red,#ef4444);border:1px solid rgba(239,68,68,0.3);border-radius:12px;cursor:pointer;transition:all 0.2s;">Elimina tutti i dati</button>
+        <details class="ap-btn-info" style="margin-top:8px;text-align:center;">
+          <summary style="font-size:11px;font-weight:600;color:var(--text3);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:4px;opacity:0.8;">Info <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div style="font-size:11.5px;color:var(--text3);margin-top:6px;line-height:1.4;">Cancella tutto (comune, preferiti, ecc.) e riporta l'app a zero.</div>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="faq-blog-bridge" style="margin-top:32px;text-align:center;display:flex;flex-direction:column;gap:16px;">
+      <a href="/#faq-pwa" class="xlink" data-pwa-install style="font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface,rgba(255,255,255,.05));padding:12px 24px;border-radius:99px;margin:0 auto;text-decoration:none;">
+        &#128241; Installa Radar Benzina come app &#8594;
+      </a>
+      <p>Domande? Consulta le <a href="/#faq" class="xlink">domande frequenti</a> o scopri <a href="/#come-funziona" class="xlink">come funziona</a> il progetto.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script defer src="{{ bp }}/js/favorites.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/a11y-prefs.js?v={{ asset_v }}"></script>
+{% endblock %}

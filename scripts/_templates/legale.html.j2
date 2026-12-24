@@ -1,0 +1,258 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<div class="container" style="padding-top:100px; padding-bottom:24px;">
+  <a href="/" class="back-link">&#8592; Torna alla home</a>
+</div>
+
+<div class="container">
+  {% set id = 'legale' %}
+{% set radarino_messages = [
+    "Ti chiedi chi ci sia dietro questo progetto? 🕵️‍♂️ Nessuna multinazionale oscura, solo io, Giuseppe, uno sviluppatore siciliano. Se vuoi scrivermi o mandarmi un feedback, trovi i miei contatti qui sotto.<br><br><button onclick=\"window.highlightLegalSection('sec-titolare')\" class='sa-link sa-btn-patch'>Chi è il Titolare?</button>",
+    "Odio i banner dei Cookie tanto quanto te. 🍪 Ecco perché ho costruito l'intero sito in modo che non usi NESSUN cookie di tracciamento. Zero, nada. Navighi libero senza nulla da accettare!<br><br><button onclick=\"window.highlightLegalSection('sec-cookie')\" class='sa-link sa-btn-patch'>Leggi sui Cookie</button>",
+    "Hai paura che venda la tua email? 🛑 Non te la chiedo nemmeno! La newsletter è stata chiusa e il sito non raccoglie più nessun indirizzo.<br><br><button onclick=\"window.highlightLegalSection('sec-dati')\" class='sa-link sa-btn-patch'>Quali dati trattiamo?</button>",
+    "Sai cosa registro quando navighi? 🛡️ Niente. Il sito è fatto solo di pagine e file già pronti: nessun modulo di iscrizione, nessun account, nessun profilo.<br><br><button onclick=\"window.highlightLegalSection('sec-finalita')\" class='sa-link sa-btn-patch'>Finalità e base giuridica</button>",
+    "Eri iscritto alla newsletter? 📭 Il servizio è cessato: il tuo indirizzo non viene più usato per nessun invio. Se vuoi farlo cancellare basta scrivermi.<br><br><button onclick=\"window.highlightLegalSection('sec-conservazione')\" class='sa-link sa-btn-patch'>Periodo di conservazione</button>",
+    "Sotto al cofano usiamo servizi enormi come GitHub e Vercel per far girare il sito. ⚙️ Qui trovi scritto chi sono, cosa fanno e dove si trovano.<br><br><button onclick=\"window.highlightLegalSection('sec-estero')\" class='sa-link sa-btn-patch'>Dove vanno i dati?</button>",
+    "Il GDPR è una cosa seria. ⚖️ Hai il diritto di sapere quali dati abbiamo, di chiederne la correzione, o di pretendere l'oblio totale. E per farlo basta scriverci una mail informale, senza burocrazia!<br><br><button onclick=\"window.highlightLegalSection('sec-diritti')\" class='sa-link sa-btn-patch'>I tuoi Diritti</button>",
+    "Ricorda sempre una cosa: i prezzi che vedi non me li invento io. 🏛️ Sono comunicati dai gestori direttamente al Ministero. Io mi limito a prenderli, pulirli dai difetti matematici, e mostrateli gratis.<br><br><button onclick=\"window.highlightLegalSection('term-limiti')\" class='sa-link sa-btn-patch'>Natura dei Dati</button>",
+    "Prima di guidare 30 km per un pieno, fatti furbo! 🚗 Siccome un gestore potrebbe dimenticarsi di aggiornare il prezzo sul portale ministeriale, il prezzo esposto alla pompa fisica ha sempre l'ultima parola.<br><br><button onclick=\"window.highlightLegalSection('term-limiti')\" class='sa-link sa-btn-patch'>Leggi i Termini</button>",
+    "La 'Mediana' è il mio superpotere. 🦸‍♂️ Se un gestore si sbaglia a digitare e mette la benzina a 9€, se usassimo la 'Media aritmetica' tutti i prezzi sembrerebbero altissimi! Con la Mediana io neutralizzo gli errori.<br><br><button onclick=\"window.highlightLegalSection('term-metodo')\" class='sa-link sa-btn-patch'>Metodologia Statistica</button>",
+    "Questo sito è un hobby nato per la Sicilia, non una grande azienda. 🏝️ Non abbiamo un 'SLA' (garanzia di tempo online). Se un giorno i server ministeriali si bloccano, io vado in pausa caffè con loro!<br><br><button onclick=\"window.highlightLegalSection('term-disponibilita')\" class='sa-link sa-btn-patch'>Disponibilità Servizio</button>",
+    "Hai mai visto bollini Rossi ('Incerti') in classifica? 🔴 Li metto io! È il mio modo trasparente per dirti: 'Ehi, questo prezzo matematicamente mi puzza, prendilo con le pinze'.<br><br><button onclick=\"window.highlightLegalSection('term-metodo')\" class='sa-link sa-btn-patch'>Bollini e Anomalie</button>",
+    "A chi appartiene il sito? 🧑‍💻 L'ha creato Giuseppe, ma il codice ora è open source: puoi leggerlo, usarlo e modificarlo. I dati dei carburanti invece arrivano dal Ministero.<br><br><button onclick=\"window.highlightLegalSection('term-ip')\" class='sa-link sa-btn-patch'>Codice e dati</button>",
+    "Il tema Scuro o Chiaro che hai scelto in Area Personale resta solo nel tuo telefono! 📱 Noi non sappiamo come lo stai usando perché usiamo il 'localStorage'. Il tuo browser, le tue regole.<br><br><button onclick=\"window.highlightLegalSection('sec-cookie')\" class='sa-link sa-btn-patch'>Dove salvo le impostazioni?</button>",
+    "Se un giorno dovessi cambiare queste noiose regole legali, aggiornerò la data in cima alla pagina. 📅 Niente giochetti, patti chiari e amicizia lunga.<br><br><button onclick=\"window.highlightLegalSection('sec-modifiche')\" class='sa-link sa-btn-patch'>Modifiche alle regole</button>",
+    "In caso di liti spaziali tra avvocati, il campo di battaglia sarà il tribunale di Palermo! ⚔️ (Ma speriamo di non arrivarci mai, qui siamo tutti per il risparmio pacifico).<br><br><button onclick=\"window.highlightLegalSection('term-foro')\" class='sa-link sa-btn-patch'>Foro Competente</button>",
+    "Hai notato che non ti chiedo mai di cliccare su semafori e strisce pedonali? 🚦 Senza moduli di iscrizione da difendere, il Captcha non serve più. Un servizio esterno in meno!<br><br><button onclick=\"window.highlightLegalSection('sec-destinatari')\" class='sa-link sa-btn-patch'>Chi sono i fornitori?</button>",
+    "Font, mappa e modulo di supporto arrivano da servizi esterni. 🗺️ Quando si caricano, il fornitore vede il tuo indirizzo IP, come succede con qualsiasi sito.<br><br><button onclick=\"window.highlightLegalSection('sec-destinatari')\" class='sa-link sa-btn-patch'>Servizi esterni</button>",
+    "E il tuo Indirizzo IP? 🕵️‍♂️ Serve a chi ospita il sito per farti arrivare le pagine. Io non lo salvo e non lo collego a nessun altro dato.<br><br><button onclick=\"window.highlightLegalSection('sec-dati')\" class='sa-link sa-btn-patch'>Gestione Indirizzi IP</button>",
+    "Questa pagina si divide in due scudi protettivi: 🛡️ La prima metà protegge te (La Privacy Policy GDPR), la seconda metà protegge noi (I Termini di Servizio). Un patto equo per farti risparmiare in sicurezza.<br><br><button onclick=\"window.highlightLegalSection('term-servizio')\" class='sa-link sa-btn-patch'>Leggi i Termini</button>"
+] %}
+  {% include '_partials/radarino-banner.html.j2' %}
+</div>
+
+<section class="section legal-page" id="legale" style="padding-top:24px">
+  <div class="container">
+
+    <div class="section-header reveal" style="text-align:left;margin-bottom:40px">
+      <div class="section-tag">Trasparenza</div>
+      <h1 class="page-title">Privacy</h1>
+      <p class="page-subtitle">Informativa sul trattamento dei dati personali ai sensi dell&rsquo;art.&nbsp;13 del Regolamento UE 2016/679 (GDPR) e Termini di utilizzo del servizio.</p>
+      <p class="legal-updated">Ultimo aggiornamento: <strong>24 dicembre 2026</strong></p>
+    </div>
+
+<style>
+.legale-highlight {
+  animation: legal-flash 2.5s ease-out;
+  border-radius: 8px;
+}
+@keyframes legal-flash {
+  0% { background-color: color-mix(in srgb, var(--accent, #10b981) 15%, transparent); box-shadow: 0 0 0 2px var(--accent, #10b981); transform: scale(1.01); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+}
+</style>
+<script>
+window.highlightLegalSection = function(elementId) {
+    const el = document.getElementById(elementId);
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('legale-highlight');
+        void el.offsetWidth; // Trigger reflow
+        el.classList.add('legale-highlight');
+    }
+};
+</script>
+
+    <!-- ── INFORMATIVA SULLA PRIVACY ── -->
+    <div class="legal-card reveal">
+      <h2 class="legal-h2">Informativa sulla Privacy</h2>
+
+      <div class="legal-section" id="sec-titolare">
+        <h3 class="legal-h3">1. Titolare del trattamento</h3>
+        <p class="legal-p">Il titolare del trattamento dei dati personali è <strong>Giuseppe Pappalardo</strong>, raggiungibile all&rsquo;indirizzo e-mail <a href="mailto:collab.with.glab@gmail.com" class="legal-link">collab.with.glab@gmail.com</a>.</p>
+        <p class="legal-p">Non è nominato un Responsabile della Protezione dei Dati (DPO) in quanto il trattamento non rientra nei casi obbligatori previsti dall&rsquo;art.&nbsp;37 GDPR.</p>
+      </div>
+
+      <div class="legal-section" id="sec-dati">
+        <h3 class="legal-h3">2. Dati personali trattati</h3>
+        <p class="legal-p">Per consultare Radar Benzina non serve un account e il sito non chiede né raccoglie indirizzi e-mail. I dati personali trattati sono:</p>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Dato</th><th>Quando</th><th>Finalità</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Indirizzo IP</strong></td>
+              <td>A ogni visita, come per qualsiasi sito web</td>
+              <td>Consegna delle pagine e sicurezza, a cura del fornitore di hosting. Radar Benzina non lo salva e non lo associa ad altri dati</td>
+            </tr>
+            <tr>
+              <td><strong>Messaggi di supporto</strong></td>
+              <td>Solo se scrivi via e-mail o compili il modulo nella pagina <a href="/supporto.html" class="legal-link">Supporto</a></td>
+              <td>Risposta alle richieste e miglioramento del servizio</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="legal-p"><strong>Newsletter:</strong> il servizio è cessato a dicembre 2026. Gli indirizzi e-mail non vengono più raccolti né usati per invii. Il motivo è spiegato in <a href="/articoli/addio-newsletter.html" class="legal-link">questo articolo</a>.</p>
+        <p class="legal-p">Il sito non utilizza cookie di profilazione, pixel di tracciamento, analytics né alcuna altra tecnologia di tracciamento degli utenti.</p>
+      </div>
+
+      <div class="legal-section" id="sec-finalita">
+        <h3 class="legal-h3">3. Finalità e base giuridica del trattamento</h3>
+
+        <h4 class="legal-h4">3.1 Funzionamento e sicurezza del sito</h4>
+        <p class="legal-p"><strong>Finalità:</strong> mostrare le pagine richieste e proteggere il servizio da abusi.</p>
+        <p class="legal-p"><strong>Base giuridica:</strong> legittimo interesse del titolare (art.&nbsp;6, par.&nbsp;1, lett.&nbsp;f GDPR) alla sicurezza e alla continuità operativa del servizio.</p>
+
+        <h4 class="legal-h4">3.2 Richieste di supporto</h4>
+        <p class="legal-p"><strong>Finalità:</strong> leggere e gestire i messaggi che scegli di inviare.</p>
+        <p class="legal-p"><strong>Base giuridica:</strong> legittimo interesse del titolare (art.&nbsp;6, par.&nbsp;1, lett.&nbsp;f GDPR) a rispondere alle richieste ricevute.</p>
+      </div>
+
+      <div class="legal-section" id="sec-destinatari">
+        <h3 class="legal-h3">4. Destinatari e responsabili del trattamento</h3>
+        <p class="legal-p">I dati personali possono essere trattati, nella misura strettamente necessaria, dai seguenti fornitori:</p>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Fornitore</th><th>Ruolo</th><th>Paese</th><th>Garanzie</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vercel Inc.</strong></td>
+              <td>Hosting del sito</td>
+              <td>USA</td>
+              <td>EU–US Data Privacy Framework</td>
+            </tr>
+            <tr>
+              <td><strong>Google LLC</strong> (Gmail)</td>
+              <td>Casella di posta che riceve i messaggi inviati all&rsquo;indirizzo di contatto</td>
+              <td>USA</td>
+              <td>Clausole Contrattuali Standard UE</td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Inc.</strong></td>
+              <td>Codice del progetto e aggiornamento quotidiano dei prezzi. In passato ospitava anche la lista degli iscritti alla newsletter, in un repository privato</td>
+              <td>USA</td>
+              <td>EU–US Data Privacy Framework</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="legal-p">Alcune parti del sito vengono caricate direttamente da servizi esterni, che in quel momento ricevono il tuo indirizzo IP:</p>
+        <ul class="legal-list">
+          <li><strong>Google Fonts</strong>: i caratteri del sito;</li>
+          <li><strong>OpenStreetMap</strong>: le immagini della mappa, che di norma arrivano da qui. Riceve quindi anche la zona di mappa che stai guardando;</li>
+          <li><strong>CARTO</strong>: le immagini della mappa, solo se scegli di inserire una tua chiave personale. La chiave resta salvata nel tuo browser e viene inviata soltanto a CARTO per scaricare la mappa;</li>
+          <li><strong>Tally</strong>: il modulo di segnalazione, con i dati che scegli di scrivere.</li>
+        </ul>
+        <p class="legal-p">Nessun dato personale viene ceduto a terzi per finalità di marketing, profilazione o pubblicità.</p>
+      </div>
+
+      <div class="legal-section" id="sec-estero">
+        <h3 class="legal-h3">5. Trasferimento verso paesi terzi</h3>
+        <p class="legal-p">I fornitori indicati nella tabella della sezione&nbsp;4 hanno sede negli Stati Uniti. Il trasferimento dei dati avviene sulla base delle garanzie indicate in tabella. L&rsquo;elenco aggiornato delle misure adottate da ciascun fornitore è disponibile nelle rispettive informative sulla privacy.</p>
+      </div>
+
+      <div class="legal-section" id="sec-conservazione">
+        <h3 class="legal-h3">6. Periodo di conservazione</h3>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Dato</th><th>Conservazione</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Indirizzo IP</td>
+              <td>Non conservato da Radar Benzina; il fornitore di hosting applica i tempi indicati nella propria informativa</td>
+            </tr>
+            <tr>
+              <td>Messaggi di supporto</td>
+              <td>Per il tempo necessario a gestire la richiesta</td>
+            </tr>
+            <tr>
+              <td>Indirizzi e-mail raccolti in passato per la newsletter</td>
+              <td>Non più usati per invii. Per chiederne la cancellazione scrivi a <a href="mailto:collab.with.glab@gmail.com" class="legal-link">collab.with.glab@gmail.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legal-section" id="sec-diritti">
+        <h3 class="legal-h3">7. Diritti dell&rsquo;interessato</h3>
+        <p class="legal-p">Ai sensi degli artt.&nbsp;15–22 GDPR, hai il diritto di:</p>
+        <ul class="legal-list">
+          <li><strong>Accesso</strong> (art.&nbsp;15): ottenere conferma che siano trattati dati che ti riguardano e richiederne copia.</li>
+          <li><strong>Rettifica</strong> (art.&nbsp;16): richiedere la correzione di dati inesatti.</li>
+          <li><strong>Cancellazione</strong> (art.&nbsp;17): richiedere la cancellazione dei tuoi dati (&ldquo;diritto all&rsquo;oblio&rdquo;). Se eri iscritto alla newsletter, basta un&rsquo;e-mail all&rsquo;indirizzo qui sotto.</li>
+          <li><strong>Limitazione del trattamento</strong> (art.&nbsp;18): richiedere la sospensione del trattamento in determinati casi.</li>
+          <li><strong>Portabilità</strong> (art.&nbsp;20): ricevere i dati in formato strutturato e leggibile da dispositivo automatico.</li>
+          <li><strong>Opposizione</strong> (art.&nbsp;21): opporsi al trattamento basato su legittimo interesse.</li>
+          <li><strong>Revoca del consenso</strong> (art.&nbsp;7): revocare in qualsiasi momento un consenso già dato, ad esempio quello alla vecchia newsletter, senza effetti retroattivi.</li>
+        </ul>
+        <p class="legal-p">Per esercitare i tuoi diritti, scrivi a <a href="mailto:collab.with.glab@gmail.com" class="legal-link">collab.with.glab@gmail.com</a>. Le richieste riceveranno risposta entro 30 giorni dalla ricezione.</p>
+        <p class="legal-p">Hai inoltre il diritto di proporre reclamo all&rsquo;autorità di controllo competente: <strong>Garante per la protezione dei dati personali</strong> &mdash; <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" class="legal-link">www.garanteprivacy.it</a>.</p>
+      </div>
+
+      <div class="legal-section" id="sec-cookie">
+        <h3 class="legal-h3">8. Cookie e tecnologie di tracciamento</h3>
+        <p class="legal-p">Radar Benzina non utilizza cookie di alcuna natura (tecnici, analitici o di profilazione) né tecnologie equivalenti. Le preferenze (tema, accessibilità, comune, stazioni salvate, eventuale chiave personale per la mappa) sono memorizzate in <code>localStorage</code>, sul dispositivo dell&rsquo;utente, e non vengono inviate a Radar Benzina. Non è pertanto richiesto alcun banner cookie ai sensi del Provvedimento del Garante dell&rsquo;8 maggio 2014 e delle Linee guida del 2021.</p>
+      </div>
+
+      <div class="legal-section" id="sec-modifiche">
+        <h3 class="legal-h3">9. Modifiche all&rsquo;informativa</h3>
+        <p class="legal-p">Il titolare si riserva di modificare la presente informativa per adeguarla a variazioni normative o tecniche. La data di &ldquo;ultimo aggiornamento&rdquo; in cima alla pagina indicherà sempre la versione vigente.</p>
+      </div>
+    </div>
+
+    <!-- ── TERMINI DI UTILIZZO ── -->
+    <div class="legal-card reveal" style="margin-top:32px">
+      <h2 class="legal-h2">Termini di utilizzo</h2>
+
+      <div class="legal-section" id="term-servizio">
+        <h3 class="legal-h3">1. Descrizione del servizio</h3>
+        <p class="legal-p">Radar Benzina è un servizio informativo gratuito, indipendente e senza pubblicità, che elabora e presenta i prezzi dei carburanti in Sicilia a partire dai dati pubblicati quotidianamente dal Ministero delle Imprese e del Made in Italy (MIMIT) ai sensi del D.L.&nbsp;245/2023.</p>
+        <p class="legal-p">Il servizio comprende: consultazione dei prezzi sul sito web, installabile anche come app, ricerca di stazioni di servizio e visualizzazione cartografica.</p>
+      </div>
+
+      <div class="legal-section" id="term-limiti">
+        <h3 class="legal-h3">2. Natura dei dati e limitazioni di responsabilità</h3>
+        <p class="legal-p">I prezzi visualizzati provengono dai file CSV pubblicati dal MIMIT e riflettono le comunicazioni effettuate dai gestori degli impianti. Radar Benzina non verifica né certifica l&rsquo;accuratezza delle comunicazioni dei gestori e non è responsabile di:</p>
+        <ul class="legal-list">
+          <li>prezzi errati o non aggiornati comunicati dai gestori al Ministero;</li>
+          <li>prezzi modificati alla pompa dopo l&rsquo;ultima comunicazione al MIMIT (il dato pubblicato è quello dell&rsquo;ultima comunicazione registrata);</li>
+          <li>mancata pubblicazione o ritardo nella pubblicazione del file MIMIT (segnalato con apposito avviso sul sito);</li>
+          <li>eventuali differenze tra il prezzo comunicato al Ministero, mostrato senza arrotondamenti, e quello esposto alla pompa.</li>
+        </ul>
+        <p class="legal-p">I dati sono forniti a scopo puramente informativo. Prima di percorrere distanze significative è consigliabile verificare il prezzo direttamente presso la stazione.</p>
+      </div>
+
+      <div class="legal-section" id="term-metodo">
+        <h3 class="legal-h3">3. Metodologia statistica</h3>
+        <p class="legal-p">Le medie pubblicate sono calcolate tramite <strong>mediana</strong> (non media aritmetica) sui prezzi self-service in Sicilia, escludendo le stazioni con dati segnalati come <strong>INCERTO</strong> (prezzi anomali rilevati da controlli statistici). Le stazioni con dati incerti rimangono comunque visibili nel servizio di ricerca, contrassegnate dall&rsquo;apposito badge, in conformità al principio di trasparenza del progetto.</p>
+      </div>
+
+      <div class="legal-section" id="term-ip">
+        <h3 class="legal-h3">4. Licenza del codice e origine dei dati</h3>
+        <p class="legal-p">Il codice sorgente di Radar Benzina è pubblico su <a href="https://github.com/collabwithglab-rgb/radar-benzina" target="_blank" rel="noopener" class="legal-link">GitHub</a> ed è distribuito con licenza MIT: puoi usarlo, modificarlo e ridistribuirlo, anche a fini commerciali, conservando l&rsquo;avviso di copyright e il testo della licenza.</p>
+        <p class="legal-p">I dati sui prezzi provengono dal MIMIT e restano soggetti alle condizioni della fonte, indicate nella <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti" target="_blank" rel="noopener" class="legal-link">pagina ufficiale del dataset</a>.</p>
+        <p class="legal-p">Il marchio &ldquo;Radar Benzina™&rdquo; è un identificativo informale del progetto e non costituisce marchio registrato.</p>
+      </div>
+
+      <div class="legal-section" id="term-disponibilita">
+        <h3 class="legal-h3">5. Disponibilità del servizio</h3>
+        <p class="legal-p">Radar Benzina è un progetto personale e gratuito. Non viene garantito alcun livello di servizio (SLA). Il servizio può essere sospeso, modificato o interrotto in qualsiasi momento senza preavviso. L&rsquo;aggiornamento giornaliero dei dati è automatizzato ma può essere ritardato o saltato in caso di indisponibilità delle fonti MIMIT o dei servizi di infrastruttura.</p>
+      </div>
+
+      <div class="legal-section" id="term-foro">
+        <h3 class="legal-h3">6. Legge applicabile e foro competente</h3>
+        <p class="legal-p">I presenti Termini sono regolati dalla legge italiana. Per qualsiasi controversia è competente il Foro di Palermo, salvo che la normativa applicabile preveda un foro diverso inderogabile a tutela del consumatore.</p>
+      </div>
+    </div>
+
+    <p class="legal-footer-note">Per qualsiasi domanda su privacy o termini: <a href="mailto:collab.with.glab@gmail.com" class="legal-link">collab.with.glab@gmail.com</a></p>
+
+    <div class="faq-blog-bridge" style="margin-top:24px">
+      <p>Consulta anche le <a href="/#faq-privacy" class="xlink">FAQ sulla privacy</a>, la <a href="/#faq-newsletter" class="xlink">FAQ sulla chiusura della newsletter</a>, oppure invia un feedback dalla pagina <a href="/supporto.html" class="xlink">Supporto</a>.</p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

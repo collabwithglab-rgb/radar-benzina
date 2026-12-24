@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Perché ho chiuso la newsletter (e aperto il codice) — Radar Benzina</title>
+<meta name="description" content="Google ha limitato l'account da cui partivano le email, scambiandole per spam. Radar Benzina resta gratuito sul web, si installa come app e da oggi è open sourc">
+<meta name="theme-color" content="#0a0f1a" id="metaThemeColor">
+<meta name="geo.region" content="IT-82">
+<meta name="geo.placename" content="Sicilia, Italia">
+<meta name="geo.position" content="37.5;14.0">
+<meta name="ICBM" content="37.5, 14.0">
+<meta name="google-site-verification" content="PbE7L6--tv5kRT46wyou0Xb6_1VCSNa04zeiBp3cTbk" />
+<link rel="canonical" href="https://radar-benzina.vercel.app/articoli/addio-newsletter.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Radar Benzina">
+<meta property="og:title" content="Perché ho chiuso la newsletter (e aperto il codice) — Radar Benzina">
+<meta property="og:description" content="Google ha limitato l'account da cui partivano le email, scambiandole per spam. Radar Benzina resta gratuito sul web, si installa come app e da oggi è open sourc">
+<meta property="og:url" content="https://radar-benzina.vercel.app/articoli/addio-newsletter.html">
+<meta property="og:image" content="https://radar-benzina.vercel.app/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://radar-benzina.vercel.app/og-image.png">
+<meta name="twitter:title" content="Perché ho chiuso la newsletter (e aperto il codice) — Radar Benzina">
+<meta name="twitter:description" content="Google ha limitato l'account da cui partivano le email, scambiandole per spam. Radar Benzina resta gratuito sul web, si installa come app e da oggi è open sourc">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Radar Benzina">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rb-theme')||'dark');}catch(_){document.documentElement.setAttribute('data-theme','dark');}})();
+(function(){try{var sp=localStorage.getItem('rb-start-page');var allowed={'focus':1,'classifica':1,'trend':1,'accessibilita':1};if(!sp||!allowed[sp])return;var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;if(location.hash||location.search)return;if(document.referrer&&document.referrer.indexOf(location.origin)===0)return;location.replace(sp==='focus'?'/?focus=1':('/'+sp+'.html'));}catch(_){}})();
+(function(){try{var e=document.documentElement,l=localStorage,v,f;f=l.getItem('rb-fontscale');if(f==='70'||f==='90'||f==='112'||f==='125')e.style.fontSize=f+'%';if(v=l.getItem('rb-motion'))e.setAttribute('data-rb-motion',v);if(v=l.getItem('rb-contrast'))e.setAttribute('data-rb-contrast',v);if(v=l.getItem('rb-theme-variant'))e.setAttribute('data-theme-variant',v);if(v=l.getItem('rb-dyslexia'))e.setAttribute('data-rb-dyslexia',v);if(v=l.getItem('rb-spacing'))e.setAttribute('data-rb-spacing',v);if(v=l.getItem('rb-colorblind'))e.setAttribute('data-rb-colorblind',v);if(v=l.getItem('rb-essential'))e.setAttribute('data-rb-essential',v);if(v=l.getItem('rb-no-glass'))e.setAttribute('data-rb-no-glass',v);if(v=l.getItem('rb-highlight-links'))e.setAttribute('data-rb-highlight-links',v);if(v=l.getItem('rb-left-align'))e.setAttribute('data-rb-left-align',v);if(v=l.getItem('rb-accent'))e.setAttribute('data-rb-accent',v);if(v=l.getItem('rb-layout-compact'))e.setAttribute('data-rb-layout','compact');if(v=l.getItem('rb-simple-bg'))e.setAttribute('data-rb-simple-bg',v);if(v=l.getItem('rb-sysfont'))e.setAttribute('data-rb-sysfont',v);if(v=l.getItem('rb-no-radarino'))e.setAttribute('data-rb-no-radarino',v);}catch(_){}})();
+</script>
+<link rel="stylesheet" href="../css/tokens.css?v=645f1448" fetchpriority="high">
+<link rel="stylesheet" href="../css/base.css?v=645f1448" fetchpriority="high">
+<link rel="stylesheet" href="../css/components.css?v=645f1448">
+<link rel="stylesheet" href="../css/tutorial.css?v=645f1448">
+<link rel="stylesheet" href="../css/pages.css?v=645f1448">
+
+<script defer src="../js/state.js?v=645f1448"></script>
+<script defer src="../js/utils.js?v=645f1448"></script>
+<script defer src="../js/ui-feedback.js?v=645f1448"></script>
+<script defer src="../js/data-loader.js?v=645f1448"></script>
+<script defer src="../js/chart-trend-engine.js?v=645f1448"></script>
+<script defer src="../js/chart-trend-interactions.js?v=645f1448"></script>
+<script defer src="../js/sparklines.js?v=645f1448"></script>
+<script defer src="../js/render-prices.js?v=645f1448"></script>
+<script defer src="../js/render-top3.js?v=645f1448"></script>
+<script defer src="../js/nav.js?v=645f1448"></script>
+<script defer src="../js/theme.js?v=645f1448"></script>
+
+<script defer src="../js/tutorial.js?v=645f1448"></script>
+<script defer src="../js/timeline.js?v=645f1448"></script>
+<script defer src="../js/render-classifica.js?v=645f1448"></script>
+<script defer src="../js/bg-effects.js?v=645f1448"></script>
+<script defer src="../js/app.js?v=645f1448"></script>
+<script defer src="../js/pwa-install.js?v=645f1448"></script>
+<script defer src="../js/page-transition.js?v=645f1448"></script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Perch\u00e9 ho chiuso la newsletter (e aperto il codice)",
+  "description": "Google ha limitato l\u0027account da cui partivano le email, scambiandole per spam. Radar Benzina resta gratuito sul web, si installa come app e da oggi \u00e8 open source.",
+  "image": "https://radar-benzina.vercel.app/og-image.png",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Person",
+    "name": "Giuseppe Pappalardo",
+    "url": "https://radar-benzina.vercel.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Radar Benzina",
+    "url": "https://radar-benzina.vercel.app/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://radar-benzina.vercel.app/articoli/addio-newsletter.html"
+  },
+  "inLanguage": "it",
+  "about": {
+    "@type": "Thing",
+    "name": "Prezzi carburante Sicilia"
+  }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://radar-benzina.vercel.app/"
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://radar-benzina.vercel.app/blog.html"
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Perch\u00e9 ho chiuso la newsletter (e aperto il codice)",
+      "item": "https://radar-benzina.vercel.app/articoli/addio-newsletter.html"
+    }
+    
+  ]
+}
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+
+<!-- Background effects -->
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"><canvas id="bgGridCanvas" class="bg-grid-beams" aria-hidden="true"></canvas></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<!-- Mobile nav overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand"><span>&#9981;</span> Radar Benzina</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <button class="nav-close" id="navClose" aria-label="Chiudi menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/blog.html" class="nav-blog-pill nav-active">Blog</a></li>
+      <li><a href="/#ricerca">Cerca</a></li>
+      <li><a href="/classifica.html">Classifica</a></li>
+      <li><a href="/trend.html">Trend</a></li>
+      <li><a href="/#come-funziona">Come funziona</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/accessibilita.html">Area Personale</a></li>
+      <li><a href="/supporto.html">Supporto <span class="nav-mobile-robot" aria-hidden="true">🤖</span></a></li>
+      <li><a href="/legale.html">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+<style>
+.nav-mobile-robot { display: inline-block; animation: radarinoJumpLoop 4s infinite ease-in-out; transform-origin: bottom center; margin-left: 6px; font-size: 1.1em; }
+@media (min-width: 900px) { .nav-mobile-robot { display: none !important; } }
+</style>
+
+
+<main id="main-content">
+
+
+<div class="container" style="padding-top:100px">
+  <a href="/blog.html" class="back-link">&#8592; Torna al blog</a>
+</div>
+
+<article class="article-page">
+  <div class="container container-narrow">
+
+    <!-- Article header -->
+    <header class="article-header">
+      <span class="blog-tag blog-tag-articoli">Articolo</span>
+      <time class="article-date" datetime="2026-12-24">24 dic 2026</time>
+      <h1 class="article-title">Perché ho chiuso la newsletter (e aperto il codice)</h1>
+      <p class="article-subtitle">Google ha limitato l'account da cui partivano le email, scambiandole per spam. Radar Benzina resta gratuito sul web, si installa come app e da oggi è open source.</p>
+      <div class="article-author">
+        <div class="article-author-avatar">GP</div>
+        <div class="article-author-info">
+          <span class="article-author-name">Giuseppe Pappalardo</span>
+          <span class="article-author-role">Creatore di Radar Benzina</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Article body -->
+    <div class="article-body">
+      
+<script>
+/* I vecchi link di disiscrizione arrivano qui con email e token nell'URL: li togliamo subito. */
+if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+</script>
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>In breve</h2>
+
+  <p>Il report di <a href="/" class="xlink">Radar Benzina</a> via email <strong>non esiste più</strong>. Il sito invece resta esattamente dov'è: gratuito, senza pubblicità, senza account, con i prezzi aggiornati ogni giorno.</p>
+
+  <p>Se eri iscritto non devi fare nulla: non riceverai altre email. Per avere i prezzi sempre a portata di mano puoi <a href="/#faq-pwa" class="xlink">installare Radar Benzina come app</a> sul telefono o sul computer.</p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>Perché ho chiuso la newsletter</h2>
+
+  <p>Il motivo è molto meno poetico di quanto vorrei. Le email partivano da un <strong>normalissimo account Gmail</strong>: ogni mattina, in automatico, una per ogni iscritto. Era il modo più semplice per tenere tutto a costo zero, e da marzo ha fatto il suo dovere.</p>
+
+  <p>Il problema è che, visti da fuori, tanti messaggi quasi identici spediti ogni giorno somigliano parecchio allo spam. E infatti Google li ha <strong>segnalati come tali</strong> e ha <strong>limitato il mio account</strong>.</p>
+
+  <p>Potevo passare a un servizio di invio professionale, certo. Ma avrebbe voluto dire un altro pezzo da mantenere e, prima o poi, dei costi. Radar Benzina è nato <a href="/#faq-gratuito" class="xlink">gratuito al 100%</a> e così deve restare. L'email era <em>uno</em> dei modi per leggere dati che sul sito ci sono già tutti.</p>
+
+  <p>In nove mesi il sistema ha spedito <strong>oltre 5.000 email</strong>, tutte in automatico, senza che nessuno premesse un pulsante. Per rispetto della privacy non condivido statistiche su chi era iscritto. Ma c'era chi quella mail la apriva ogni mattina, e chiuderla <strong>mi dispiace davvero</strong>. D'ora in poi resta l'applicazione, e va bene così.</p>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Quanto lavoro c'è dietro</h2>
+
+  <p>Dietro Radar Benzina non c'è un'azienda: ci sono solo io, studente universitario e <strong>unico sviluppatore</strong>, con l'aiuto dell'intelligenza artificiale. Un po' dal Mac, un po' dal computer fisso. Prima di aprire il codice mi sono tolto la curiosità di fare due conti con la cronologia di GitHub:</p>
+
+  <ul>
+    <li><strong>tra le 200 e le 250 ore</strong> di lavoro, stimate dagli orari delle modifiche;</li>
+    <li><strong>63 giornate</strong> passate sul codice, quasi tutte tra marzo e maggio 2026;</li>
+    <li><strong>1.044 modifiche</strong> salvate, senza contare gli aggiornamenti automatici dei prezzi. Il record è di <strong>66 in un solo giorno</strong>, il 26 maggio;</li>
+    <li><strong>232 di queste fatte di notte</strong>, tra mezzanotte e le quattro. Più di una su cinque;</li>
+    <li><strong>circa 90.000 righe</strong> scritte, e più della metà poi cancellate o rifatte;</li>
+    <li><strong>centinaia di milioni di token</strong> di intelligenza artificiale: è una stima a spanne, perché a ogni richiesta l'AI rilegge anche il codice che c'è già.</li>
+  </ul>
+
+  <p>Tutto questo per rispondere a una domanda sola: <em>"dove costa meno la benzina oggi?"</em>. Messa così sembra una follia. Ma se anche una sola persona risparmia qualche euro al pieno, per me il valore è <strong>inestimabile</strong>.</p>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Com'era: una delle ultime email</h2>
+
+  <p>Radar Benzina è <a href="/articoli/perche-nato-progetto.html" class="xlink">nato proprio come newsletter</a>, molto prima di avere un sito. Mi sembrava giusto salutarla con una foto: questo è il report del 24 dicembre 2026.</p>
+
+  <figure class="article-figure">
+    <img src="/img/blog/ultima-newsletter.jpg" width="1280" height="4740" alt="Report email di Radar Benzina del 24 dicembre 2026: medie nazionali, grafico degli ultimi 30 giorni e Top 3 dei distributori più economici in Sicilia" class="article-img" style="max-height:none" loading="lazy">
+    <figcaption class="article-figcaption">La prima parte del report del 24 dicembre 2026: medie, andamento e Top 3 Sicilia. Sotto continuava con i prezzi comune per comune.</figcaption>
+  </figure>
+
+  <p>Tutto quello che vedi qui è ancora disponibile: le medie sono in <a href="/" class="xlink">homepage</a>, l'andamento nella pagina <a href="/trend.html" class="xlink">Trend</a>, i distributori più economici nella <a href="/classifica.html" class="xlink">Classifica</a>.</p>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>Al posto dell'email: l'app</h2>
+
+  <p>Radar Benzina si può installare come una vera app, <strong>senza passare dallo store</strong>. Si apre a schermo intero, ha la sua icona e si aggiorna da sola:</p>
+
+  <ul>
+    <li><strong>iPhone e iPad:</strong> apri il sito con Safari, tocca Condividi e poi «Aggiungi a schermata Home».</li>
+    <li><strong>Android:</strong> apri il sito con Chrome, tocca il menu con i tre puntini e poi «Installa app».</li>
+    <li><strong>Mac:</strong> con Safari scegli File e poi «Aggiungi al Dock»; con Chrome o Edge clicca l'icona Installa nella barra dell'indirizzo.</li>
+    <li><strong>Windows:</strong> con Chrome o Edge clicca l'icona Installa nella barra dell'indirizzo.</li>
+  </ul>
+
+  <p>Trovi la <a href="/#faq-pwa" class="xlink">guida passo per passo</a> nelle domande frequenti.</p>
+</section>
+
+<!-- SEZIONE 6 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">06</span>Il progetto diventa open source</h2>
+
+  <p>C'è anche una buona notizia. Il codice di Radar Benzina era privato soprattutto per proteggere gli indirizzi degli iscritti. Senza newsletter quel motivo non c'è più, quindi <strong>ho aperto tutto</strong>: da oggi chiunque può leggere come vengono calcolati i prezzi, controllare che i conti tornino, proporre miglioramenti o creare la propria versione.</p>
+
+  <p>Il codice è su <a href="https://github.com/collabwithglab-rgb/radar-benzina" class="xlink" target="_blank" rel="noopener">GitHub</a>, con licenza MIT. Gli indirizzi email degli iscritti <strong>non</strong> fanno parte del codice pubblicato.</p>
+</section>
+
+<!-- SEZIONE 7 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">07</span>E il mio indirizzo email?</h2>
+
+  <p>Non viene più usato per nessun invio e il sito non raccoglie più indirizzi. Per qualsiasi richiesta sui tuoi dati, compresa la cancellazione, scrivi a <a href="mailto:collab.with.glab@gmail.com" class="xlink">collab.with.glab@gmail.com</a>. I dettagli sono nella pagina <a href="/legale.html" class="xlink">Privacy</a>.</p>
+
+  <div class="article-closing-cta">
+    <p>A chi ha aperto quella mail ogni mattina: <strong>grazie davvero</strong>. È da lì che è partito tutto. Radar Benzina continua, ti aspetto sul <a href="/">sito</a>! 🚀</p>
+  </div>
+</section>
+
+
+    </div>
+
+    <!-- Back to blog CTA -->
+    <footer class="article-footer">
+      <div class="article-footer-divider"></div>
+      <p class="article-footer-thanks">Grazie per aver letto fino a qui! 🙏🏻</p>
+      <a href="/blog.html" class="article-footer-back">&#8592; Torna al blog</a>
+    </footer>
+
+  </div>
+</article>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand"><span>&#9981;</span> Radar Benzina</div>
+    <p class="footer-copy">Dalla Sicilia con &#10084;&#65039;</p>
+    <div class="footer-links">
+      <a href="https://github.com/collabwithglab-rgb/radar-benzina" target="_blank" rel="noopener"><svg class="footer-gh-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Codice su GitHub</a>
+      <a href="mailto:collab.with.glab@gmail.com">Contatto</a>
+      <a href="/supporto.html">Supporto</a>
+      <a href="/legale.html">Privacy</a>
+    </div>
+    <p class="footer-legal" id="footerLegal">Dati ufficiali MIMIT &middot; Analisi indipendente &middot; Nessuna affiliazione</p>
+    <p class="footer-version" id="footerVersion"></p>
+  </div>
+</footer>
+
+
+<!-- Theme toggle (floating) -->
+<button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" title="Cambia tema">
+  <svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  <svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.4" y1="5.4" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="18.6" y2="18.6"/><line x1="5.4" y1="18.6" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="18.6" y2="5.4"/></svg>
+</button>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Torna su">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+</button>
+
+
+
+</body>
+</html>

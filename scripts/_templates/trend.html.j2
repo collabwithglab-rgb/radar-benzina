@@ -1,0 +1,188 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<div class="container" style="padding-top:100px; padding-bottom:24px;">
+  <a href="/" class="back-link">&#8592; Torna alla home</a>
+</div>
+
+<div class="container">
+  {% set id = 'trend' %}
+{% set radarino_messages = [
+    "Sto calcolando l'andamento del mercato... 📡 Attendi un istante e ti dirò esattamente se oggi conviene fare il pieno o aspettare.<br><br><a href=\"/?focus=1\" class='sa-link sa-btn-patch'>Cerca un distributore nel frattempo</a>",
+    "Che fatica leggere i grafici finanziari! 😅 Tranquillo, ci penso io: se il Semaforo qui sotto è verde, vai a fare il pieno. Se è rosso, metti solo 20€ e aspetta qualche giorno.<br><br><button onclick=\"var el = document.getElementById('semaforoPienoContainer'); if(el) el.scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Guarda il Semaforo</button>",
+    "Vuoi scoprire i micro-spostamenti di mercato prima di tutti? 🔍 Usa i pulsanti del grafico per guardare l'andamento a 14 giorni. Vedrai l'oscillazione dei prezzi al centesimo!<br><br><button onclick=\"var el = document.getElementById('btnTrend14'); if(el) { el.click(); document.getElementById('btnTrendBoth').scrollIntoView({behavior: 'smooth', block: 'center'}); }\" class='sa-link sa-btn-patch'>Analizza ultimi 14 giorni</button>"
+] %}
+  {% include '_partials/radarino-banner.html.j2' %}
+</div>
+<section class="section" id="trend-hero" style="padding-top:24px; padding-bottom:0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Andamento</div>
+      <h1 class="page-title">Andamento prezzo benzina e gasolio in Sicilia</h1>
+      <p class="page-subtitle">Mediana Sicilia vs media nazionale Italia &middot; Self-service &middot; Aggiornato ogni giorno con dati MIMIT</p>
+    </div>
+    <div class="trend-snapshot reveal" id="trendSnapshot">
+      <div class="trend-snap-item">
+        <div class="trend-snap-fuel">🟢 Benzina</div>
+        <div class="trend-snap-price" id="trendSnapBenzina">—</div>
+        <div class="trend-snap-delta" id="trendSnapDeltaB"></div>
+      </div>
+      <div class="trend-snap-sep"></div>
+      <div class="trend-snap-item">
+        <div class="trend-snap-fuel">⚫ Gasolio</div>
+        <div class="trend-snap-price" id="trendSnapGasolio">—</div>
+        <div class="trend-snap-delta" id="trendSnapDeltaG"></div>
+      </div>
+      <div class="trend-snap-sep"></div>
+      <div class="trend-snap-item trend-snap-minor">
+        <div class="trend-snap-fuel">📊 Stazioni</div>
+        <div class="trend-snap-price" id="trendSnapStazioni">—</div>
+        <div class="trend-snap-delta">monitorate oggi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trend" style="padding-top:24px;padding-bottom:40px">
+  <div class="container">
+    <div id="semaforoPienoContainer" class="reveal"></div>
+    <div class="chart-card reveal">
+      <div class="chart-header">
+        <div class="chart-title">
+          <span class="tag-text">Andamento <span class="live-status"><span class="live-led"></span>Live</span></span>
+          <span>Confronto Sicilia vs Italia</span>
+        </div>
+        <span class="trend-delta" id="trendDelta"></span>
+      </div>
+      <div class="chart-toolbar">
+        <div class="chart-toggles">
+          <button class="chart-toggle active" data-mode="both" id="btnTrendBoth">Sicilia + Italia</button>
+          <button class="chart-toggle" data-mode="sicilia" id="btnTrendSicilia">Solo Sicilia</button>
+          <button class="chart-toggle" data-mode="italia">Solo Italia</button>
+        </div>
+        <div class="chart-toolbar-sep"></div>
+        <div class="chart-range-toggles">
+          <button class="chart-range active" data-range="90" id="btnTrend90">90g</button>
+          <button class="chart-range" data-range="60">60g</button>
+          <button class="chart-range" data-range="30">30g</button>
+          <button class="chart-range" data-range="14" id="btnTrend14">14g</button>
+        </div>
+      </div>
+      <div class="chart-container" id="chartContainerWrap">
+        <canvas id="trendChart" role="img" aria-label="Grafico andamento prezzi benzina e gasolio in Sicilia negli ultimi 90 giorni">
+          Grafico non disponibile. Consulta i dati nella tabella sottostante.
+        </canvas>
+        <div class="chart-crosshair" id="chartCrosshair"></div>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+      <div class="chart-legend" id="chartLegend">
+        <span><span class="chart-legend-dot" style="background:#22c55e"></span>Benzina Sicilia</span>
+        <span><span class="chart-legend-dot" style="background:rgba(34,197,94,.7)"></span>Benzina Italia <small style="opacity:.6">(tratteggio)</small></span>
+        <span><span class="chart-legend-dot" style="background:#3b82f6"></span>Gasolio Sicilia</span>
+        <span><span class="chart-legend-dot" style="background:rgba(59,130,246,.7)"></span>Gasolio Italia <small style="opacity:.6">(tratteggio)</small></span>
+      </div>
+      <div class="chart-note" id="chartNote" style="display:none;text-align:center;font-size:11px;color:var(--text3);margin-top:10px;font-style:italic"></div>
+      <div class="chart-stats" id="chartStats"></div>
+      <div class="chart-insight" id="trendInsight" style="display:none">
+        <span class="chart-insight-icon" id="trendInsightIcon"></span>
+        <span class="chart-insight-text"><strong id="trendInsightTitle"></strong> · <span id="trendInsightText"></span></span>
+      </div>
+    </div>
+    <div class="trend-compare reveal" id="trendCompare" style="display:none">
+      <div class="trend-compare-intro">
+        <span class="trend-compare-intro-icon">🇮🇹</span>
+        <span class="trend-compare-intro-text">Quanto paghiamo rispetto alla media italiana?</span>
+      </div>
+      <div class="trend-compare-grid" id="trendCompareGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trend-guide" style="padding-top:16px;padding-bottom:0">
+  <div class="container">
+    <details class="trend-guide-accordion reveal">
+      <summary class="trend-guide-summary">
+        <span class="trend-guide-summary-icon">💡</span>
+        <span>Come leggere il grafico</span>
+        <span class="trend-guide-chevron">+</span>
+      </summary>
+      <div class="trend-guide-body">
+        <div class="trend-guide-grid">
+          <div class="trend-guide-item">
+            <div class="trend-guide-dot" style="background:#22c55e"></div>
+            <div class="trend-guide-content">
+              <div class="trend-guide-label">Linea verde continua</div>
+              <p>Mediana benzina Sicilia — il 50% delle stazioni costa meno, il 50% costa di più.</p>
+            </div>
+          </div>
+          <div class="trend-guide-item">
+            <div class="trend-guide-dot" style="background:#3b82f6"></div>
+            <div class="trend-guide-content">
+              <div class="trend-guide-label">Linea blu continua</div>
+              <p>Mediana gasolio Sicilia — stesso principio, calcolata su tutte le stazioni self-service.</p>
+            </div>
+          </div>
+          <div class="trend-guide-item">
+            <div class="trend-guide-dot trend-guide-dot--dashed" style="border-color:rgba(34,197,94,.7)"></div>
+            <div class="trend-guide-content">
+              <div class="trend-guide-label">Linea tratteggiata</div>
+              <p>Media nazionale italiana. Se la linea siciliana sta sopra, paghiamo di più.</p>
+            </div>
+          </div>
+          <div class="trend-guide-item">
+            <div class="trend-guide-dot trend-guide-dot--pulse" style="background:var(--text3)"></div>
+            <div class="trend-guide-content">
+              <div class="trend-guide-label">Pallino finale</div>
+              <p>Dato di oggi. Tocca il grafico per vedere i valori di ogni giorno.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="trend-links" style="padding-top:20px;padding-bottom:60px">
+  <div class="container">
+    <div class="trend-links-bar reveal">
+      <span class="trend-links-label">Approfondisci</span>
+      <div class="trend-links-list">
+        <a href="/#faq-mediana" class="trend-link-pill xlink">📊 Perché la mediana?</a>
+        <a href="/#faq-confronto" class="trend-link-pill xlink">🇮🇹 Sicilia vs Italia</a>
+        <a href="/#come-funziona" class="trend-link-pill xlink">⚙️ Come funziona</a>
+        <a href="/classifica.html" class="trend-link-pill xlink">🏆 Classifica</a>
+        <a href="/blog.html" class="trend-link-pill xlink-blog">📝 Blog</a>
+        <a href="/supporto.html" class="trend-link-pill xlink">💬 Supporto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Osservatore Dinamico Radarino - Super Ottimizzato
+document.addEventListener('DOMContentLoaded', () => {
+    const benzSnap = document.getElementById('trendSnapBenzina');
+    const gasSnap = document.getElementById('trendSnapGasolio');
+    
+    // Se i dati sono già caricati prima del DOMContentLoaded
+    if (benzSnap && benzSnap.innerText !== '—' && gasSnap && gasSnap.innerText !== '—') {
+        document.querySelectorAll('.dyn-val-benzina').forEach(el => el.innerText = benzSnap.innerText);
+        document.querySelectorAll('.dyn-val-gasolio').forEach(el => el.innerText = gasSnap.innerText);
+        return;
+    }
+
+    const observer = new MutationObserver((mutations, obs) => {
+        if (benzSnap && benzSnap.innerText !== '—' && gasSnap && gasSnap.innerText !== '—') {
+            document.querySelectorAll('.dyn-val-benzina').forEach(el => el.innerText = benzSnap.innerText);
+            document.querySelectorAll('.dyn-val-gasolio').forEach(el => el.innerText = gasSnap.innerText);
+            obs.disconnect(); // Spegne l'osservatore appena ha finito: ZERO impatto performance!
+        }
+    });
+    
+    const snap = document.getElementById('trendSnapshot');
+    if (snap) {
+        observer.observe(snap, { childList: true, subtree: true, characterData: true });
+    }
+});
+</script>
+
+{% endblock %}

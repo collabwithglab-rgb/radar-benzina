@@ -1,0 +1,160 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+<div class="classifica-page">
+  <div class="container" style="padding-top:100px; padding-bottom:24px;">
+  <a href="/" class="back-link">&#8592; Torna alla home</a>
+  </div>
+  {% include '_partials/stale-banner.html.j2' %}
+
+  <!-- RADARINO BANNER -->
+  <div class="container">
+  {% set id = 'classifica' %}
+{% set radarino_messages = [
+    "Sapevi come filtro la classifica? 🧹 Scarto i prezzi servito, le varianti premium e gli aggiornamenti più vecchi di 10 giorni, e segnalo le anomalie statistiche con il badge INCERTO.<br><br><a href=\"/#faq-filtri\" class='sa-link sa-btn-patch'>Scopri come filtro</a>",
+    "Hai notato chi c'è quasi sempre sul podio? 🥇 Le cosiddette 'Pompe Bianche'. Non avendo enormi loghi di multinazionali da mantenere, riescono spesso a offrire il prezzo più basso dell'isola.<br><br><a href=\"/#faq\" class='sa-link sa-btn-patch'>Scopri le Pompe Bianche</a>",
+    "Ti chiedi mai quanto risparmi davvero? 💰 Se la Mediana siciliana è 1.850€ e qui trovi qualcuno a 1.750€, su un pieno di 50 litri stai risparmiando ben 5 euro netti. Una colazione offerta!<br><br><button onclick=\"document.getElementById('clSearchInput').focus(); document.getElementById('clSearchInput').scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Cerca il tuo Comune</button>",
+    "Attenzione alle tessere fedeltà. 💳 A volte uno sconto di 2 centesimi al litro viene applicato su un prezzo base altissimo. La Classifica non mente: ti mostro sempre e solo il prezzo nudo e crudo.<br><br><a href=\"/#faq\" class='sa-link sa-btn-patch'>Leggi le FAQ</a>",
+    "Perché vedi solo prezzi 'Self-Service'? ⛽ È l'unico modo per essere equi. Se includessi il 'Servito', dove il benzinaio ti fa il pieno, confronteremmo mele con pere. Solo Self, zero sorprese.<br><br><a href=\"/#faq-filtri\" class='sa-link sa-btn-patch'>Solo Self-Service</a>",
+    "Non vedi il tuo distributore di fiducia in classifica? 🤷‍♂️ Se il gestore 'dimentica' di comunicare i prezzi al Ministero per più di 10 giorni, io lo taglio fuori per proteggere la precisione della classifica.<br><br><a href=\"/#faq-filtri\" class='sa-link sa-btn-patch'>Scopri come filtro</a>",
+    "Vuoi vedere se il tuo paese è nella Top 10? 🔍 Usa la barra di ricerca qui sotto: digita il nome del tuo comune e la classifica si aggiornerà in un decimo di secondo, filtrando la Sicilia intera.<br><br><button onclick=\"document.getElementById('clSearchInput').focus(); document.getElementById('clSearchInput').scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Filtra per Comune</button>",
+    "Vedi una coccarda rossa o arancione su un prezzo? 🔴 Significa che il mio algoritmo lo ritiene sospetto (Anomalia Statistica). Puoi nasconderli tutti cliccando su 'Nascondi incerti' qui sotto.<br><br><button onclick=\"document.getElementById('clHideIncerti').scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Nascondi Prezzi Incerti</button>",
+    "A volte un prezzo sembra fantastico, ma la stazione è chiusa. 🚧 I nostri dati si aggiornano una volta al giorno, ma non abbiamo telecamere live sulle pompe. Se trovi un errore, segnalalo al gestore!<br><br><a href=\"/#faq-precisione\" class='sa-link sa-btn-patch'>Cosa fare in caso di errori?</a>",
+    "Usi il Gasolio al posto della Benzina? 🛢️ Nessun problema. Clicca il pulsante 'Gasolio' qui sotto e l'intero podio e la classifica si ricalcoleranno in un lampo, senza nemmeno ricaricare la pagina.<br><br><button onclick=\"document.getElementById('clControlPill').scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Cambia Carburante</button>",
+    "Stanco di scorrere su e giù per confrontare la tua zona con il resto della Sicilia? 📱 Vai nell'Area Personale e attiva il 'Layout Compatto': stringerò le righe per farti vedere il doppio dei risultati!<br><br><a href=\"/accessibilita.html\" class='sa-link sa-btn-patch'>Attiva Layout Compatto</a>",
+    "Siamo rigorosi. ⚖️ Se due stazioni hanno esattamente lo stesso prezzo millimetrico, le ordiniamo in modo alfabetico. Nessuna preferenza, nessun algoritmo nascosto. Solo matematica pura.<br><br><a href=\"/#come-funziona\" class='sa-link sa-btn-patch'>Come funziona il calcolo</a>",
+    "Credi che un distributore a 30 km da te sia più conveniente? 🚗 Fai attenzione! Consumare 3 litri di benzina per andare a risparmiare 2 euro sul pieno è un autogoal matematico. Controlla prima i vicini!<br><br><button onclick=\"document.getElementById('clSearchInput').focus(); document.getElementById('clSearchInput').scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Cerca vicino a te</button>",
+    "Vuoi tenere la Classifica sempre a portata di mano? 📌 Dal menu del browser (es. Safari o Chrome) scegli 'Aggiungi a schermata Home'. Avrai un'icona come una vera app, leggerissima e senza store!<br><br><a href=\"/#faq-pwa\" class='sa-link sa-btn-patch'>Crea la tua App</a>",
+    "Ti domandi perché usiamo il pallino verde 'Affidabile'? 🟢 Serve a premiare chi fa le cose per bene. Se un gestore aggiorna costantemente i prezzi per settimane senza salti strani, merita visibilità.<br><br><a href=\"/#faq-affidabile\" class='sa-link sa-btn-patch'>Cos'è il bollino Verde?</a>",
+    "Hai notato che non ci sono filtri per 'Provincia'? 🗺️ Lo abbiamo fatto di proposito. Cercare direttamente il tuo Comune è 100 volte più veloce e ti dà un risultato molto più preciso e utile.<br><br><button onclick=\"document.getElementById('clSearchInput').focus(); document.getElementById('clSearchInput').scrollIntoView({behavior: 'smooth', block: 'center'});\" class='sa-link sa-btn-patch'>Usa la ricerca Comune</button>",
+    "Tutti i prezzi che vedi non hanno bisogno di complessi calcoli server per essere ordinati. ⚡ Il tuo stesso telefono scarica il pacchetto e ordina tutto localmente in millisecondi. Zero attese!<br><br><a href=\"/articoli/architettura-serverless-zero-costi.html\" class='sa-link sa-btn-patch'>Architettura Serverless</a>",
+    "Se la Classifica ti sembra un muro di testo noioso, prova la modalità 'Dati Essenziali' nell'Area Personale. 🧘‍♂️ Toglierò i loghi e la grafica, lasciandoti solo una lista ultra-minimal e velocissima.<br><br><a href=\"/accessibilita.html\" class='sa-link sa-btn-patch'>Modalità Essenziale</a>",
+    "Vuoi capire come è cambiata la classifica negli ultimi 30 giorni? 📉 Passa alla pagina Trend. Lì disegno grafici basati sullo scarto interquartile... tranquillo, è un parolone che spiego in modo semplice!<br><br><a href=\"/trend.html\" class='sa-link sa-btn-patch'>Guarda i Trend Storici</a>",
+    "Ti ricordi che questi sono dati Open Data gratuiti? 🇮🇹 Nessuno dovrebbe farti pagare per sapere dove la benzina costa meno. Noi scarichiamo i dati pubblici, li puliamo e te li serviamo su un piatto d'argento.<br><br><a href=\"/#faq-fonte-dati\" class='sa-link sa-btn-patch'>La magia degli Open Data</a>"
+] %}
+    {% include '_partials/radarino-banner.html.j2' %}
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container container-narrow" style="text-align:center;padding-bottom:40px; padding-top:24px;">
+      <div class="section-tag">Classifica</div>
+      <h1 class="page-title">Classifica distributori benzina e gasolio più economici in Sicilia</h1>
+      <p class="page-subtitle" id="classificaIntro">
+        Prezzi del <strong id="classificaDate">&mdash;</strong>
+        &middot; <strong id="classificaStationsCount">&mdash;</strong> stazioni monitorate
+        <span id="classificaHash" style="display:block;margin-top:6px"></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PODIO SICILIA -->
+  <section class="container" style="padding-top:24px" aria-labelledby="podioTitle">
+    <div class="section-header">
+      <div class="section-tag">&#127942; Podio Sicilia</div>
+      <h2 class="section-h2" id="podioTitle">Top 3 dell&rsquo;Isola</h2>
+    </div>
+    <div class="cl-control-pill" id="clControlPill" role="group" aria-label="Filtri classifica">
+      <div class="ccp-fuel" role="tablist" aria-label="Tipo carburante">
+        <button class="ccp-btn active" data-fuel="benzina" role="tab" aria-selected="true">&#128994; Benzina</button>
+        <button class="ccp-btn" data-fuel="gasolio" role="tab" aria-selected="false">&#9899; Gasolio</button>
+      </div>
+      <div class="ccp-sep" aria-hidden="true"></div>
+      <label class="ccp-check" aria-label="Mostra solo stazioni affidabili">
+        <input type="checkbox" id="clHideIncerti">
+        <span class="ccp-check-track"><span class="ccp-check-thumb"></span></span>
+        <span class="ccp-check-label">Solo affidabili</span>
+      </label>
+    </div>
+    <div class="sicilia-podium" id="siciliaPodium" aria-live="polite">
+      <!-- popolato da render-classifica.js -->
+    </div>
+    <div class="podium-stats" id="podiumStats">
+      <!-- popolato da render-classifica.js -->
+    </div>
+  </section>
+
+  <!-- INSIGHT BAR -->
+  <section class="container" id="insightSection" style="padding-top:16px">
+    <div class="insight-bar" id="insightBar" aria-label="Statistiche giornaliere">
+      <!-- popolato da render-classifica.js -->
+    </div>
+  </section>
+
+  <!-- ZONE -->
+  <section class="container" id="zoneSection" style="padding-top:32px;padding-bottom:48px">
+    <div class="section-header">
+      <div class="section-tag">&#129517; Radar locale</div>
+      <h2 class="section-h2">Top 3 per <span class="zona-badge">Comune</span></h2>
+    </div>
+    <div class="cl-search-wrap" id="clSearchWrap">
+      <div class="cl-search-box">
+        <span class="cl-search-icon" aria-hidden="true">&#128269;</span>
+        <input type="search" id="clSearchInput" class="cl-search-input"
+               placeholder="Cerca il tuo comune&hellip;"
+               autocomplete="off"
+               aria-label="Cerca comune siciliano"
+               aria-autocomplete="list"
+               aria-controls="clSearchSuggestions">
+        <button class="cl-search-clear" id="clSearchClear" aria-label="Cancella ricerca" hidden>&#10005;</button>
+        <button class="tutorial-start-btn" id="tutorialStartBtnClassifica" type="button" aria-label="Avvia tutorial guida ricerca" style="flex-shrink: 0;">
+          <span class="tsb-icon" aria-hidden="true">🤖</span>
+          <span class="tsb-text">Guida rapida</span>
+        </button>
+      </div>
+      <ul class="cl-search-suggestions" id="clSearchSuggestions" role="listbox" aria-label="Comuni suggeriti" hidden></ul>
+    </div>
+    <div class="cl-quick-pills" id="clQuickPills" aria-label="Cerca rapidamente">
+      <button class="cl-quick-pill" data-slug="catania">Catania</button>
+      <button class="cl-quick-pill" data-slug="messina">Messina</button>
+      <button class="cl-quick-pill" data-slug="palermo">Palermo</button>
+      <button class="cl-quick-pill" data-slug="siracusa">Siracusa</button>
+      <button class="cl-quick-pill" data-slug="trapani">Trapani</button>
+    </div>
+    <div id="clSearchResult" hidden></div>
+    <div class="cl-zones" id="classificaZones">
+      <!-- popolato da render-classifica.js -->
+    </div>
+  </section>
+
+  <!-- NOTE TRASPARENZA -->
+  <section class="container" style="padding-bottom:40px">
+    <details class="trust-note">
+      <summary>&#8505;&#65039;&nbsp; Note sulla trasparenza dei dati</summary>
+      <ul>
+        <li>Prezzi da file CSV ufficiali <strong>MIMIT</strong> (Ministero delle Imprese e del Made in Italy)</li>
+        <li>Solo <strong>self-service</strong>: i prezzi servito includono il costo del personale e non riflettono il mercato</li>
+        <li><strong>Mediana</strong> statistica: meno sensibile agli outlier rispetto alla media aritmetica</li>
+        <li>Stazioni marcate come <strong>incerte</strong> presentano anomalie statistiche o dati non verificati via OSM</li>
+        <li>I dati non costituiscono consulenza commerciale e non hanno <strong>valore legale</strong></li>
+      </ul>
+      <div class="trust-note-footer">
+        <p class="trust-note-intro"><strong>Clicca i badge per saperne di pi&ugrave;</strong></p>
+        <div class="trust-note-badges">
+          <a href="/#come-funziona" class="trust-note-badge">Come funziona</a>
+          <a href="/#faq" class="trust-note-badge">FAQ</a>
+          <a href="/trend.html" class="trust-note-badge">Trend storico</a>
+          <a href="/supporto.html" class="trust-note-badge">Supporto</a>
+          <a href="/legale.html" class="trust-note-badge">Privacy</a>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- CTA -->
+  <section class="cl-shared-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <p class="cta-eyebrow">Gratis ogni giorno</p>
+        <p class="cta-headline">Conosci qualcuno a cui serve?</p>
+        <div class="cta-row">
+          <a href="https://wa.me/?text=%E2%9B%BD%20Lo%20uso%20da%20un%20po%27%20per%20trovare%20la%20benzina%20pi%C3%B9%20economica%20in%20Sicilia%3A%20ogni%20mattina%20trovi%20i%20distributori%20pi%C3%B9%20convenienti%20della%20tua%20zona%2C%20con%20i%20dati%20ufficiali%20aggiornati%20giornalmente.%20Se%20guidi%20spesso%20pu%C3%B2%20tornarti%20utile%2C%20dagli%20un%27occhiata%2C%20%C3%A8%20gratis%21%20%F0%9F%91%87%20https%3A//radar-benzina.vercel.app/" target="_blank" rel="noopener" class="btn btn-ghost">&#128241; Condividi su WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- TUTORIAL OVERLAY -->
+{% include '_partials/tutorial-overlay.html.j2' %}
+{% endblock %}

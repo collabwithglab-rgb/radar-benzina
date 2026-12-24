@@ -1,0 +1,73 @@
+{% extends "_base.html.j2" %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article_title | tojson }},
+  "description": {{ article_subtitle | tojson }},
+  "image": "https://radar-benzina.vercel.app/og-image.png",
+  "datePublished": {{ article_date | tojson }},
+  "dateModified": {{ article_date | tojson }},
+  "author": {
+    "@type": "Person",
+    "name": "Giuseppe Pappalardo",
+    "url": "https://radar-benzina.vercel.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Radar Benzina",
+    "url": "https://radar-benzina.vercel.app/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ canonical_url | tojson }}
+  },
+  "inLanguage": "it",
+  "about": {
+    "@type": "Thing",
+    "name": "Prezzi carburante Sicilia"
+  }
+}
+</script>
+{% endblock %}
+{% block content %}
+
+<div class="container" style="padding-top:100px">
+  <a href="/blog.html" class="back-link">&#8592; Torna al blog</a>
+</div>
+
+<article class="article-page">
+  <div class="container container-narrow">
+
+    <!-- Article header -->
+    <header class="article-header">
+      <span class="blog-tag blog-tag-articoli">Articolo</span>
+      <time class="article-date" datetime="{{ article_date }}">{{ article_date_display }}</time>
+      <h1 class="article-title">{{ article_title }}</h1>
+      <p class="article-subtitle">{{ article_subtitle }}</p>
+      <div class="article-author">
+        <div class="article-author-avatar">GP</div>
+        <div class="article-author-info">
+          <span class="article-author-name">Giuseppe Pappalardo</span>
+          <span class="article-author-role">Creatore di Radar Benzina</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Article body -->
+    <div class="article-body">
+      {% block article_body %}{% endblock %}
+    </div>
+
+    <!-- Back to blog CTA -->
+    <footer class="article-footer">
+      <div class="article-footer-divider"></div>
+      <p class="article-footer-thanks">Grazie per aver letto fino a qui! 🙏🏻</p>
+      <a href="/blog.html" class="article-footer-back">&#8592; Torna al blog</a>
+    </footer>
+
+  </div>
+</article>
+
+{% endblock %}

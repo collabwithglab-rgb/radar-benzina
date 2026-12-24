@@ -1,0 +1,112 @@
+{
+  "pages": [
+    {
+      "slug": "index",
+      "template": "index.html.j2",
+      "title": "Prezzo Benzina e Gasolio Sicilia Oggi — Radar Benzina",
+      "description": "Prezzi benzina e gasolio in Sicilia aggiornati ogni giorno. Dati MIMIT ufficiali, classifica distributori più economici per comune, ricerca stazioni. Gratis e senza pubblicità.",
+      "canonical_url": "https://radar-benzina.vercel.app/",
+      "active_nav": "home",
+      "use_search": true,
+      "changefreq": "daily",
+      "priority": "1.0",
+      "output": "public/index.html"
+    },
+    {
+      "slug": "classifica",
+      "template": "classifica.html.j2",
+      "title": "Classifica Benzina Più Economica Sicilia — Prezzi per Comune | Radar Benzina",
+      "description": "I distributori di benzina e gasolio più economici in Sicilia: Top 3 regionale e comuni in evidenza. Classifica aggiornata ogni giorno con dati MIMIT ufficiali.",
+      "canonical_url": "https://radar-benzina.vercel.app/classifica.html",
+      "breadcrumbs": [
+        {"name": "Home", "url": "https://radar-benzina.vercel.app/"},
+        {"name": "Classifica", "url": "https://radar-benzina.vercel.app/classifica.html"}
+      ],
+      "active_nav": "classifica",
+      "use_search": false,
+      "changefreq": "daily",
+      "priority": "0.9",
+      "output": "public/classifica.html"
+    },
+    {
+      "slug": "legale",
+      "template": "legale.html.j2",
+      "title": "Privacy — Radar Benzina",
+      "description": "Informativa sulla privacy (GDPR art. 13) e termini di utilizzo di Radar Benzina.",
+      "canonical_url": "https://radar-benzina.vercel.app/legale.html",
+      "breadcrumbs": [
+        {"name": "Home", "url": "https://radar-benzina.vercel.app/"},
+        {"name": "Privacy", "url": "https://radar-benzina.vercel.app/legale.html"}
+      ],
+      "active_nav": "legale",
+      "use_search": false,
+      "changefreq": "yearly",
+      "priority": "0.3",
+      "output": "public/legale.html"
+    },
+    {
+      "slug": "trend",
+      "template": "trend.html.j2",
+      "title": "Andamento Prezzo Benzina e Gasolio Sicilia — Trend 90 Giorni | Radar Benzina",
+      "description": "Grafico andamento prezzi benzina e gasolio in Sicilia rispetto alla media italiana. Storico 90 giorni, aggiornato quotidianamente con dati MIMIT.",
+      "canonical_url": "https://radar-benzina.vercel.app/trend.html",
+      "breadcrumbs": [
+        {"name": "Home", "url": "https://radar-benzina.vercel.app/"},
+        {"name": "Andamento", "url": "https://radar-benzina.vercel.app/trend.html"}
+      ],
+      "active_nav": "trend",
+      "use_search": false,
+      "changefreq": "daily",
+      "priority": "0.8",
+      "output": "public/trend.html"
+    },
+    {
+      "slug": "blog",
+      "template": "blog.html.j2",
+      "title": "Blog Prezzi Carburante Sicilia — Notizie e Analisi | Radar Benzina",
+      "description": "Articoli e analisi sui prezzi del carburante in Sicilia. Perché i prezzi cambiano, come risparmiare, aggiornamenti dal progetto Radar Benzina.",
+      "canonical_url": "https://radar-benzina.vercel.app/blog.html",
+      "breadcrumbs": [
+        {"name": "Home", "url": "https://radar-benzina.vercel.app/"},
+        {"name": "Blog", "url": "https://radar-benzina.vercel.app/blog.html"}
+      ],
+      "active_nav": "blog",
+      "use_search": false,
+      "changefreq": "weekly",
+      "priority": "0.7",
+      "output": "public/blog.html"
+    },
+    {
+      "slug": "supporto",
+      "template": "supporto.html.j2",
+      "title": "Supporto — Aiuta a migliorare Radar Benzina",
+      "description": "Aiutaci a migliorare Radar Benzina con il tuo feedback. Condividi idee, suggerimenti o segnalazioni.",
+      "canonical_url": "https://radar-benzina.vercel.app/supporto.html",
+      "breadcrumbs": [
+        {"name": "Home", "url": "https://radar-benzina.vercel.app/"},
+        {"name": "Supporto", "url": "https://radar-benzina.vercel.app/supporto.html"}
+      ],
+      "active_nav": "supporto",
+      "use_search": false,
+      "changefreq": "yearly",
+      "priority": "0.3",
+      "output": "public/supporto.html"
+    },
+    {
+      "slug": "accessibilita",
+      "template": "accessibilita.html.j2",
+      "title": "Area Personale — Radar Benzina",
+      "description": "Personalizza Radar Benzina: grandezza del testo, riduzione animazioni, alto contrasto. Impostazioni salvate sul tuo dispositivo, nessun account.",
+      "canonical_url": "https://radar-benzina.vercel.app/accessibilita.html",
+      "breadcrumbs": [
+        {"name": "Home", "url": "https://radar-benzina.vercel.app/"},
+        {"name": "Area Personale", "url": "https://radar-benzina.vercel.app/accessibilita.html"}
+      ],
+      "active_nav": "accessibilita",
+      "use_search": false,
+      "changefreq": "monthly",
+      "priority": "0.4",
+      "output": "public/accessibilita.html"
+    }
+  ]
+}

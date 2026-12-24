@@ -1,0 +1,153 @@
+<div class="radarino-banner" role="complementary" aria-label="Messaggio da Radarino" id="rb_container_{{ id|default('banner') }}">
+  <div class="radarino-banner-header">
+    <div class="radarino-avatar" aria-hidden="true">🤖</div>
+    <div class="radarino-header-info">
+      <div class="radarino-name">Radarino <span class="radarino-subtitle">&middot; Assistente Radar Benzina</span></div>
+      <div class="radarino-status">
+        <div class="radarino-status-dot" aria-hidden="true"></div> Online
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; margin-left: auto;">
+      {% if radarino_messages is defined %}
+      <button class="radarino-refresh-btn" id="rbRefreshBtn_{{ id|default('banner') }}" aria-label="Cambia messaggio" onclick="window['refreshBanner_{{ id|default('banner') }}']()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      {% endif %}
+      <a href="/accessibilita.html" aria-label="Impostazioni Radarino" title="Vuoi disattivare Radarino?" class="radarino-settings-btn" style="background: none; border: none; padding: 4px; color: var(--text3); cursor: pointer; border-radius: 4px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </a>
+    </div>
+  </div>
+  <div class="radarino-banner-body">
+    <div class="radarino-banner-bubble">
+      {% if radarino_messages is defined %}
+        <p class="radarino-banner-text" style="min-height: 44px;" id="rbText_{{ id|default('banner') }}">{{ radarino_messages[0] | safe }}</p>
+        <script>
+          (function() {
+            var msgs = {{ radarino_messages | tojson }};
+            var bannerId = "rbText_{{ id|default('banner') }}";
+            var el = document.getElementById(bannerId);
+            var bubble = el ? el.closest('.radarino-banner-bubble') : null;
+            
+            var _isTypingEffect = false;
+            var _skipTyping = false;
+            var _currentAnimId = 0;
+            var _currentMsgIdx = -1;
+            
+            var typingIndicatorHTML = '<div class="rb-typing"><div class="rb-typing-dot"></div><div class="rb-typing-dot"></div><div class="rb-typing-dot"></div></div>';
+
+            async function typeMessage(htmlContent, animId) {
+              if (!el) return;
+              var reduceMotion = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+                || document.documentElement.getAttribute('data-rb-motion') === 'reduce';
+              if (reduceMotion) {
+                el.innerHTML = htmlContent;
+                _isTypingEffect = false;
+                _skipTyping = false;
+                return;
+              }
+              _isTypingEffect = true;
+              _skipTyping = false;
+              
+              // Show typing indicator
+              el.innerHTML = typingIndicatorHTML;
+              
+              // Wait a bit to simulate "thinking"
+              var waitTime = 0;
+              while(waitTime < 400) {
+                 if (_skipTyping || _currentAnimId !== animId) break;
+                 await new Promise(r => setTimeout(r, 20));
+                 waitTime += 20;
+              }
+              
+              if (_currentAnimId !== animId) return;
+
+              const chars = Array.from(htmlContent);
+              let i = 0;
+              let isTag = false;
+              let currentText = '';
+              
+              while (i < chars.length) {
+                if (_skipTyping || _currentAnimId !== animId) {
+                  break;
+                }
+                
+                const char = chars[i];
+                if (char === '<') isTag = true;
+                currentText += char;
+                if (char === '>') isTag = false;
+                
+                if (!isTag) {
+                  el.innerHTML = currentText;
+                  await new Promise(r => setTimeout(r, 6)); // Very fast typing
+                }
+                i++;
+              }
+              
+              if (_currentAnimId === animId) {
+                el.innerHTML = htmlContent;
+              }
+              
+              _isTypingEffect = false;
+              _skipTyping = false;
+            }
+
+            if (el && msgs.length > 0) {
+              // Hide SSR text immediately for client-side hydration animation
+              el.innerHTML = '';
+              _currentMsgIdx = Math.floor(Math.random() * msgs.length);
+              var initialMsg = msgs[_currentMsgIdx];
+              _currentAnimId++;
+              typeMessage(initialMsg, _currentAnimId);
+            }
+            
+            // Tap to skip (ignora click su link/bottoni interni)
+            if (bubble) {
+              bubble.style.cursor = "pointer";
+              bubble.addEventListener("click", function(e) {
+                if (e.target && e.target.closest && e.target.closest('a, button')) return;
+                if (_isTypingEffect) {
+                  _skipTyping = true;
+                }
+              });
+            }
+
+            window['refreshBanner_{{ id|default('banner') }}'] = function() {
+              if (el && msgs.length > 0) {
+                _currentAnimId++;
+                _isTypingEffect = false;
+                _skipTyping = false;
+                
+                var newIdx = Math.floor(Math.random() * msgs.length);
+                if (msgs.length > 1) {
+                  while (newIdx === _currentMsgIdx) {
+                    newIdx = Math.floor(Math.random() * msgs.length);
+                  }
+                }
+                _currentMsgIdx = newIdx;
+                
+                var newMsg = msgs[_currentMsgIdx];
+                typeMessage(newMsg, _currentAnimId);
+              }
+            };
+
+            window.updateRadarinoBanner = function(newMsgs) {
+              if (newMsgs && newMsgs.length > 0) {
+                msgs = newMsgs;
+                window['refreshBanner_{{ id|default('banner') }}']();
+              }
+            };
+          })();
+        </script>
+      {% else %}
+        <p class="radarino-banner-text" style="min-height: 44px;">{{ radarino_message | safe }}</p>
+      {% endif %}
+      <div class="radarino-banner-actions">
+        <a href="/supporto.html" id="rbChatLink_{{ id|default('banner') }}" class="radarino-banner-link" aria-label="Invia messaggio a Radarino">
+          <span>Invia messaggio</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

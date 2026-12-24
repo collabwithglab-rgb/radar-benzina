@@ -1,0 +1,960 @@
+{
+  "kb": {
+    "aggiornamento": {
+      "botMsg": "La freschezza dei dati è il nostro mantra! 🧘‍♂️ Aggiorniamo tutto <strong>una volta al giorno</strong>, con i prezzi in vigore alle 8 del giorno prima: è così che li pubblica il <a href=\"https://carburanti.mise.gov.it/ospzSearch/zona\" class=\"sa-link\" target=\"_blank\">MIMIT (Osservaprezzi)</a>. Gli avvii sono programmati ogni ora dalle 9, ma possono slittare. Se è il Ministero a essere in ritardo, vedrai un banner di avviso in alto nel sito.<br><br>👉 <a href=\"/#faq-aggiornamento\" class=\"sa-link\">Approfondisci come e quando aggiorniamo i dati</a>",
+      "options": [
+        {
+          "label": "📥 Da dove prendete i dati?",
+          "target": "fontedati"
+        },
+        {
+          "label": "⚙️ Come funziona la pipeline?",
+          "target": "pipeline"
+        }
+      ]
+    },
+    "fontedati": {
+      "botMsg": "Niente magia nera, solo Open Data governativi! 📊 I prezzi arrivano direttamente dal database del <a href=\"https://carburanti.mise.gov.it/ospzSearch/zona\" class=\"sa-link\" target=\"_blank\">MIMIT</a>, dove i gestori hanno l'obbligo di legge di comunicarli.<br><br>Ma questo non significa che i dati siano perfetti! Per garantirti precisione assoluta, eseguiamo un controllo qualità pesantissimo.<br>Vuoi scoprire come gestiamo le <a href=\"#\" data-action=\"chat\" data-target=\"sbagliato\" class=\"sa-link\">Anomalie</a> o come si ottiene il <a href=\"#\" data-action=\"chat\" data-target=\"badge_affidabile\" class=\"sa-link\">Badge Affidabile</a>?<br><br>👉 <a href=\"/#faq-fonte-dati\" class=\"sa-link\">Scopri l'esatta fonte governativa dei nostri dati</a>",
+      "options": [
+        {
+          "label": "🔴 Come gestite i prezzi sbagliati?",
+          "target": "sbagliato"
+        },
+        {
+          "label": "🟢 Cos'è il Badge Affidabile?",
+          "target": "badge_affidabile"
+        }
+      ]
+    },
+    "pipeline": {
+      "botMsg": "La nostra Pipeline Dati è un gioiellino di ingegneria del software! 🚀 Esegue 14 step rigorosi: pulisce i dati grezzi, scarta i carburanti premium, usa province e coordinate per tenere solo la Sicilia, e segna come INCERTO i prezzi sospetti.<br><br>👉 <a href=\"/articoli/architettura-serverless-zero-costi.html\" class=\"sa-link\" target=\"_blank\">Scopri come funziona la Pipeline Serverless</a>",
+      "options": [
+        {
+          "label": "🔴 Come trovate le anomalie?",
+          "target": "badge_incerto"
+        },
+        {
+          "label": "⚖️ Cos'è la Mediana?",
+          "target": "mediana"
+        }
+      ]
+    },
+    "runhash": {
+      "botMsg": "Hai un occhio attento per notare l'hash nel footer! 🕵️‍♂️ È una firma crittografica <strong>SHA256 univoca</strong>. È come un numero di lotto: dimostra che i due file che alimentano il sito (<strong>data.json</strong> per medie e classifiche, <strong>sicilia_completa.json</strong> per la ricerca) provengono dalla stessa identica esecuzione del codice giornaliero. Massima trasparenza, zero manomissioni!<br><br>👉 <a href=\"/#faq-run-hash\" class=\"sa-link\">Leggi cos'è il Run Hash e perché garantisce la nostra trasparenza</a>",
+      "options": [
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "mediana": {
+      "botMsg": "{TRANSITION}La matematica ci salva la vita! Usiamo la <strong>Mediana statistica</strong> (il valore centrale esatto) e NON la media aritmetica. Perché? Se un benzinaio inserisce per errore '9,99€', la media normale schizzerebbe alle stelle, falsando la percezione di un'intera provincia. La mediana, invece, ignora gli estremi.<br><br>👉 <a href=\"/#faq-mediana\" class=\"sa-link\">Leggi l'approfondimento sulle FAQ</a> 🧠",
+      "options": [
+        {
+          "label": "🔴 E i prezzi sbagliati?",
+          "target": "sbagliato"
+        },
+        {
+          "label": "⚙️ Come funziona la Pipeline?",
+          "target": "pipeline"
+        },
+        {
+          "label": "⚖️ Rispetto all'Italia?",
+          "target": "confrontoitalia"
+        }
+      ]
+    },
+    "sbagliato": {
+      "botMsg": "I gestori sono umani e a volte sbagliano a digitare (es. inseriscono 1,08 invece di 1,80). La nostra Intelligenza se ne accorge! 🕵️‍♂️<br><br>Se il prezzo si allontana di oltre il 10% da quello abituale della stazione, appiccichiamo un <strong>badge rosso INCERTO</strong>. Il vero trucco? Questo dato sballato viene chirurgicamente escluso dal calcolo della mediana per non inquinare i risultati!<br><br>Vuoi scoprire il <a href=\"#\" data-action=\"chat\" data-target=\"badge_freschezza\" class=\"sa-link\">Badge Freschezza</a> e come puniamo chi non aggiorna i prezzi da mesi?<br><br>Pssst! Ti danno fastidio? Puoi anche <a href=\"#\" data-action=\"chat\" data-target=\"nascondi_incerti\" class=\"sa-link\">nasconderli per sempre!</a> 🥷<br><br>👉 <a href=\"/#faq-anomalia\" class=\"sa-link\">Scopri i dettagli sul nostro algoritmo di rilevamento anomalie</a>",
+      "options": [
+        {
+          "label": "🥷 Come li nascondo?",
+          "target": "nascondi_incerti"
+        },
+        {
+          "label": "🔴 Spiegami il Badge Incerto",
+          "target": "badge_incerto"
+        },
+        {
+          "label": "⚙️ Come funziona la Pipeline?",
+          "target": "pipeline"
+        }
+      ]
+    },
+    "arrotondamento": {
+      "botMsg": "Nessun arrotondamento! Mostriamo i prezzi con <strong>tutti e tre i decimali</strong>, proprio come sul cartello del distributore. Se il Ministero dice 1,799 €, qui leggi 1,799 €. 😉",
+      "options": [
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "precisione": {
+      "botMsg": "I prezzi che vedi sono gli ULTIMI comunicati dal gestore. Se al distributore vedi un prezzo diverso, significa che l'ha cambiato da pochissimo e non l'ha ancora comunicato al MIMIT. 🕒 Tieni sempre d'occhio il <a href=\"#\" data-action=\"chat\" data-target=\"badge_freschezza\" class=\"sa-link\">Badge Freschezza</a> per sapere di quanti giorni fa è il dato!<br><br>👉 <a href=\"/#faq-precisione\" class=\"sa-link\">Approfondisci la differenza tra i nostri dati e il prezzo alla pompa</a>",
+      "options": [
+        {
+          "label": "🕒 Cos'è il badge Freschezza?",
+          "target": "badge_freschezza"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "selfservice": {
+      "botMsg": "Per garantire un confronto equo, Radar Benzina elabora SOLO i prezzi in modalità <strong>Self-Service</strong>. Il prezzo del 'Servito' è un far west: alcuni aggiungono 5 centesimi al litro, altri anche 30! Non sarebbe un metro di paragone utile.",
+      "options": [
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        }
+      ]
+    },
+    "confrontoitalia": {
+      "botMsg": "Ogni giorno scarichiamo l'intero dataset nazionale prima di isolare la Sicilia. Questo ci permette di calcolare la differenza in millesimi di euro tra la media siciliana e quella italiana. Così vedi a colpo d'occhio se noi isolani stiamo pagando la benzina più o meno del resto d'Italia! 🇮🇹<br><br>👉 <a href=\"/#faq-confronto\" class=\"sa-link\">Scopri come confrontiamo i prezzi siciliani con quelli nazionali</a>",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "osm": {
+      "botMsg": "Le coordinate fornite dal MIMIT a volte sono imprecise. Per le stazioni in Top 3 e le più economiche dei comuni in evidenza le incrociamo con <strong>OpenStreetMap</strong> (il database geografico open source globale). Se non troviamo una vera pompa di benzina entro 200 metri dalle coordinate date, marchiamo la stazione con il badge 🟠 <strong>Non Verificato</strong>.<br><br>👉 <a href=\"/#faq-osm\" class=\"sa-link\">Leggi come usiamo OpenStreetMap per verificare le stazioni</a>",
+      "options": [
+        {
+          "label": "🏷️ Mostrami tutti i badge",
+          "target": "legenda"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "mancante": {
+      "botMsg": "Hai un benzinaio sotto casa ma non lo vedi sulla mappa? I motivi sono due:<br>1️⃣ Ha smesso di comunicare i prezzi da <strong>più di 10 giorni</strong> (noi oscuriamo i dati troppo vecchi perché inaffidabili).<br>2️⃣ È stato escluso dalla nostra pipeline per errori critici nei dati. Puoi comunque <a href=\"#\" data-action=\"chat\" data-target=\"feedback\" class=\"sa-link\">segnalarci la stazione mancante</a>.",
+      "options": [
+        {
+          "label": "📝 Segnala la stazione mancante",
+          "target": "feedback"
+        },
+        {
+          "label": "🎲 Dimmi una chicca",
+          "target": "chicche"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "legenda": {
+      "botMsg": "Ecco la nostra preziosa legenda (i bollini della verità):<br>🟢 <strong>AFFIDABILE:</strong> stazione attiva e precisa.<br>🏆 <strong>WINNER:</strong> il più economico della Top 3.<br>🔴 <strong>INCERTO:</strong> prezzo matematicamente sospetto.<br>🟠 <strong>NON VERIFICATO:</strong> coordinate dubbie su OpenStreetMap.<br>🕒 <strong>FRESCHEZZA:</strong> da quanti giorni il prezzo non viene aggiornato.<br><br>👉 <a href=\"/#faq-legenda\" class=\"sa-link\">Leggi i dettagli completi qui</a>.",
+      "options": [
+        {
+          "label": "🟢 Dettagli Affidabile",
+          "target": "badge_affidabile"
+        },
+        {
+          "label": "🔴 Dettagli Incerto",
+          "target": "badge_incerto"
+        },
+        {
+          "label": "🕒 Dettagli Freschezza",
+          "target": "badge_freschezza"
+        }
+      ]
+    },
+    "badge_affidabile": {
+      "botMsg": "Il bollino verde <strong>AFFIDABILE</strong> 🟢 è la nostra garanzia di qualità premium. Viene assegnato solo se la stazione:<br>1️⃣ Compare in almeno il 25% dei giorni del nostro storico.<br>2️⃣ Lo storico copre almeno 14 giorni.<br>3️⃣ Ha non più del 10% di prezzi INCERTI.<br><br>Vuoi scoprire come usiamo <a href=\"#\" data-action=\"chat\" data-target=\"osm\" class=\"sa-link\">OpenStreetMap</a> per assicurarci che il benzinaio esista fisicamente?<br><br>👉 <a href=\"/#faq-affidabile\" class=\"sa-link\">Leggi i 3 requisiti esatti per ottenere il bollino verde</a>",
+      "options": [
+        {
+          "label": "🗺️ Verifiche su Mappa (OpenStreetMap)",
+          "target": "osm"
+        },
+        {
+          "label": "🏆 E il Badge Winner?",
+          "target": "badge_winner"
+        }
+      ]
+    },
+    "badge_incerto": {
+      "botMsg": "Allarme rosso! 🔴 Il badge <strong>INCERTO</strong> scatta se la nostra intelligenza rileva un prezzo fuori dal mondo (es. 0.99 o 3.50), se è lontanissimo dagli altri della provincia, o se si allontana di oltre il 10% dal prezzo abituale di quella stazione (ultimi 14 giorni). Lo evidenziamo a te, ma lo scartiamo dalle nostre statistiche!",
+      "options": [
+        {
+          "label": "🥷 Come nascondo questi badge?",
+          "target": "nascondi_incerti"
+        },
+        {
+          "label": "🏷️ Scopri gli altri badge",
+          "target": "legenda"
+        },
+        {
+          "label": "⚖️ Cos'è la Mediana?",
+          "target": "mediana"
+        }
+      ]
+    },
+    "badge_nonverificato": {
+      "botMsg": "Il badge 🟠 <strong>NON VERIFICATO</strong> significa che, secondo OpenStreetMap, a quelle coordinate non c'è una pompa di benzina. Potrebbe esserci un errore nelle coordinate inviate dal gestore o semplicemente i mappatori non l'hanno ancora aggiunta alla mappa mondiale.",
+      "options": [
+        {
+          "label": "🏷️ Scopri gli altri badge",
+          "target": "legenda"
+        },
+        {
+          "label": "📈 Analizza i Trend",
+          "target": "trend"
+        }
+      ]
+    },
+    "badge_winner": {
+      "botMsg": "Il badge d'oro <strong>WINNER 🏆</strong> spetta all'élite. Viene conferito solo ai distributori che riescono a piazzarsi sul podio (Top 3) della <a href=\"/classifica.html\" class=\"sa-link\" target=\"_blank\">Classifica quotidiana</a>. E credimi, la competizione è agguerritissima!",
+      "options": [
+        {
+          "label": "🏆 Fammi vedere la Classifica!",
+          "target": "classifica"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "badge_freschezza": {
+      "botMsg": "Sotto il prezzo di ogni stazione noterai un'etichetta (es. '3gg fa' o '10+gg fa'). È il <strong>Badge Freschezza 🕒</strong>: ti indica da quanti giorni il gestore non varia o non conferma il prezzo. Più i giorni passano, più il colore scurisce. Oltre i 10 giorni, la stazione sparisce dalla mappa!",
+      "options": [
+        {
+          "label": "🏷️ Scopri gli altri badge",
+          "target": "legenda"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        }
+      ]
+    },
+    "costi": {
+      "botMsg": "Radar Benzina è e sarà sempre 100% GRATUITO e senza banner pubblicitari! 💸 Sfruttiamo un'architettura Serverless avanzata per abbattere i costi di infrastruttura praticamente a ZERO euro.",
+      "options": [
+        {
+          "label": "🎬 Perché Peppe lo fa gratis? (Retroscena)",
+          "target": "la_vera_storia"
+        },
+        {
+          "label": "💻 Siete open source?",
+          "target": "opensource"
+        },
+        {
+          "label": "🤝 Voglio aiutarvi!",
+          "target": "condividere"
+        }
+      ]
+    },
+    "opensource": {
+      "botMsg": "Siamo orgogliosamente <strong>Open Source</strong>! 💻 Tutto il <a href=\"https://github.com/collabwithglab-rgb/radar-benzina\" class=\"sa-link\" target=\"_blank\">codice sorgente è su GitHub</a> con <strong>licenza MIT</strong>. Che significa? Che chiunque può leggerlo, usarlo, modificarlo e perfino creare la propria versione: basta conservare la nota di copyright.<br><br>Puoi vedere con i tuoi occhi come elaboriamo i dati del governo, compresi i miei circuiti. La trasparenza al primo posto!<br><br>👉 <a href=\"/#faq-open-source\" class=\"sa-link\">Leggi cosa cambia con il codice aperto</a>",
+      "options": [
+        {
+          "label": "🛠️ Come posso contribuire?",
+          "target": "contribuire"
+        },
+        {
+          "label": "⚙️ Cos'è la Pipeline dati?",
+          "target": "pipeline"
+        },
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        }
+      ]
+    },
+    "contribuire": {
+      "botMsg": "Che bello, una mano fa sempre comodo! 🤝 Ecco come puoi contribuire:<br><br>1️⃣ <strong>Hai trovato un errore o hai un'idea?</strong> Apri una <a href=\"https://github.com/collabwithglab-rgb/radar-benzina/issues\" class=\"sa-link\" target=\"_blank\">segnalazione su GitHub</a> (si chiama <em>Issue</em>), oppure <a href=\"#\" data-action=\"chat\" data-target=\"feedback\" class=\"sa-link\">scrivici da qui</a>.<br>2️⃣ <strong>Sai programmare?</strong> Fai una copia del <a href=\"https://github.com/collabwithglab-rgb/radar-benzina\" class=\"sa-link\" target=\"_blank\">progetto</a> (<em>fork</em>), sistema quello che vuoi e proponi la modifica con una <em>Pull Request</em>.<br>3️⃣ <strong>Zero codice?</strong> Nessun problema: <a href=\"#\" data-action=\"chat\" data-target=\"condividere\" class=\"sa-link\">condividi il sito</a> con chi fa benzina in Sicilia!",
+      "options": [
+        {
+          "label": "💻 Che licenza ha il codice?",
+          "target": "opensource"
+        },
+        {
+          "label": "📲 Condividi il sito",
+          "target": "condividere"
+        },
+        {
+          "label": "📝 Segnala un problema",
+          "target": "feedback"
+        }
+      ]
+    },
+    "blog": {
+      "botMsg": "{TRANSITION}Sei un appassionato di tecnologia? Sul <a href=\"/blog.html\" class=\"sa-link\" target=\"_blank\">Blog di Radar Benzina</a> pubblichiamo articoli Nerd di altissimo livello. Spieghiamo come usiamo l'architettura Serverless, le sfide di ottimizzazione SEO e perché abbiamo detto <a href=\"/articoli/addio-newsletter.html\" class=\"sa-link\" target=\"_blank\">addio alla newsletter</a>. Non perdertelo! 🤓",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "📍 Usa il GPS",
+          "target": "gps"
+        }
+      ]
+    },
+    "privacy": {
+      "botMsg": "La tua privacy per noi è sacra. 🛡️ <strong>Zero cookie di profilazione</strong>, zero traccianti pubblicitari, zero Google Analytics. Il sito è completamente indipendente. Persino se decidi di condividere la posizione GPS, questa non lascia mai il tuo telefono. E da quando la newsletter è chiusa il sito non raccoglie più iscrizioni via email!<br><br>👉 <a href=\"/legale.html\" class=\"sa-link\" target=\"_blank\">Leggi l'Informativa Legale</a>.<br><br>👉 <a href=\"/#faq-privacy\" class=\"sa-link\">Leggi la nostra rigorosa policy sulla Privacy e Zero Cookie</a>",
+      "options": [
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        },
+        {
+          "label": "🏆 Guarda la Classifica",
+          "target": "classifica"
+        },
+        {
+          "label": "📭 E la vecchia newsletter?",
+          "target": "newsletter"
+        }
+      ]
+    },
+    "sicurezza": {
+      "botMsg": "La miglior difesa? Avere poco da difendere! 🛡️ Radar Benzina è fatto di semplici pagine già pronte: niente login, niente password, niente account. Con la chiusura della newsletter abbiamo mandato in pensione anche Captcha e firme crittografiche, che servivano a proteggere le iscrizioni.<br><br>E i bot che leggono i prezzi? Nessun dramma: i dati di partenza sono pubblici e il nostro codice è aperto a tutti.<br><br>👉 <a href=\"/articoli/sicurezza-anti-bot.html\" class=\"sa-link\" target=\"_blank\">Dall'archivio: come proteggevamo le iscrizioni</a>",
+      "options": [
+        {
+          "label": "🔒 Dimmi della Privacy",
+          "target": "privacy"
+        },
+        {
+          "label": "💻 Guarda il codice (Open Source)",
+          "target": "opensource"
+        }
+      ]
+    },
+    "newsletter": {
+      "botMsg": "Ti dico la verità: la newsletter <strong>non c'è più</strong>. 📭 L'abbiamo chiusa a <strong>dicembre 2026</strong>, perché Gmail scambiava i nostri invii quotidiani per spam e ha limitato l'account da cui partivano. Quindi niente nuove iscrizioni e, se la mail del mattino non ti arriva più, è tutto normale!<br><br>Il sito però resta gratuito, senza registrazione e aggiornato ogni giorno. Per averlo sempre a portata di tap puoi <a href=\"#\" data-action=\"chat\" data-target=\"pwa\" class=\"sa-link\">installarlo come app</a> su telefono, Mac o Windows, oppure <a href=\"#\" data-action=\"chat\" data-target=\"ricerca\" class=\"sa-link\">cercare subito la tua zona</a>.<br><br>👉 <a href=\"/articoli/addio-newsletter.html\" class=\"sa-link\" target=\"_blank\">Leggi perché abbiamo chiuso la newsletter</a><br><br>👉 <a href=\"/#faq-pwa\" class=\"sa-link\">Guida passo passo per installare l'app</a>",
+      "options": [
+        {
+          "label": "📱 Installa l'app",
+          "target": "pwa"
+        },
+        {
+          "label": "📭 Ero iscritto: devo fare qualcosa?",
+          "target": "disiscrizione"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "disiscrizione": {
+      "botMsg": "Non devi fare proprio nulla! 😌 La newsletter è stata <strong>chiusa a dicembre 2026</strong> e non partirà più nessuna email, quindi non c'è niente da cui cancellarsi.<br><br>E il tuo indirizzo? Non viene più usato per nessun invio. Per qualsiasi richiesta sui tuoi dati scrivi a <strong><a href=\"mailto:collab.with.glab@gmail.com\" style=\"color:inherit\">collab.with.glab@gmail.com</a></strong>.<br><br>👉 <a href=\"/articoli/addio-newsletter.html\" class=\"sa-link\" target=\"_blank\">Leggi perché abbiamo chiuso la newsletter</a><br><br>I prezzi ti servono ancora? <a href=\"#\" data-action=\"chat\" data-target=\"pwa\" class=\"sa-link\">Installa l'app</a> (<a href=\"/#faq-pwa\" class=\"sa-link\">qui la guida</a>) o <a href=\"#\" data-action=\"chat\" data-target=\"ricerca\" class=\"sa-link\">cerca la tua zona</a>. ⛽",
+      "options": [
+        {
+          "label": "✉️ Scrivi al team",
+          "target": "contatti"
+        },
+        {
+          "label": "📱 Installa l'app",
+          "target": "pwa"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "sciopero": {
+      "botMsg": "Non abbiamo un sistema in tempo reale per dirti esattamente chi aderisce allo <strong>sciopero</strong>. Tuttavia, c'è un trucco da veri esperti: guarda il 'Badge Freschezza' sulla scheda del distributore (es. <em>Aggiornato oggi</em> o <em>Aggiornato 3 giorni fa</em>). Se il prezzo è stato comunicato proprio oggi, significa che il gestore è operativo e ha inviato i dati al Ministero! ⛽",
+      "options": [
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        },
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        }
+      ]
+    },
+    "benzina_annacquata": {
+      "botMsg": "Attenzione: Radar Benzina è un algoritmo matematico che traccia esclusivamente i <strong>prezzi comunicati</strong> al Ministero. Non possiamo testare la <em>qualità chimica</em> del carburante! Se sospetti di aver ricevuto benzina annacquata o miscelata illegalmente, ti consigliamo vivamente di segnalarlo alla <strong>Guardia di Finanza (117)</strong>. 🚨",
+      "options": [
+        {
+          "label": "🔍 Trova una stazione",
+          "target": "ricerca"
+        },
+        {
+          "label": "📖 Leggi il Blog tecnico",
+          "target": "blog"
+        }
+      ]
+    },
+    "seo": {
+      "botMsg": "Hai notato come siamo veloci su Google? 🚀 Essendo Radar Benzina un'applicazione Serverless e Client-Side, i motori di ricerca avrebbero faticato a leggere i prezzi. Per risolvere, genero ogni giorno una sitemap XML dinamica e uso i microdati JSON-LD per servire a Google tutte le info già digerite!<br><br>👉 <a href=\"/articoli/sfida-seo-radar-benzina.html\" class=\"sa-link\" target=\"_blank\">Leggi \"La sfida tecnica dietro la SEO\"</a>",
+      "options": [
+        {
+          "label": "💻 E per i costi del server?",
+          "target": "costi"
+        },
+        {
+          "label": "🤓 Dimmi una chicca!",
+          "target": "chicche"
+        }
+      ]
+    },
+    "serverless": {
+      "botMsg": "Il sito si basa su un'architettura Serverless. Questo significa che non abbiamo server accesi 24h/24 che consumano energia e soldi: il codice si sveglia una volta al giorno, prepara i prezzi in pochi minuti e torna a dormire. Tu apri pagine già pronte, e i costi restano a zero!<br><br>👉 <a href=\"/articoli/architettura-serverless-zero-costi.html\" class=\"sa-link\" target=\"_blank\">Leggi l'articolo sull'Architettura Serverless</a>",
+      "options": [
+        {
+          "label": "🛡️ E la sicurezza?",
+          "target": "sicurezza"
+        },
+        {
+          "label": "⚙️ Come funziona il sito?",
+          "target": "come_funziona"
+        }
+      ]
+    },
+    "competitor": {
+      "botMsg": "Perché usare noi invece di Waze o Google Maps? 🗺️<br><br>Due motivi fondamentali: <br>1️⃣ <strong>Zero sbattimenti:</strong> Trovi il distributore più economico in 2 secondi e, con un solo tap, si apre in automatico il navigatore che preferisci (Google, Waze o Apple Maps).<br>2️⃣ <strong>Dati puliti:</strong> I nostri algoritmi filtrano i prezzi falsi dei gestori, cosa che i colossi spesso non fanno.<br><br>E la cosa più assurda? Tutto questo sistema Serverless è stato sviluppato da <strong>una sola persona</strong> (Peppe) con l'aiuto dell'AI, senza alcuna multinazionale dietro! 🚀",
+      "options": [
+        {
+          "label": "⚙️ Come funziona l'algoritmo?",
+          "target": "come_funziona"
+        },
+        {
+          "label": "💻 Guarda l'Open Source",
+          "target": "opensource"
+        }
+      ]
+    }
+  },
+  "intents": [
+    {
+      "id": "aggiornamento",
+      "patterns": [
+        "aggiornamento",
+        "quando si aggiorna",
+        "orario",
+        "ora",
+        "8:30",
+        "ritardo",
+        "aggiornati",
+        "a che ora",
+        "frequenza aggiornamento",
+        "quanto spesso"
+      ]
+    },
+    {
+      "id": "fontedati",
+      "patterns": [
+        "fonte",
+        "dati",
+        "da dove prendete",
+        "mimit",
+        "ministero",
+        "ufficiali",
+        "provenienza",
+        "chi vi dà i prezzi",
+        "origine dei dati",
+        "raschiate",
+        "scraping",
+        "api",
+        "database"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "patterns": [
+        "pipeline",
+        "algoritmo",
+        "sistema",
+        "processo",
+        "elaborazione",
+        "step",
+        "come filtrate",
+        "come elaborate",
+        "architettura",
+        "motore"
+      ]
+    },
+    {
+      "id": "runhash",
+      "patterns": [
+        "hash",
+        "run hash",
+        "run_hash",
+        "codice in basso",
+        "firma",
+        "crittografia",
+        "footer",
+        "numeri in fondo",
+        "stringa di testo",
+        "sha256"
+      ]
+    },
+    {
+      "id": "mediana",
+      "patterns": [
+        "mediana",
+        "media",
+        "calcolo",
+        "calcolate",
+        "media aritmetica",
+        "formula",
+        "come fate la media",
+        "prezzo medio",
+        "media regionale"
+      ]
+    },
+    {
+      "id": "sbagliato",
+      "patterns": [
+        "sbagliato",
+        "errato",
+        "errore prezzi",
+        "falso",
+        "non corrisponde",
+        "sballato",
+        "bugia",
+        "prezzi irreali",
+        "finti",
+        "veri",
+        "sbagliati",
+        "reali"
+      ]
+    },
+    {
+      "id": "arrotondamento",
+      "patterns": [
+        "arrotondamento",
+        "centesimi",
+        "virgola",
+        "precisione",
+        "arrotondato",
+        "eccesso",
+        "arrotondate",
+        "terza cifra decimale",
+        "millesimi"
+      ]
+    },
+    {
+      "id": "precisione",
+      "patterns": [
+        "alla pompa",
+        "diverso",
+        "differisce",
+        "pompa",
+        "cartello",
+        "reale",
+        "dal vivo",
+        "strada",
+        "è diverso dal cartello"
+      ]
+    },
+    {
+      "id": "selfservice",
+      "patterns": [
+        "self service",
+        "self",
+        "servito",
+        "fai da te",
+        "non c'è il servito",
+        "pompa bianca"
+      ]
+    },
+    {
+      "id": "confrontoitalia",
+      "patterns": [
+        "italia",
+        "nazionale",
+        "confronto",
+        "rispetto italia",
+        "resto d'italia",
+        "penisola",
+        "media italiana"
+      ]
+    },
+    {
+      "id": "osm",
+      "patterns": [
+        "osm",
+        "openstreetmap",
+        "verificato",
+        "mappato",
+        "inesistente",
+        "google maps",
+        "coordinate errate",
+        "fuori mappa"
+      ]
+    },
+    {
+      "id": "mancante",
+      "patterns": [
+        "manca",
+        "non c'è",
+        "sparita",
+        "vecchi",
+        "chiuso",
+        "non trovo",
+        "rimossa",
+        "scomparsa",
+        "benzinaio sparito",
+        "non trovo la mia stazione"
+      ]
+    },
+    {
+      "id": "legenda",
+      "patterns": [
+        "badge",
+        "simboli",
+        "colori",
+        "significato",
+        "bollino",
+        "icone",
+        "legenda",
+        "che vuol dire il colore",
+        "cosa sono i bollini"
+      ]
+    },
+    {
+      "id": "badge_affidabile",
+      "patterns": [
+        "affidabile",
+        "bollino verde",
+        "stella verde",
+        "cerchio verde"
+      ]
+    },
+    {
+      "id": "badge_incerto",
+      "patterns": [
+        "incerto",
+        "bollino rosso",
+        "anomalo",
+        "anomalia",
+        "cerchio rosso",
+        "colore rosso",
+        "allerta"
+      ]
+    },
+    {
+      "id": "badge_nonverificato",
+      "patterns": [
+        "non verificato",
+        "bollino grigio",
+        "bollino arancione",
+        "cerchio grigio",
+        "non censito",
+        "cerchio bianco"
+      ]
+    },
+    {
+      "id": "badge_winner",
+      "patterns": [
+        "winner",
+        "vincitore",
+        "oro",
+        "dorato",
+        "primo posto",
+        "trofeo",
+        "coppa",
+        "bollino oro"
+      ]
+    },
+    {
+      "id": "badge_freschezza",
+      "patterns": [
+        "freschezza",
+        "giorni fa",
+        "vecchio",
+        "aggiornato il",
+        "data",
+        "scurisce",
+        "da quanto tempo",
+        "3gg fa",
+        "orario aggiornamento"
+      ]
+    },
+    {
+      "id": "costi",
+      "patterns": [
+        "costi server",
+        "prezzo app",
+        "pagare app",
+        "pagamento",
+        "gratis",
+        "gratuito",
+        "abbonamento",
+        "pubblicità",
+        "come vi finanziate",
+        "chi paga",
+        "donazioni",
+        "si paga",
+        "costa",
+        "server accesi",
+        "mantenere"
+      ]
+    },
+    {
+      "id": "opensource",
+      "patterns": [
+        "open source",
+        "opensource",
+        "codice",
+        "codice sorgente",
+        "codice aperto",
+        "github",
+        "repo",
+        "repository",
+        "repo privato",
+        "programmare",
+        "sorgente",
+        "sviluppo software",
+        "librerie",
+        "licenza",
+        "licenza mit",
+        "posso usare il codice",
+        "copiare il progetto",
+        "progetto aperto"
+      ]
+    },
+    {
+      "id": "contribuire",
+      "patterns": [
+        "contribuire",
+        "contributo",
+        "contribuire al progetto",
+        "contribuire al codice",
+        "collaborare",
+        "pull request",
+        "issue",
+        "fork",
+        "proporre modifiche",
+        "dare una mano al progetto",
+        "aggiungere una funzione"
+      ]
+    },
+    {
+      "id": "blog",
+      "patterns": [
+        "blog",
+        "articoli",
+        "serverless",
+        "architettura",
+        "storia",
+        "spiegazioni tecniche",
+        "come avete fatto",
+        "dietro le quinte"
+      ]
+    },
+    {
+      "id": "privacy",
+      "patterns": [
+        "privacy",
+        "dati personali",
+        "tracciamento",
+        "cookie",
+        "legale",
+        "GDPR",
+        "analytics",
+        "mi spiate",
+        "tracciate la posizione",
+        "gps privacy"
+      ]
+    },
+    {
+      "id": "sicurezza",
+      "patterns": [
+        "sicurezza",
+        "captcha",
+        "turnstile",
+        "hmac",
+        "bot",
+        "hacker",
+        "sicuro",
+        "crittografato",
+        "difesa",
+        "cloudflare",
+        "attacchi",
+        "ddos"
+      ]
+    },
+    {
+      "id": "newsletter",
+      "patterns": [
+        "newsletter",
+        "email",
+        "mail",
+        "iscrizione",
+        "iscrivo",
+        "iscrivermi",
+        "iscriviti",
+        "iscriversi",
+        "mi iscrivo",
+        "come mi iscrivo",
+        "ricevere",
+        "ricevere i prezzi",
+        "ricevere la mail",
+        "aggiornamenti via email",
+        "alert",
+        "avvisi",
+        "notifiche",
+        "email giornaliera",
+        "mandami una mail",
+        "mail del mattino",
+        "non mi arriva",
+        "non arriva",
+        "non arriva più",
+        "non ricevo",
+        "non ho ricevuto",
+        "email non arrivata",
+        "mail non arrivata",
+        "finita nello spam",
+        "spam",
+        "conferma",
+        "email di conferma",
+        "mail di conferma",
+        "link di conferma",
+        "confermare iscrizione",
+        "link scaduto",
+        "posti disponibili",
+        "posti rimasti",
+        "lista di attesa",
+        "orario mail",
+        "orario email",
+        "a che ora arriva la mail",
+        "a che ora arriva la newsletter",
+        "a che ora arriva email",
+        "quando arriva la mail",
+        "newsletter chiusa",
+        "perché avete chiuso la newsletter",
+        "che fine ha fatto la newsletter",
+        "non riesco a iscrivermi",
+        "non riesco ad iscrivermi"
+      ]
+    },
+    {
+      "id": "disiscrizione",
+      "patterns": [
+        "disiscrizione",
+        "disiscrivo",
+        "disiscrivermi",
+        "disiscrivimi",
+        "come mi disiscrivo",
+        "cancellazione",
+        "cancellare",
+        "cancellarmi",
+        "cancellami",
+        "annullare iscrizione",
+        "cancellare iscrizione",
+        "cancellare la mia email",
+        "cancellarmi dalla newsletter",
+        "rimuovere",
+        "smettere",
+        "non voglio più ricevere",
+        "basta email",
+        "stop email",
+        "ero iscritto",
+        "sono iscritto",
+        "il mio indirizzo",
+        "la mia email",
+        "non riesco a disiscrivermi",
+        "non riesco a cancellarmi",
+        "basta mail",
+        "basta con queste mail"
+      ]
+    },
+    {
+      "id": "sciopero",
+      "patterns": [
+        "sciopero",
+        "scioperano",
+        "chiuso per sciopero",
+        "aperto oggi",
+        "serrata",
+        "benzinai in sciopero"
+      ]
+    },
+    {
+      "id": "benzina_annacquata",
+      "patterns": [
+        "acqua",
+        "annacquata",
+        "truffa",
+        "pessima",
+        "fa schifo",
+        "scadente",
+        "motore rotto",
+        "allungata",
+        "qualità del carburante"
+      ]
+    },
+    {
+      "id": "seo",
+      "patterns": [
+        "seo",
+        "google",
+        "indicizzazione",
+        "motori di ricerca",
+        "trovare su google",
+        "ricerca google",
+        "posizionamento"
+      ]
+    },
+    {
+      "id": "serverless",
+      "patterns": [
+        "serverless",
+        "server",
+        "hosting",
+        "dove è ospitato",
+        "costi server",
+        "aws",
+        "cloud",
+        "architettura",
+        "stack",
+        "tecnologie",
+        "linguaggio",
+        "framework"
+      ]
+    },
+    {
+      "id": "competitor",
+      "patterns": [
+        "google maps",
+        "waze",
+        "prezzi benzina",
+        "app concorrenti",
+        "concorrenza",
+        "perchè usare voi",
+        "meglio di waze",
+        "perché voi",
+        "vantaggio"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Radar Benzina",
+  "short_name": "Radar Benzina",
+  "description": "Prezzi benzina e gasolio in Sicilia, aggiornati ogni giorno.",
+  "lang": "it",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1a",
+  "theme_color": "#0a0f1a",
+  "icons": [
+    { "src": "/img/favicon-96.png",  "sizes": "96x96",   "type": "image/png" },
+    { "src": "/img/logo-512.png",    "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon.svg",            "sizes": "any",      "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cerca Prezzi",
+      "short_name": "Cerca Prezzi",
+      "description": "Cerca i prezzi del carburante",
+      "url": "/?focus=1",
+      "icons": [{ "src": "/img/favicon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Classifica",
+      "short_name": "Classifica",
+      "description": "Vedi la classifica dei distributori",
+      "url": "/classifica.html",
+      "icons": [{ "src": "/img/favicon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Chiedi a Radarino",
+      "short_name": "Radarino",
+      "description": "L'assistente di supporto",
+      "url": "/supporto.html",
+      "icons": [{ "src": "/img/favicon-96.png", "sizes": "96x96" }]
+    }
+  ]
+}

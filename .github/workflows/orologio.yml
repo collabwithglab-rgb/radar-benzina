@@ -1,0 +1,66 @@
+name: Radar Benzina Mattutino
+on:
+  schedule:
+    # Il MIMIT pubblica verso le 8:45 italiane. Un avvio ogni ora, dalle 9:07 alle
+    # 13:07 (14:07 con l'ora legale), perché GitHub può ritardarli o saltarli.
+    # Il primo che trova il file nuovo aggiorna il sito, gli altri si fermano subito.
+    - cron: '7 7-12 * * *'
+  workflow_dispatch:
+# FIX v2: evita run sovrapposti (es. dispatch manuale mentre gira lo schedulato).
+# cancel-in-progress: false → il secondo run aspetta che il primo finisca,
+# così non si creano conflitti di push su storico.csv e osm_cache.json.
+concurrency:
+  group: radar-benzina
+  cancel-in-progress: false
+jobs:
+  aggiorna-prezzi:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Clona il codice
+        uses: actions/checkout@v4
+      # FIX v2: Python 3.12 (da 3.10) → ~15% più veloce su pandas/scipy.
+      # cache: 'pip' → evita il re-download dei pacchetti ad ogni run (~25s).
+      - name: Installa Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      # L'avvio manuale aggiorna sempre.
+      - name: Controlla se ci sono prezzi nuovi
+        id: controllo
+        if: github.event_name == 'schedule'
+        continue-on-error: true  # nel dubbio si aggiorna
+        run: python scripts/serve_aggiornare.py
+      # FIX v2: upgrade pip esplicito prima dell'installazione dei pacchetti.
+      - name: Installa le librerie
+        if: steps.controllo.outputs.esegui != 'false'
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Esegui Script
+        if: steps.controllo.outputs.esegui != 'false'
+        run: python main.py
+      # Committa i dati del sito (data.json, sicilia_completa.json, index.html)
+      # e lo stato per il giorno successivo (storici e cache OSM).
+      - name: Salva cache, storico e pagina web
+        if: steps.controllo.outputs.esegui != 'false'
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          for f in storico.csv storico_stazioni.json storico_iqr.json osm_cache.json index.html public/data.json public/sicilia_completa.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          # Commit solo se ci sono modifiche staged (evita push vuoti)
+          if git diff --staged --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "chore: aggiornamento storico e cache [skip ci]"
+            pushed=false
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && pushed=true && break
+              sleep 2
+            done
+            [ "$pushed" = "true" ]
+          fi

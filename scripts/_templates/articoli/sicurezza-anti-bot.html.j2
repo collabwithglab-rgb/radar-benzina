@@ -1,0 +1,58 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+{% include '_partials/nota-newsletter.html.j2' %}
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>Senza difese su internet</h2>
+
+  <p>Nei precedenti articoli ho costruito una <a href="/articoli/architettura-serverless-zero-costi.html" class="xlink">robusta architettura serverless</a>, gestito gli utenti <a href="/articoli/gestione-utenti-stateless.html" class="xlink">senza usare un database</a> e <a href="/articoli/ottimizzazione-costi-api.html" class="xlink">ottimizzato ferocemente i costi delle API</a>.</p>
+
+  <p>Tuttavia, c'era un enorme tallone d'Achille: la form di iscrizione alla <a href="/" class="xlink">newsletter pubblica</a>. Se pubblichi un <code>endpoint API</code> aperto su internet che invia un'email per confermare l'iscrizione, è solo questione di tempo prima che un bot automatizzato lo trovi e inizi a inondare server e caselle postali di spam. Senza difese, un attacco simile può non solo esaurire le quote gratuite di invio email, ma distruggere la reputazione del dominio.</p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>La prima barriera: Cloudflare Turnstile</h2>
+
+  <p>La soluzione più rapida per bloccare i bot ignoranti è un <code>CAPTCHA</code>. Ho scelto <strong><code>Cloudflare Turnstile</code></strong> per un semplice motivo: rispetta la <a href="/legale.html" class="xlink">privacy degli utenti</a> e, nella maggior parte dei casi, è completamente invisibile. Non c'è bisogno di selezionare idranti o semafori.</p>
+
+  <p>Quando un utente preme "Iscriviti", Turnstile genera un token sul client. Il backend su <code>Vercel</code> riceve questo token e lo verifica istantaneamente con le <code>API</code> di <code>Cloudflare</code> usando un secret (<code>TURNSTILE_SECRET</code>). Se il token è invalido o assente, la richiesta viene terminata ancor prima di allocare risorse di calcolo importanti.</p>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Rate Limiting "Serverless"</h2>
+
+  <p>Un <code>CAPTCHA</code> non basta contro attacchi mirati. Serve un <strong><code>Rate Limiting</code></strong>: un blocco per limitare il numero di richieste provenienti dallo stesso IP. Ma come si fa il <code>rate limiting</code> avendo deciso di non usare un database (nè <code>Redis</code>, nè <code>SQL</code>)?</p>
+
+  <p>La soluzione è stata appoggiarsi ai <strong>limiti nativi dell'hosting</strong> e alle <code>Vercel KV</code> o <code>Edge Config</code> temporanee (se disponibili gratuitamente), o implementare un rate-limit basilare sfruttando le intestazioni (headers) di richiesta. In Radar Benzina, ho configurato limiti rigorosi direttamente a livello di <code>Edge Network</code>: massimo 50 richieste all'ora per IP sull'endpoint di iscrizione. Qualsiasi richiesta in eccesso riceve un blocco <code>429 Too Many Requests</code> senza che il codice <code>Python</code> venga nemmeno risvegliato.</p>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Sicurezza dei Token e Anti-Prefetch</h2>
+
+  <p>C'è un bot molto particolare di cui bisogna preoccuparsi: <strong>gli scanner antivirus delle email</strong> (come quelli aziendali). Questi bot cliccano automaticamente su tutti i link presenti in un'email per assicurarsi che non siano siti di phishing.</p>
+  
+  <p>Se Radar Benzina avesse attivato l'iscrizione (o la disiscrizione!) al semplice click sul link (tramite una richiesta GET), gli scanner avrebbero iscritto o disiscritto inavvertitamente gli utenti. Per proteggere le rotte da questi "prefetcher", l'architettura richiede un'interazione esplicita:</p>
+  
+  <ol>
+    <li>Il click sul link apre una pagina web (richiesta <code>GET</code>).</li>
+    <li>La pagina mostra un bottone "Conferma".</li>
+    <li>Solo quando l'utente preme il bottone, viene effettuata una richiesta <code>POST</code> che esegue effettivamente l'operazione, verificando la <a href="/articoli/gestione-utenti-stateless.html" class="xlink">firma <code>HMAC-SHA256</code></a>.</li>
+  </ol>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>Zero compromessi</h2>
+
+  <p>Implementando <code>Cloudflare Turnstile</code> per la validazione umana, sfruttando la mitigazione <code>DDoS</code> della <code>Edge Network</code>, usando il metodo <code>POST</code> per prevenire falsi positivi dagli scanner e affidandosi alle firme crittografiche <code>HMAC</code> per l'autenticità dei dati, il sistema è blindato.</p>
+
+  <div class="article-closing-cta">
+    <p>Con questo articolo si chiude la serie sulle sfide tecniche dietro <a href="/blog.html">Radar Benzina</a>! Ho illustrato come un progetto apparentemente semplice (mandare un'email con il prezzo della benzina) nasconda in realtà un'ingegnerizzazione accurata per renderlo <strong>sicuro, scalabile e gratuito al 100%</strong>. Grazie per aver seguito questo viaggio tecnico! 🚀</p>
+  </div>
+</section>
+
+{% endblock %}

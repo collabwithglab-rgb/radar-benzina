@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGrad" cx="48%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#0e2535"/>
+      <stop offset="55%" stop-color="#09101f"/>
+      <stop offset="100%" stop-color="#040810"/>
+    </radialGradient>
+    <filter id="pumpGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="32" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+
+  <!-- Ambient glow halo -->
+  <ellipse cx="255" cy="262" rx="110" ry="110" fill="#00c8a0" opacity="0.09" filter="url(#softGlow)"/>
+
+  <!-- Radar rings -->
+  <circle cx="255" cy="262" r="198" fill="none" stroke="#00c8a0" stroke-width="1.5" opacity="0.10"/>
+  <circle cx="255" cy="262" r="150" fill="none" stroke="#00c8a0" stroke-width="2"   opacity="0.18"/>
+  <circle cx="255" cy="262" r="102" fill="none" stroke="#00c8a0" stroke-width="2.5" opacity="0.32"/>
+
+  <!-- Fuel pump — centered, with glow -->
+  <g filter="url(#pumpGlow)">
+    <!-- Base platform -->
+    <rect x="163" y="335" width="152" height="18" rx="6" fill="#82ecd4"/>
+
+    <!-- Main body -->
+    <rect x="178" y="150" width="114" height="189" rx="11" fill="#00cfa6"/>
+
+    <!-- Top cap -->
+    <rect x="170" y="134" width="130" height="24" rx="11" fill="#00cfa6"/>
+
+    <!-- Display window (dark glass) -->
+    <rect x="195" y="172" width="80" height="56" rx="7" fill="#071820" opacity="0.92"/>
+    <!-- Display readout line -->
+    <rect x="203" y="196" width="64" height="5" rx="2.5" fill="#00ffcc" opacity="0.55"/>
+    <!-- Display readout line 2 -->
+    <rect x="203" y="208" width="40" height="4" rx="2" fill="#00ffcc" opacity="0.25"/>
+
+    <!-- Nozzle arm — horizontal -->
+    <rect x="289" y="162" width="48" height="15" rx="7" fill="#82ecd4"/>
+    <!-- Nozzle drop — vertical -->
+    <rect x="324" y="175" width="15" height="76" rx="7" fill="#82ecd4"/>
+    <!-- Nozzle handle — horizontal -->
+    <rect x="304" y="246" width="50" height="17" rx="7" fill="#82ecd4"/>
+
+    <!-- Junction dot at body/arm -->
+    <circle cx="292" cy="182" r="7" fill="#00e5b8" opacity="0.75"/>
+  </g>
+</svg>

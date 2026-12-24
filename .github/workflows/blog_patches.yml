@@ -1,0 +1,104 @@
+name: Auto Blog Patch Note
+
+# Si attiva ad ogni push su main, ma SOLO quando cambiano file di codice.
+# I commit del CI giornaliero (orologio.yml) usano [skip ci] → non attivano questo workflow.
+# Il commit di questo workflow usa "feat(blog): ... [skip ci]" → nessun loop.
+on:
+  push:
+    branches: [main]
+    paths:
+      # Attiva quando cambia codice sorgente o template
+      - 'core/**'
+      - 'output/**'
+      - 'scripts/**'
+      - 'public/js/**'
+      - 'public/css/**'
+      - '*.py'
+      # Non attivare per aggiornamenti dati automatici del CI giornaliero
+      - '!blog/patches.json'
+      - '!public/data.json'
+      - '!public/sicilia_completa.json'
+      - '!storico.csv'
+      - '!storico_stazioni.json'
+      - '!storico_iqr.json'
+      - '!osm_cache.json'
+      - '!index.html'
+
+concurrency:
+  group: blog-patches
+  cancel-in-progress: false
+
+jobs:
+  auto-patch:
+    name: Genera patch note automatica
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Clona il repository
+        uses: actions/checkout@v4
+        with:
+          # Serve storia sufficiente per trovare i commit dall'ultima patch
+          fetch-depth: 100
+
+      - name: Installa Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Installa dipendenze (solo jinja2)
+        run: pip install "$(grep -i '^jinja2' requirements.txt)"
+
+      # Valuta se la soglia e raggiunta e genera la patch note.
+      # Exit 0 = patch generata e scritta in patches.json
+      # Exit 1 = soglia non raggiunta, niente da fare (non e un errore)
+      # Exit 2 = errore reale
+      - name: Valuta e genera patch note
+        id: patch
+        run: |
+          set +e
+          python3 scripts/generate_patches.py --auto --min-commits 3
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          elif [ "$rc" -eq 1 ]; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
+
+      # Solo se la patch e stata generata (exit 0): rigenera sito e committa
+      - name: Rigenera blog e committa
+        if: steps.patch.outputs.published == 'true'
+        run: |
+          # Rigenera pagine statiche, radarino_data.js, sitemap.xml e asset_v
+          python3 scripts/build_pages.py
+
+          # Configura git
+          git config user.name "GitHub Actions [bot]"
+          git config user.email "actions@github.com"
+
+          # Verifica se ci sono modifiche da committare
+          git add blog/patches.json public/
+          if git diff --staged --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            # [skip ci] evita che questo commit ri-attivi il workflow
+            versione=$(python3 -c "import json; print(json.load(open('blog/patches.json'))[0]['version'])")
+            git commit -m "feat(blog): auto patch note v${versione} [skip ci]"
+            pushed=false
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && pushed=true && break
+              sleep 2
+            done
+            [ "$pushed" = "true" ]
+          fi
+
+      # Log esplicito quando la soglia non e raggiunta (exit 1 = normale)
+      - name: Nessuna patch da pubblicare
+        if: steps.patch.outputs.published == 'false'
+        run: |
+          echo "ℹ️ Soglia commit non raggiunta o patch gia aggiornata. Niente da fare."

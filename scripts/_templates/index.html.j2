@@ -1,0 +1,1105 @@
+{% extends "_base.html.j2" %}
+{% block extra_styles %}<link rel="stylesheet" href="{{ bp }}/css/hero.css?v={{ asset_v }}">{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://radar-benzina.vercel.app/#organization",
+  "name": "Radar Benzina",
+  "alternateName": ["Radar Benzina Sicilia", "RadarBenzina"],
+  "url": "https://radar-benzina.vercel.app/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://radar-benzina.vercel.app/img/logo-512.png",
+    "width": 512,
+    "height": 512
+  },
+  "image": "https://radar-benzina.vercel.app/og-image.png",
+  "description": "Progetto indipendente e gratuito che pubblica ogni giorno i prezzi reali di benzina e gasolio in Sicilia, su dati ufficiali MIMIT.",
+  "email": "collab.with.glab@gmail.com",
+  "areaServed": { "@type": "Place", "name": "Sicilia, Italia" },
+  "sameAs": ["https://github.com/collabwithglab-rgb/radar-benzina"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://radar-benzina.vercel.app/#website",
+  "name": "Radar Benzina",
+  "alternateName": "Radar Benzina Sicilia",
+  "url": "https://radar-benzina.vercel.app/",
+  "description": "Prezzi benzina e gasolio in Sicilia aggiornati ogni giorno. Dati ufficiali MIMIT, mediana robusta, anomalie segnalate.",
+  "inLanguage": "it",
+  "publisher": { "@id": "https://radar-benzina.vercel.app/#organization" },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://radar-benzina.vercel.app/?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto sono aggiornati i prezzi benzina e gasolio in Sicilia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ogni mattina viene scaricato il file ufficiale del Ministero delle Imprese e del Made in Italy (MIMIT), che contiene i prezzi in vigore alle 8 del giorno prima. Se il Ministero non lo pubblica (capita nei festivi), viene segnalato con un avviso. I badge di freschezza si riferiscono invece al singolo gestore: mostrano da quanti giorni non aggiorna il prezzo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Da dove vengono i dati sui prezzi carburante in Sicilia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dal Ministero delle Imprese e del Made in Italy (MIMIT). I gestori sono obbligati per legge a comunicare i prezzi. Vengono scaricati, filtrati e analizzati ogni giorno. Nessun dato viene inventato o stimato."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come vengono calcolate le medie dei prezzi carburante?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Viene usata sempre la mediana (il valore che sta a metà della classifica), mai la media aritmetica. Le stazioni segnalate come INCERTO sono escluse dal calcolo. Il grafico e le card usano lo stesso metodo, così i numeri tornano sempre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Perché la mediana e non la media aritmetica per i prezzi carburante?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se un gestore comunica per errore 0,01 euro o 9,99 euro, la mediana non si muove. La media aritmetica verrebbe trascinata dall'errore. La mediana permette di non cancellare nulla e di mostrare tutto, anche gli errori."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cosa succede se un prezzo benzina o gasolio è palesemente sbagliato?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tre controlli in sequenza: il prezzo deve stare tra 1,20 e 2,60 euro/L, poi viene confrontato con la distribuzione della provincia (IQR a 7 giorni), infine con lo storico della stazione stessa (se cambia più del 10% è sospetto). Il prezzo anomalo non sparisce: la stazione resta visibile col badge INCERTO."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Radar Benzina è davvero gratuito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì, 100%. Nessuna pubblicità, nessun abbonamento, nessun dato venduto. Il progetto è indipendente, open source e gira su infrastruttura gratuita (GitHub Actions + Vercel)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Il sito traccia i visitatori?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Zero cookie, zero analytics, zero pixel. Non serve un account e non viene chiesto nessun indirizzo email. Preferenze e stazioni salvate restano sul tuo dispositivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso usare Radar Benzina come app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì, è gratis e non serve passare da uno store. Su iPhone e iPad apri il sito con Safari, tocca Condividi e poi Aggiungi a schermata Home. Su Android apri il sito con Chrome, tocca il menu con i tre puntini e poi Installa app. Su Mac con Safari scegli File e poi Aggiungi al Dock. Su Windows e Mac con Chrome o Edge clicca l'icona Installa nella barra dell'indirizzo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Il codice di Radar Benzina è pubblico?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. Radar Benzina è open source con licenza MIT: il codice è su GitHub, all'indirizzo https://github.com/collabwithglab-rgb/radar-benzina. Chiunque può leggere come vengono calcolati i prezzi, segnalare errori, proporre miglioramenti o creare la propria versione."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Che fine ha fatto la newsletter di Radar Benzina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È stata chiusa a dicembre 2026. Google ha segnalato gli invii automatici come spam e ha limitato l'account da cui partivano. Gli stessi dati restano gratis sul sito, aggiornati ogni giorno, e Radar Benzina si può installare come app su telefono e computer."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Prezzi carburante Sicilia — aggiornamento giornaliero",
+  "description": "Prezzi mediani di benzina e gasolio self-service in tutte le province della Sicilia, calcolati su dati ufficiali MIMIT con mediana robusta. Aggiornato ogni giorno.",
+  "url": "https://radar-benzina.vercel.app/",
+  "license": "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti",
+  "creator": { "@id": "https://radar-benzina.vercel.app/#organization" },
+  "publisher": { "@id": "https://radar-benzina.vercel.app/#organization" },
+  "temporalCoverage": "2026/..",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Sicilia, Italia",
+    "geo": {
+      "@type": "GeoShape",
+      "box": "36.6 12.4 38.3 15.7"
+    }
+  },
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/json",
+    "contentUrl": "https://radar-benzina.vercel.app/data.json"
+  },
+  "keywords": ["benzina sicilia", "gasolio sicilia", "prezzi carburante sicilia", "MIMIT", "distributori sicilia", "prezzo benzina oggi sicilia"]
+}
+</script>
+{% endblock %}
+{% block content %}
+<section class="hero rb-hero og-hero">
+  <div class="og-in">
+    <div class="og-date"><span id="heroTrustDate"></span></div>
+    <h1>Il prezzo <span class="gradient-text">onesto</span> della benzina in Sicilia.</h1>
+    <p class="og-lead">Benzina e gasolio dai dati ufficiali del Ministero, controllati ogni giorno.</p>
+
+    <div class="og-actions">
+      <a href="#ricerca" class="og-main" id="heroCercaBtn">Cerca la mia stazione</a>
+      <a href="/classifica.html" class="og-second" id="heroClassificaBtn">Vedi la classifica</a>
+    </div>
+
+    <div class="og-stats" id="heroProof">
+      <div class="og-row">
+        <button type="button" class="og-stat" data-key="benzina" aria-expanded="false" aria-controls="hpPanelBenzina">
+          <span>Benzina</span>
+          <span class="og-num" id="hpBenzinaVal"></span>
+          <span class="og-note"><span id="hpBenzinaDelta"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <button type="button" class="og-stat" data-key="gasolio" aria-expanded="false" aria-controls="hpPanelGasolio">
+          <span>Gasolio</span>
+          <span class="og-num" id="hpGasolioVal"></span>
+          <span class="og-note"><span id="hpGasolioDelta"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <button type="button" class="og-stat" data-key="stazioni" aria-expanded="false" aria-controls="hpPanelStazioni">
+          <span>Distributori</span>
+          <span class="og-num" id="hpStationsVal"></span>
+          <span class="og-note">Per provincia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+      </div>
+      <div class="og-panel" id="hpPanelBenzina" hidden><div id="hpPanelBenzinaBody"></div></div>
+      <div class="og-panel" id="hpPanelGasolio" hidden><div id="hpPanelGasolioBody"></div></div>
+      <div class="og-panel" id="hpPanelStazioni" hidden><div id="hpPanelStazioniBody"></div></div>
+    </div>
+
+    <a href="/#faq-pwa" class="og-install" id="heroAppBtn" data-pwa-install>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      Installa l&rsquo;app
+    </a>
+  </div>
+</section>
+
+<!-- STALE BANNER -->
+<div class="stale-banner" id="staleBanner" role="status" aria-live="polite">&#9888;&#65039; Il MIMIT non ha pubblicato dati aggiornati oggi. I prezzi mostrati potrebbero non essere attuali.</div>
+
+<noscript>
+  <div style="padding:32px 24px;text-align:center;background:var(--surface1,#111827);border-radius:12px;margin:24px auto;max-width:640px;color:#9ca3af">
+    <h2 style="color:#f9fafb;margin-bottom:12px">Prezzi benzina e gasolio in Sicilia</h2>
+    <p style="margin-bottom:8px">Per visualizzare i prezzi aggiornati di benzina e gasolio in Sicilia, la classifica dei distributori pi&ugrave; economici e la ricerca per comune, abilita JavaScript nel tuo browser.</p>
+    <p>I dati sono aggiornati ogni giorno con i file ufficiali del Ministero (MIMIT). &rarr; <a href="/classifica.html" style="color:#3b82f6">Classifica distributori</a> &middot; <a href="/trend.html" style="color:#3b82f6">Trend prezzi</a></p>
+  </div>
+</noscript>
+
+<!-- INFO TICKER -->
+<div class="ticker-wrap" id="tickerWrap" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+<!-- RICERCA STAZIONI -->
+<section class="section" id="ricerca" style="padding-top:50px;padding-bottom:30px">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:24px">
+      <div class="section-tag">Cerca stazione</div>
+      <h2 class="section-title">Trova il distributore migliore vicino a te</h2>
+      <p class="section-subtitle">Cerca per nome, comune o bandiera, oppure attiva il GPS per confrontare subito i prezzi sulla mappa.</p>
+    </div>
+    <div class="search-sticky" id="searchSticky">
+      <div class="search-wrap reveal">
+        <div class="desktop-focus-wrapper" id="desktopFocusWrap">
+          <button class="desktop-focus-btn" id="desktopFocusBtn" type="button" aria-label="Apri mappa a schermo intero">
+            <span class="dfb-icon" aria-hidden="true">&#8599;&#xFE0E;</span>
+            <span class="dfb-text">Cerca in focus mode</span>
+          </button>
+        </div>
+        <div class="search-box">
+          <input type="text" class="search-input" id="searchInput" placeholder="Cerca stazione, comune o marchio…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="autocompleteDropdown" aria-autocomplete="list" aria-haspopup="listbox">
+          <span class="search-icon" id="searchIconEl" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></span>
+          
+          <div class="search-actions-right">
+            <button class="search-clear" id="searchClear" aria-label="Cancella ricerca">&times;</button>
+            <button class="tutorial-start-btn" id="tutorialStartBtn" type="button" aria-label="Avvia tutorial guida ricerca">
+              <span class="tsb-icon" aria-hidden="true">🤖</span>
+              <span class="tsb-text">Guida</span>
+            </button>
+            <button class="search-settings" id="searchSettingsBtn" type="button" aria-label="Filtri ricerca" title="Filtri ricerca" aria-expanded="false" aria-controls="settingsPanel">
+              <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="14" y2="6"/><line x1="18" y1="6" x2="20" y2="6"/><circle cx="16" cy="6" r="2"/>
+                <line x1="4" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="20" y2="12"/><circle cx="8" cy="12" r="2"/>
+                <line x1="4" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="20" y2="18"/><circle cx="14" cy="18" r="2"/>
+              </svg>
+              <span class="ss-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="autocomplete-dropdown" id="autocompleteDropdown" role="listbox" aria-label="Suggerimenti ricerca"></div>
+          <div class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Filtri ricerca">
+            <div class="settings-arrow" aria-hidden="true"></div>
+            <div class="settings-row">
+              <a href="/supporto.html" class="settings-tutorial-btn" id="radarinoSupportBtn" aria-label="Vai alla pagina di supporto">
+                <span class="stb-icon" aria-hidden="true">🤖</span>
+                <span class="stb-text">
+                  <strong>Hai bisogno di aiuto?</strong>
+                  <small>Vai alla pagina di supporto per maggiori informazioni.</small>
+                </span>
+                <span class="stb-arrow" aria-hidden="true">&rsaquo;</span>
+              </a>
+            </div>
+            <div class="settings-divider" aria-hidden="true"><span></span></div>
+            <div class="settings-row">
+              <button class="settings-gps-btn" id="settingsGpsBtn" type="button" aria-label="Trova stazioni vicine a me">
+                <span class="sgb-icon" aria-hidden="true">&#128205;</span>
+                <span class="sgb-text">
+                  <strong id="settingsGpsLabel">Vicino a me</strong>
+                  <small>Stazioni entro un raggio dalla tua posizione.</small>
+                </span>
+                <span class="sgb-arrow" aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+            <div class="settings-divider" aria-hidden="true"><span></span></div>
+            <div class="settings-row">
+              <label class="settings-toggle" for="soloAffidabili">
+                <input type="checkbox" id="soloAffidabili">
+                <span class="settings-toggle-track"><span class="settings-toggle-knob"></span></span>
+                <span class="settings-toggle-text"><strong>Solo stazioni affidabili</strong><small>Nasconde quelle segnalate come INCERTO o con pochi dati storici.</small></span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <label class="settings-toggle" for="soloPreferiti">
+                <input type="checkbox" id="soloPreferiti">
+                <span class="settings-toggle-track"><span class="settings-toggle-knob"></span></span>
+                <span class="settings-toggle-text"><strong>Solo preferiti ★</strong><small>Mostra solo le stazioni nei tuoi preferiti.</small></span>
+              </label>
+            </div>
+            <div class="settings-divider" aria-hidden="true"><span></span></div>
+            <div class="settings-section">
+              <div class="settings-label">Carburante</div>
+              <div class="settings-radio-group" id="settingsFuelGroup" role="radiogroup" aria-label="Tipo carburante">
+                <label class="settings-radio is-active"><input type="radio" name="fuel" value="all" checked><span class="sr-radio-label">Tutti</span></label>
+                <label class="settings-radio"><input type="radio" name="fuel" value="benzina"><span class="sr-radio-dot sr-dot-benzina" aria-hidden="true"></span><span class="sr-radio-label">Benzina</span></label>
+                <label class="settings-radio"><input type="radio" name="fuel" value="gasolio"><span class="sr-radio-dot sr-dot-gasolio" aria-hidden="true"></span><span class="sr-radio-label">Gasolio</span></label>
+              </div>
+            </div>
+            <div class="settings-divider" aria-hidden="true"><span></span></div>
+            <div class="settings-section">
+              <div class="settings-label">Freschezza massima <span class="settings-hint">aggiornato da &le;</span></div>
+              <div class="settings-radio-group" id="settingsFreshGroup" role="radiogroup" aria-label="Freschezza massima">
+                <label class="settings-radio"><input type="radio" name="fresh" value="3"><span class="sr-radio-label">3 gg</span></label>
+                <label class="settings-radio"><input type="radio" name="fresh" value="5"><span class="sr-radio-label">5 gg</span></label>
+                <label class="settings-radio"><input type="radio" name="fresh" value="7"><span class="sr-radio-label">7 gg</span></label>
+                <label class="settings-radio is-active"><input type="radio" name="fresh" value="all" checked><span class="sr-radio-label">Tutti</span></label>
+              </div>
+            </div>
+            <button class="settings-reset" id="settingsResetBtn" type="button">Ripristina predefiniti</button>
+          </div>
+        </div>
+        <div class="gps-radius" id="gpsRadius" hidden role="group" aria-label="Raggio di ricerca">
+          <div class="gps-radius-head">
+            <span class="gps-radius-label"><span aria-hidden="true">&#128207;</span> Raggio</span>
+            <span class="gps-radius-value" id="gpsRadiusValue">5 km</span>
+            <button class="gps-radius-close" id="gpsRadiusClose" type="button" aria-label="Disattiva ricerca GPS">&times;</button>
+          </div>
+          <div class="gps-radius-presets">
+            <button class="chip-r" type="button" data-km="3">3</button>
+            <button class="chip-r active" type="button" data-km="5">5</button>
+            <button class="chip-r" type="button" data-km="10">10</button>
+            <button class="chip-r" type="button" data-km="25">25</button>
+          </div>
+          <div class="gps-radius-slider-wrap">
+            <input type="range" class="gps-radius-slider" id="gpsRadiusSlider" min="1" max="25" step="1" value="5" aria-label="Raggio in km">
+            <div class="gps-radius-slider-ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="map-wrap" id="mapWrap">
+          <div class="map-overlay" id="mapOverlay">
+            <button class="chip-gps chip-gps-cta" id="gpsBtn" type="button" aria-label="Trova stazioni vicine a me">
+              <span class="chip-icon" aria-hidden="true">&#128205;</span>
+              <span class="chip-label" id="gpsBtnLabel">Vicino a me</span>
+              <span class="chip-spinner" aria-hidden="true"></span>
+            </button>
+            <div class="map-overlay-text">Attiva la posizione per le stazioni pi&ugrave; vicine, oppure cerca per nome o comune.</div>
+          </div>
+          <div id="stationMap" class="station-map" aria-label="Mappa delle stazioni"></div>
+          <div class="map-permission-popup" id="mapPermissionPopup" role="alertdialog" aria-labelledby="mapPermissionTitle" aria-describedby="mapPermissionDesc" hidden>
+            <button class="mpp-close" id="mapPermissionClose" type="button" aria-label="Chiudi avviso">&times;</button>
+            <div class="mpp-icon" aria-hidden="true">&#128205;</div>
+            <div class="mpp-content">
+              <strong id="mapPermissionTitle">Posizione bloccata</strong>
+              <span id="mapPermissionDesc">Per usare &laquo;Vicino a me&raquo; abilita la geolocalizzazione dalle impostazioni del browser, poi ricarica la pagina.</span>
+            </div>
+          </div>
+          <div class="map-cap-notice" id="mapCapNotice" role="status" aria-live="polite" hidden></div>
+          <div class="map-attribution" aria-hidden="true">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA — Animated Timeline -->
+
+<section class="section" id="come-funziona">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Pipeline</div>
+      <h2 class="section-title">Come calcolo i prezzi benzina in Sicilia</h2>
+      <p class="section-subtitle">Quattro fasi automatiche ogni giorno: dalla raccolta dati MIMIT alla classifica distributori più economici della Sicilia.</p>
+    </div>
+    <div class="how-timeline" id="howTimeline">
+      <div class="how-timeline-progress" id="howTimelineProgress"></div>
+
+      <div class="how-tl-item" data-how-idx="0">
+        <div class="how-tl-dot"></div>
+        <div class="how-tl-step-label"><span class="how-tl-emoji">&#128229;</span> Fase 1</div>
+        <div class="how-tl-title">Raccolta dati</div>
+        <div class="how-tl-desc">Ogni giorno vengono scaricati i file ufficiali del <a href="#faq-fonte-dati" class="xlink">Ministero</a>, con nuovi tentativi automatici e un indirizzo di riserva.</div>
+        <div class="how-tl-details">
+          <div class="how-tl-detail" data-hint="Download di due CSV: uno con i prezzi in vigore alle 8 del giorno prima, l'altro con l'anagrafica completa degli impianti italiani."><span class="how-tl-detail-num">1</span><span>Download <strong>CSV dal MIMIT</strong> (prezzi + anagrafica impianti)</span></div>
+          <div class="how-tl-connector"></div>
+          <div class="how-tl-detail" data-hint="Se il server non risponde il sistema riprova con attese crescenti: circa 2 e poi 4 secondi. Fino a 3 tentativi per ogni indirizzo."><span class="how-tl-detail-num">2</span><span>Retry con <strong>backoff esponenziale</strong> se il server non risponde</span></div>
+          <div class="how-tl-connector"></div>
+          <div class="how-tl-detail" data-hint="Serve a chi esegue il codice sul proprio computer: se lo rilancia entro 4 ore, i file non vengono riscaricati."><span class="how-tl-detail-num">3</span><span><strong>Cache locale 4h</strong> per chi lancia il codice sul proprio computer</span></div>
+        </div>
+        <div class="how-tl-stat">
+          <span class="how-tl-stat-num" data-count-to="2" data-count-suffix="">2</span>
+          <span class="how-tl-stat-label">file CSV scaricati ogni giorno</span>
+        </div>
+        <details class="how-tl-extra">
+          <summary><span class="how-tl-extra-label">Approfondisci</span><svg class="how-tl-extra-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></summary>
+          <div class="how-tl-extra-body">
+            <p>Il <a href="#faq-fonte-dati" class="xlink"><strong>MIMIT</strong></a> pubblica ogni giorno, di solito prima delle <strong>9:00</strong>, due file CSV: uno con i prezzi in vigore alle 8 <strong>del giorno prima</strong>, uno con l'anagrafica completa degli impianti italiani. A scaricarli &egrave; GitHub Actions, che prova pi&ugrave; volte nella mattinata a partire dalle 9 e si ferma appena trova i prezzi nuovi. GitHub pu&ograve; comunque ritardare gli avvii, anche di diverse ore.</p>
+            <p>Se il server non risponde, il sistema ritenta fino a <strong>tre volte</strong> con attese crescenti (circa 2 e poi 4 secondi), poi passa al vecchio indirizzo del Ministero. Se fallisce anche quello, il sito resta all'ultima versione valida.</p>
+          </div>
+        </details>
+        <div class="how-tl-see-also">
+          <span class="how-tl-see-also-icon" aria-hidden="true">📖</span>
+          <a href="#faq-fonte-dati" class="xlink">Da dove vengono i dati?</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-aggiornamento" class="xlink">Aggiornamento</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-gratuito" class="xlink">Infrastruttura gratuita</a>
+        </div>
+      </div>
+
+      <div class="how-tl-item" data-how-idx="1">
+        <div class="how-tl-dot"></div>
+        <div class="how-tl-step-label"><span class="how-tl-emoji">&#128300;</span> Fase 2</div>
+        <div class="how-tl-title">14 step di elaborazione</div>
+        <div class="how-tl-desc">I dati grezzi passano una pipeline sequenziale di <span class="how-hl">filtri, merge e validazioni</span>. Le anomalie vengono <a href="#faq-anomalia" class="xlink">marcate, mai eliminate</a>.</div>
+        <div class="how-tl-details">
+          <!-- ═══ Gruppo 1: Pulizia dati (step 1–7) ═══ -->
+          <div class="how-tl-group is-expanded" data-group="pulizia">
+            <div class="how-tl-group-header">
+              <span class="how-tl-group-icon">🧹</span>
+              <span class="how-tl-group-label">Pulizia dati</span>
+              <span class="how-tl-group-count">7 step</span>
+              <svg class="how-tl-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="how-tl-group-body"><div>
+              <div class="how-tl-detail" data-hint="Il CSV deve contenere le colonne idImpianto, descCarburante, prezzo e dtComu. Se manca una colonna obbligatoria, la pipeline si interrompe."><span class="how-tl-detail-num">1</span><span>Verifica <strong>colonne obbligatorie</strong> nel CSV</span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="Vengono mantenute solo le stazioni self-service. Il prezzo servito include un sovrapprezzo variabile che non è comparabile con il self."><span class="how-tl-detail-num">2</span><span>Pre-filtro stazioni <strong>self-service</strong></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="L'identificativo della stazione viene normalizzato rimuovendo zeri iniziali e spazi, così da poter fare il merge con l'anagrafica."><span class="how-tl-detail-num">3</span><span>Normalizzazione <strong>idImpianto</strong></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="I prezzi del giorno vengono incrociati con l'anagrafica per ottenere nome, indirizzo, coordinate e bandiera. Ogni stazione parte con incerto=False."><span class="how-tl-detail-num">4</span><span><strong>Merge</strong> prezzi &times; anagrafica + init flag <code>incerto=False</code></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="Nel CSV il prezzo è un testo: viene convertito in numero, senza arrotondarlo. Le righe con valore non numerico vengono scartate."><span class="how-tl-detail-num">5</span><span>Conversione <strong>prezzo numerico</strong></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="Vengono tenuti solo i prodotti chiamati esattamente &quot;Benzina&quot; e &quot;Gasolio&quot;. Quelli speciali (es. V-Power, HiQ, Gasolio artico) costano di più e falserebbero il confronto."><span class="how-tl-detail-num">6</span><span>Filtro <strong>Benzina/Gasolio standard</strong> (esclusi premium)</span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="Se un impianto ha più righe, viene mantenuta solo la più recente: evita che un prezzo vecchio sovrascriva quello aggiornato."><span class="how-tl-detail-num">7</span><span><strong>Deduplicazione</strong> cronologica (keep pi&ugrave; recente)</span></div>
+            </div></div>
+          </div>
+
+          <!-- ═══ Gruppo 2: Validazione (step 8–10) ═══ -->
+          <div class="how-tl-group" data-group="validazione">
+            <div class="how-tl-group-header">
+              <span class="how-tl-group-icon">🔍</span>
+              <span class="how-tl-group-label">Validazione</span>
+              <span class="how-tl-group-count">3 step</span>
+              <svg class="how-tl-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="how-tl-group-body"><div>
+              <div class="how-tl-detail" data-hint="Le stazioni che non aggiornano da più di 10 giorni vengono escluse: compromesso fra copertura rurale e freschezza."><span class="how-tl-detail-num">8</span><span>Filtro <strong>staleness &le;10 giorni</strong> + calcolo <code>giorni_fa</code></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="La mediana nazionale viene calcolata su tutto il dataset italiano prima di filtrare per la Sicilia, così il confronto Sicilia vs Italia è corretto."><span class="how-tl-detail-num">9</span><span>Calcolo <strong>medie nazionali</strong> (prima del filtro Sicilia)</span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="La provincia deve essere siciliana e la posizione deve ricadere nel bounding box della Sicilia (lat 35,4–38,9, lon 11,9–15,7). Le stazioni fuori coordinate vengono escluse."><span class="how-tl-detail-num">10</span><span>Validazione <strong>coordinate bounding box</strong> Sicilia</span></div>
+            </div></div>
+          </div>
+
+          <!-- ═══ Gruppo 3: Qualità (step 11–14) ═══ -->
+          <div class="how-tl-group" data-group="qualita">
+            <div class="how-tl-group-header">
+              <span class="how-tl-group-icon">🛡️</span>
+              <span class="how-tl-group-label">Controllo qualit&agrave;</span>
+              <span class="how-tl-group-count">4 step</span>
+              <svg class="how-tl-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="how-tl-group-body"><div>
+              <div class="how-tl-detail" data-hint="Fuori da questa fascia un prezzo non è plausibile oggi in Italia: viene marcato INCERTO ed escluso dalle medie."><span class="how-tl-detail-num">11</span><span>Sanity check prezzo (<strong>range 1,20&ndash;2,60 &euro;/L</strong>) &rarr; marca <code>incerto</code></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="IQR = Interquartile Range. Vengono identificati prezzi fuori dalla distribuzione tipica della provincia su 7 giorni."><span class="how-tl-detail-num">12</span><span><strong>Outlier IQR</strong> per-provincia (rolling 7gg) &rarr; marca <code>incerto</code></span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="Viene confrontato il prezzo di oggi con la mediana storica della stessa stazione: cattura errori di data entry."><span class="how-tl-detail-num">13</span><span><strong>Consistenza temporale</strong> vs storico stazione (&gt;10% &rarr; sospetto)</span></div>
+              <div class="how-tl-connector"></div>
+              <div class="how-tl-detail" data-hint="Controllo anti-corruzione: viene verificato che l'encoding UTF-8 sia integro prima di pubblicare."><span class="how-tl-detail-num">14</span><span>Normalizzazione testo + <strong>canary encoding</strong></span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="how-tl-stat">
+          <span class="how-tl-stat-num" data-count-to="14" data-count-suffix="">14</span>
+          <span class="how-tl-stat-label">step in sequenza rigorosa</span>
+        </div>
+        <details class="how-tl-extra">
+          <summary><span class="how-tl-extra-label">Approfondisci</span><svg class="how-tl-extra-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></summary>
+          <div class="how-tl-extra-body">
+            <p>L'ordine dei 14 step non &egrave; casuale: <strong>la deduplicazione avviene prima</strong> di filtrare per data, cos&igrave; un prezzo aggiornato non viene scartato perch&eacute; accompagnato da una riga vecchia dello stesso impianto. La <strong>staleness a 10 giorni</strong> &egrave; un compromesso: pi&ugrave; corta taglierebbe stazioni rurali reali; pi&ugrave; lunga mostrerebbe prezzi fuori contesto.</p>
+            <p>Il check <strong>IQR rolling 7 giorni</strong> per provincia stabilizza l'elenco degli INCERTO: un outlier singolo non fa oscillare il badge da un giorno all'altro. La <strong>consistenza temporale</strong> confronta il prezzo di oggi con la mediana storica della stessa stazione, intercettando errori di data entry che passerebbero indenni dal range check.</p>
+            <p>Principio chiave: le anomalie vengono <strong>marcate con <code>incerto=True</code></strong>, non rimosse. Trasparenza &gt; pulizia silenziosa.</p>
+          </div>
+        </details>
+        <div class="how-tl-see-also">
+          <span class="how-tl-see-also-icon" aria-hidden="true">📖</span>
+          <a href="#faq-anomalia" class="xlink">Anomalie e badge INCERTO</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-filtri" class="xlink">Stazioni escluse</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-confronto" class="xlink">Confronto Sicilia/Italia</a>
+        </div>
+      </div>
+
+      <div class="how-tl-item" data-how-idx="2">
+        <div class="how-tl-dot"></div>
+        <div class="how-tl-step-label"><span class="how-tl-emoji">&#128202;</span> Fase 3</div>
+        <div class="how-tl-title">Mediana robusta</div>
+        <div class="how-tl-desc">Viene usata la <a href="#faq-mediana" class="xlink">mediana</a>, mai la media aritmetica. Immune agli errori, senza parametri da tarare.</div>
+        <div class="how-tl-details">
+          <div class="how-tl-detail" data-hint="Una stazione INCERTO viene mostrata col badge rosso ma non contribuisce alle medie né alla Top 3."><span class="how-tl-detail-num">1</span><span>Stazioni <strong>INCERTO escluse</strong> dal calcolo delle medie</span></div>
+          <div class="how-tl-connector"></div>
+          <div class="how-tl-detail" data-hint="La mediana è il valore centrale della lista ordinata: immune agli outlier, a differenza della media aritmetica."><span class="how-tl-detail-num">2</span><span>Anche un errore di data entry (<strong>0,01 o 9,99 &euro;</strong>) non sposta il risultato</span></div>
+          <div class="how-tl-connector"></div>
+          <div class="how-tl-detail" data-hint="Trasparenza prima della pulizia: se i dati sospetti venissero nascosti, nessuno potrebbe verificarli."><span class="how-tl-detail-num">3</span><span>Le anomalie restano <strong>visibili col badge</strong>, non vengono cancellate</span></div>
+        </div>
+        <div class="how-tl-stat">
+          <span class="how-tl-stat-num" data-count-to="0" data-count-suffix="">0</span>
+          <span class="how-tl-stat-label">medie aritmetiche usate</span>
+        </div>
+        <details class="how-tl-extra">
+          <summary><span class="how-tl-extra-label">Approfondisci</span><svg class="how-tl-extra-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></summary>
+          <div class="how-tl-extra-body">
+            <p>La <strong>mediana</strong> &egrave; il valore centrale di una lista ordinata. Se disponi 11 prezzi dal pi&ugrave; basso al pi&ugrave; alto, la mediana &egrave; il <strong>sesto</strong>: quello che ha il 50% dei prezzi sopra e il 50% sotto.</p>
+            <p>Immagina che un gestore inserisca per errore <strong>0,01 &euro;</strong> o <strong>9,99 &euro;</strong>. La <strong>media aritmetica</strong> verrebbe trascinata dal valore anomalo, falsando il risultato per tutti. La mediana no: resta ancorata al valore centrale reale.</p>
+            <p>Zero parametri da tarare, zero soglie arbitrarie. Coerenza naturale anche nel tempo: il grafico storico usa la stessa mediana, quindi quello che vedi sul trend e quello che vedi in alto sono la <strong>stessa metrica</strong>.</p>
+          </div>
+        </details>
+        <div class="how-tl-see-also">
+          <span class="how-tl-see-also-icon" aria-hidden="true">📖</span>
+          <a href="#faq-mediana" class="xlink">Perch&eacute; la mediana?</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-calcolo-medie" class="xlink">Calcolo delle medie</a>
+        </div>
+      </div>
+
+      <div class="how-tl-item" data-how-idx="3">
+        <div class="how-tl-dot"></div>
+        <div class="how-tl-step-label"><span class="how-tl-emoji">&#128640;</span> Fase 4</div>
+        <div class="how-tl-title">Pubblicazione</div>
+        <div class="how-tl-desc">Sito e dati JSON vengono pubblicati <span class="how-hl">insieme</span>, firmati con lo stesso <a href="#faq-run-hash" class="xlink">hash</a>.</div>
+        <div class="how-tl-details">
+          <div class="how-tl-detail" data-hint="Prima si completa tutto il calcolo, poi si scrivono i file. Se qualcosa va storto prima, il sito resta all'ultima versione valida."><span class="how-tl-detail-num">1</span><span>Calcola <strong>medie, Top 3 e zone</strong> prima di toccare il sito</span></div>
+          <div class="how-tl-connector"></div>
+          <div class="how-tl-detail" data-hint="data.json alimenta card e grafici. sicilia_completa.json contiene tutte le stazioni e serve alla ricerca."><span class="how-tl-detail-num">2</span><span>Salva <strong>data.json</strong> e <strong>sicilia_completa.json</strong>, i due file letti dal sito</span></div>
+          <div class="how-tl-connector"></div>
+          <div class="how-tl-detail" data-hint="Hash di 16 caratteri calcolato su medie + Top 3 + zone. Se è uguale nei due file, vengono dalla stessa esecuzione."><span class="how-tl-detail-num">3</span><span>Firma con <strong>run_hash SHA256</strong>: prova che i due file sono allineati</span></div>
+        </div>
+        <div class="how-tl-stat">
+          <span class="how-tl-stat-num" data-count-to="1" data-count-suffix="">1</span>
+          <span class="how-tl-stat-label">run_hash per garantire coerenza</span>
+        </div>
+        <div class="how-flow-selector" id="howFlowSelector">
+          <div class="how-flow-card" data-flow="sito" tabindex="0" role="button" aria-label="Scopri cosa arriva sul sito web">
+            <span class="how-flow-card-icon" aria-hidden="true">🌐</span>
+            <span class="how-flow-card-label">Sito web</span>
+            <span class="how-flow-card-sub">Classifica e card</span>
+          </div>
+          <div class="how-flow-card" data-flow="app" tabindex="0" role="button" aria-label="Scopri cosa arriva nell'app">
+            <span class="how-flow-card-icon" aria-hidden="true">📱</span>
+            <span class="how-flow-card-label">App</span>
+            <span class="how-flow-card-sub">Telefono e computer</span>
+          </div>
+          <div class="how-flow-card" data-flow="json" tabindex="0" role="button" aria-label="Scopri i dati JSON pubblici">
+            <span class="how-flow-card-icon" aria-hidden="true">📊</span>
+            <span class="how-flow-card-label">Dati JSON</span>
+            <span class="how-flow-card-sub">Ricerca stazioni</span>
+          </div>
+        </div>
+        <div class="how-flow-detail" id="howFlowDetail" aria-live="polite"></div>
+        <details class="how-tl-extra">
+          <summary><span class="how-tl-extra-label">Approfondisci</span><svg class="how-tl-extra-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></summary>
+          <div class="how-tl-extra-body">
+            <p>I file del sito vengono scritti <strong>solo dopo</strong> che il report &egrave; completo. Se i dati del Ministero sono inutilizzabili, la pubblicazione si ferma: meglio restare all'ultima giornata valida che mostrare numeri sbagliati.</p>
+            <p>I due file sono firmati con lo stesso <strong>run_hash</strong>, i primi 16 caratteri di uno SHA256 calcolato su medie, Top 3 e zone. Se il codice coincide, <code>data.json</code> e <code>sicilia_completa.json</code> vengono dalla stessa esecuzione: nessun disallineamento silenzioso.</p>
+            <p>Le scritture sono <strong>atomiche</strong> (<code>fsync + rename</code>): il file appare sul disco solo a scrittura completata. Nessun rischio di file a met&agrave; nel momento in cui il CI fa commit.</p>
+          </div>
+        </details>
+        <div class="how-tl-see-also">
+          <span class="how-tl-see-also-icon" aria-hidden="true">📖</span>
+          <a href="#faq-run-hash" class="xlink">Cos'&egrave; il run_hash?</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-open-source" class="xlink">Il codice &egrave; pubblico?</a>
+          <span class="how-tl-see-also-sep" aria-hidden="true">&middot;</span>
+          <a href="/articoli/perche-nato-progetto.html" class="xlink-blog">La storia del progetto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- RADARINO BANNER -->
+<div class="container" style="padding-bottom: 24px;">
+  {% set id = 'home' %}
+{% set radarino_messages = [
+    "Sapevi che alcuni marchi (come Q8 o Eni) usano sistemi centralizzati per comunicare i prezzi? 🐢 Questo significa che il dato al Ministero potrebbe essere in ritardo di 1-3 giorni rispetto alla pompa. Occhio al badge freschezza!<br><br><a href=\"#faq-precisione\" class='sa-link sa-btn-patch'>Scopri di più</a>",
+    "Sapevi che abbiamo un trucco per saltare la noiosa mappa? 📍 Se hai fretta, basta usare la Ricerca e attivare il GPS: in un secondo ti trovo i distributori più economici attorno a te.<br><br><a href=\"#ricerca\" class='sa-link sa-btn-patch'>Usa il GPS</a>",
+    "Da dove prendiamo i prezzi? 🕵️‍♂️ Ogni giorno scarico e decifro gli open data ufficiali del Ministero (MIMIT), con i prezzi in vigore alle 8 del giorno prima.<br><br><a href=\"#faq-fonte-dati\" class='sa-link sa-btn-patch'>Scopri la nostra fonte</a>",
+    "Io odio i calcoli sbagliati. Per questo non usiamo la media aritmetica, ma la 'Mediana'. ⚖️ Se un gestore sbaglia a digitare e mette 9€ al litro, io lo ignoro completamente e salvo i calcoli!<br><br><a href=\"#faq-mediana\" class='sa-link sa-btn-patch'>Cos'è la Mediana?</a>",
+    "Non mi fido di tutti. 🔴 Se vedi un bollino 'INCERTO' accanto a un distributore, significa che il prezzo mi è sembrato un po' troppo alto (o troppo basso) rispetto ai miei calcoli di sicurezza.<br><br><a href=\"#faq-anomalia\" class='sa-link sa-btn-patch'>Perché i bollini rossi?</a>",
+    "Amiamo i distributori precisi! 🟢 I gestori che comunicano i prezzi senza sgarrare per settimane ricevono da me il rarissimo bollino verde 'AFFIDABILE'. Un premio alla costanza.<br><br><a href=\"#faq-affidabile\" class='sa-link sa-btn-patch'>Come funziona il bollino?</a>",
+    "Sei al computer e la mappa ti sta stretta? 🖥️ Apri la sezione di ricerca e clicca sull'icona a tutto schermo. Entrerai nella potentissima 'Focus Mode', perfetta per chi vuole i dati nudi e crudi.<br><br><a href=\"#ricerca\" class='sa-link sa-btn-patch'>Vai alla Ricerca</a>",
+    "Questo sito è gratuito e lo sarà sempre. 🍋 Nessun banner pubblicitario invasivo, niente vendite dei tuoi dati, niente distrazioni. Solo tu, l'auto e il risparmio.<br><br><a href=\"#faq-gratuito\" class='sa-link sa-btn-patch'>Come ci sosteniamo?</a>",
+    "Io non so chi sei e non voglio saperlo! 🛡️ Tutto ciò che fai sul sito (GPS, stazioni preferite, impostazioni) rimane nel tuo telefono. Nessun database, zero profili utente. Privacy al 100%.<br><br><a href=\"/accessibilita.html\" class='sa-link sa-btn-patch'>Area Personale</a>",
+    "Perché vedi solo le 9 province siciliane? 🏝️ Perché siamo fieramente locali. Stringendo il campo d'azione riusciamo a mantenere il sito fulmineo anche se sei in autostrada con una tacca di 3G.<br><br><a href=\"#faq\" class='sa-link sa-btn-patch'>Leggi le FAQ</a>",
+    "Sotto al cofano non ho pesanti 'framework web'. ⚙️ Sono stato costruito con Vanilla JS e Python puro. Niente fuffa: ecco perché il sito si carica prima ancora che tu finisca di battere le palpebre.<br><br><a href=\"/articoli/architettura-serverless-zero-costi.html\" class='sa-link sa-btn-patch'>Leggi le chicche tech</a>",
+    "Non ho segreti, nemmeno nel codice! 🔓 Radar Benzina è open source: chiunque può leggere come calcolo i prezzi, controllare che i conti tornino e proporre miglioramenti.<br><br><a href=\"#faq-open-source\" class='sa-link sa-btn-patch'>Il codice è pubblico?</a>",
+    "Cercavi la newsletter? 📭 L'abbiamo chiusa: Google scambiava le nostre email per spam. I prezzi però sono sempre qui, gratis, aggiornati ogni giorno.<br><br><a href=\"/articoli/addio-newsletter.html\" class='sa-link sa-btn-patch'>Leggi cosa è successo</a>",
+    "La Mappa è comoda, ma i veri campioni del risparmio guardano la Classifica. 🏆 Lì raggruppiamo solo le pompe più economiche, lasciando fuori i prezzi sospetti. Vuoi farti un giro?<br><br><a href=\"/classifica.html\" class='sa-link sa-btn-patch'>Guarda la Classifica</a>",
+    "Sapevi che puoi installarmi come una vera App senza passare dallo Store? 📲 Dal menu del tuo browser clicca 'Aggiungi a schermata Home'. Avrai la tua icona di Radar Benzina sempre a portata di dito.<br><br><a href=\"#faq-pwa\" onclick=\"var el = document.getElementById('faq-pwa'); if(el){ el.open = true; el.scrollIntoView({behavior: 'smooth', block: 'center'}); history.replaceState(null, null, '#faq-pwa'); } return false;\" class='sa-link sa-btn-patch'>Scopri di più</a>",
+    "Ci chiamano 'Serverless'. ☁️ Questo significa che non abbiamo un grosso computer acceso 24h su 24 a consumare energia e soldi. Il calcolo dei prezzi parte una volta al giorno, dura pochi minuti e poi si spegne tutto!<br><br><a href=\"/articoli/architettura-serverless-zero-costi.html\" class='sa-link sa-btn-patch'>Scopri il trucco</a>",
+    "Non trovi la tua stazione preferita? 🤷‍♂️ Ricorda che se il gestore non comunica il prezzo al Ministero per più di 10 giorni, io lo taglio fuori dai calcoli per non inquinare la media siciliana.<br><br><a href=\"#faq-filtri\" class='sa-link sa-btn-patch'>Perché mancano stazioni?</a>",
+    "Ehi, ma non ci sono Metano e GPL? ⛽ Esatto! Li abbiamo esclusi di proposito. Questa scelta estrema ci permette di alleggerire il peso dell'app del 40%, mantenendomi un vero fulmine.<br><br><a href=\"#faq\" class='sa-link sa-btn-patch'>Leggi i dettagli</a>",
+    "Qualcosa non funziona e la Mappa va a scatti? 🥵 Riavvia l'applicazione o visita la tua Area Personale: puoi disattivare le animazioni o scegliere un tema nero OLED per dare respiro al telefono.<br><br><a href=\"/accessibilita.html\" class='sa-link sa-btn-patch'>Vai in Area Personale</a>",
+    "Che cos'è quel codice alfanumerico (Run Hash) in fondo alla pagina? 🔐 È la mia 'firma digitale'. Dimostra che le medie e le stazioni della ricerca vengono dallo stesso calcolo, fatto nello stesso momento.<br><br><a href=\"#faq-run-hash\" class='sa-link sa-btn-patch'>Cos'è il Run Hash?</a>",
+    "Vuoi sapere a che punto siamo con lo sviluppo? 🗺️ Guarda qui in alto nella sezione 'Come Funziona' per vedere tutta la pipeline tecnica e la road-map di Radar Benzina. Siamo sempre in evoluzione!<br><br><a href=\"#come-funziona\" class='sa-link sa-btn-patch'>Scopri come funziona</a>"
+] %}
+  {% include '_partials/radarino-banner.html.j2' %}
+</div>
+
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Domande frequenti sui prezzi carburante in Sicilia</h2>
+      <p class="section-subtitle">Tutto quello che devi sapere su come monitoriamo i prezzi benzina e gasolio in Sicilia.</p>
+    </div>
+    <div class="faq-grid">
+
+      <h3 class="faq-group-title">Dati e aggiornamento</h3>
+
+      <details class="faq-item faq-grad-blue reveal" id="faq-aggiornamento">
+        <summary>
+          <h3 class="faq-q">Quanto sono aggiornati i prezzi? <span class="b-f2">2gg fa</span><span class="b-f5">5gg fa</span><span class="b-f7">7gg fa</span><span class="b-f10">10+gg fa</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Ogni mattina <a href="#come-funziona" class="xlink">viene scaricato il file</a> del <span class="tag tag-gray">MIMIT</span>, che contiene i prezzi in vigore alle 8 <strong>del giorno prima</strong>. Per questo in alto trovi la data dei prezzi, non quella di oggi. Gli avvii sono programmati ogni ora dalle 9, ma GitHub pu&ograve; ritardarli anche di diverse ore: in quel caso, fino all&rsquo;aggiornamento, vedi ancora i prezzi precedenti. Se il Ministero non lo pubblica (capita nei festivi), viene segnalato con un avviso. I badge di freschezza si riferiscono invece al singolo gestore: mostrano da quanti giorni non aggiorna il prezzo.</p>
+      </details>
+
+      <details class="faq-item faq-grad-glass reveal" id="faq-fonte-dati">
+        <summary>
+          <h3 class="faq-q">Da dove vengono i dati? <span class="faq-pill faq-pill-gray">FONTE</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Dal <strong>Ministero delle Imprese e del Made in Italy</strong> (MIMIT). I gestori sono obbligati per legge a comunicare i prezzi. Il sistema li <a href="#come-funziona" class="xlink">scarica, filtra e analizza</a> ogni giorno. Nessun dato viene inventato o stimato.</p>
+      </details>
+
+      <details class="faq-item faq-grad-blue reveal" id="faq-osm">
+        <summary>
+          <h3 class="faq-q">Cosa significa la verifica OpenStreetMap? <span class="faq-pill faq-pill-blue">OSM</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Le stazioni in Top 3 e le pi&ugrave; economiche dei comuni in evidenza vengono cercate su OpenStreetMap entro un raggio di 200 metri. Se c&rsquo;&egrave;, ok. Se no, viene assegnato il badge arancione "NON VERIFICATO". Non vuol dire che non esista: magari la mappa non l'ha ancora censita. Il badge non penalizza la stazione. Trovi tutti i badge nella <a href="#faq-legenda" class="xlink">legenda</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-blue reveal" id="faq-newsletter">
+        <summary>
+          <h3 class="faq-q">Che fine ha fatto la newsletter? <span class="faq-pill faq-pill-blue">EMAIL</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Non c&rsquo;&egrave; pi&ugrave;, da dicembre 2026. Google ha segnalato gli invii automatici come spam e ha limitato l&rsquo;account da cui partivano. Se eri iscritto non devi fare nulla: non riceverai altre email. Gli stessi dati sono sempre qui, gratis, e puoi <a href="#faq-pwa" class="xlink">installare Radar Benzina come app</a>. Ho raccontato tutto in <a href="/articoli/addio-newsletter.html" class="xlink-blog">questo articolo</a>. Per richieste sui tuoi dati vedi la pagina <a href="/legale.html" class="xlink">Privacy</a>.</p>
+      </details>
+
+      <h3 class="faq-group-title">Calcolo e statistica</h3>
+
+      <details class="faq-item faq-grad-glass reveal" id="faq-calcolo-medie">
+        <summary>
+          <h3 class="faq-q">Come vengono calcolate le medie? <span class="faq-pill faq-pill-gray">CALCOLO</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Viene usata sempre la <a href="#faq-mediana" class="xlink"><strong>mediana</strong></a> (il valore che sta a met&agrave; della classifica), mai la media aritmetica. Le stazioni segnalate come <code>INCERTO</code> sono escluse dal calcolo. Il grafico e le card usano lo stesso metodo, cos&igrave; i numeri tornano sempre.</p>
+      </details>
+
+      <details class="faq-item faq-grad-purple reveal" id="faq-mediana">
+        <summary>
+          <h3 class="faq-q">Perch&eacute; la mediana e non la media aritmetica? <span class="faq-pill faq-pill-purple">STATISTICA</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Se un gestore comunica per errore <code>0,01 &euro;</code> o <code>9,99 &euro;</code>, la mediana non si muove. La media aritmetica verrebbe trascinata dall'errore. La mediana permette di non dover cancellare nulla e di <a href="#faq-anomalia" class="xlink">mostrare tutto, anche gli errori</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-amber reveal" id="faq-confronto">
+        <summary>
+          <h3 class="faq-q">Cosa indica il confronto Sicilia vs Italia? <span class="faq-pill faq-pill-amber">CONFRONTO</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Viene calcolata la mediana nazionale su tutto il dataset italiano, <strong>prima</strong> di filtrare per la Sicilia. Se leggi <code>+1,2 cent</code> vuol dire che in Sicilia il carburante costa circa 1,2 centesimi in pi&ugrave; rispetto alla mediana nazionale. Segui l&rsquo;andamento sul <a href="/trend.html" class="xlink">grafico storico</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-green reveal" id="faq-risparmio">
+        <summary>
+          <h3 class="faq-q">Cosa significa il risparmio stimato? <span class="faq-pill faq-pill-green">RISPARMIO</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Viene confrontato il prezzo del Top 1 con la mediana siciliana e calcolato quanto risparmieresti su un pieno da 50&nbsp;&euro;. &Egrave; una stima, non una promessa: il prezzo pu&ograve; cambiare durante la giornata. Consulta la <a href="/classifica.html" class="xlink">classifica completa</a>.</p>
+      </details>
+
+      <h3 class="faq-group-title">Anomalie e filtri</h3>
+
+      <details class="faq-item faq-grad-red reveal" id="faq-anomalia">
+        <summary>
+          <h3 class="faq-q">Cosa succede se un prezzo &egrave; palesemente sbagliato? <span class="faq-pill faq-pill-red">ANOMALIA</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Tre controlli in sequenza: il prezzo deve stare tra <code>1,20</code> e <code>2,60 &euro;/L</code>, poi viene confrontato con la distribuzione della provincia (<code>IQR</code> a 7 giorni), infine con lo storico della stazione stessa (se cambia pi&ugrave; del 10% &egrave; sospetto). Il prezzo anomalo non sparisce: la stazione resta visibile col badge <a href="#faq-legenda" class="xlink"><code>INCERTO</code></a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-red reveal" id="faq-filtri">
+        <summary>
+          <h3 class="faq-q">Perch&eacute; alcune stazioni non appaiono mai in classifica? <span class="faq-pill faq-pill-red">FILTRI</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Tre motivi possibili: il prezzo &egrave; sospetto (<code>INCERTO</code>, escluso dalla Top 3 ma cercabile), il gestore <a href="#come-funziona" class="xlink">non aggiorna da pi&ugrave; di 10 giorni</a>, oppure le coordinate cadono fuori dalla Sicilia.</p>
+      </details>
+
+      <details class="faq-item faq-grad-green reveal" id="faq-affidabile">
+        <summary>
+          <h3 class="faq-q">Cosa vuol dire il badge AFFIDABILE? <span class="faq-pill faq-pill-green">BADGE</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Una stazione &egrave; <code>AFFIDABILE</code> quando compare in almeno il 25% dei giorni del nostro storico (che deve coprirne almeno 14) e ha al massimo il 10% di <a href="#faq-anomalia" class="xlink">dati sospetti</a>. &Egrave; un modo per indicare: &ldquo;di questa stazione c'&egrave; da fidarsi&rdquo;. Trovi tutti i badge nella <a href="#faq-legenda" class="xlink">legenda</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-pink reveal" id="faq-precisione">
+        <summary>
+          <h3 class="faq-q">Perch&eacute; i prezzi sul sito differiscono da quelli alla pompa? <span class="faq-pill faq-pill-pink">PRECISIONE</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Quello che vedi &egrave; l'ultimo prezzo comunicato al Ministero. Pu&ograve; essere passato qualche giorno (guarda il <a href="#faq-legenda" class="xlink">badge freschezza</a>). <strong>Alcuni marchi (es. Q8 ed Eni) usano sistemi centralizzati che possono ritardare l'invio dei dati di 1-3 giorni rispetto alla pompa.</strong> I prezzi sono mostrati con <strong>tutti e tre i decimali</strong>, come alla pompa: nessun arrotondamento.</p>
+      </details>
+
+      <h3 class="faq-group-title">Privacy e riferimento</h3>
+
+      <details class="faq-item faq-grad-green reveal" id="faq-privacy">
+        <summary>
+          <h3 class="faq-q">Il sito traccia i visitatori? <span class="faq-pill faq-pill-green">PRIVACY</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a"><strong>No.</strong> Zero cookie, zero analytics, zero pixel. Non serve un account e non ti viene chiesto nessun indirizzo email. Preferenze e stazioni salvate restano sul tuo dispositivo. Progetto indipendente, gratuito, senza pubblicit&agrave;. <a href="/legale.html" class="xlink">Leggi l&rsquo;informativa completa</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-glass reveal" id="faq-ricerca">
+        <summary>
+          <h3 class="faq-q">Come funziona la ricerca stazioni? <span class="faq-pill faq-pill-gray">RICERCA</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">Puoi cercare per nome della stazione, del comune o del marchio nella <a href="#ricerca" class="xlink">barra di ricerca</a>. Oppure attiva il GPS per trovare i distributori vicini a te. I filtri ti permettono di mostrare solo benzina o gasolio, solo stazioni <a href="#faq-affidabile" class="xlink">affidabili</a>, o limitare la freschezza dei dati. Tutto avviene nel tuo browser: nessun dato viene inviato a server esterni. Vuoi adattare il sito a te? Vedi <a href="#faq-personalizzazione" class="xlink">come personalizzarlo</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-blue reveal" id="faq-pwa">
+        <summary>
+          <h3 class="faq-q">Posso usare Radar Benzina come app? <span class="faq-pill faq-pill-blue">APP</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <div class="faq-a">
+          <p>S&igrave;. Puoi installare Radar Benzina direttamente sulla schermata Home del telefono o del computer, <strong>senza passare dall&rsquo;App Store n&eacute; da Google Play</strong>. Si chiama <em>Progressive Web App</em>: funziona esattamente come un&rsquo;app nativa, si aggiorna da sola e non occupa spazio inutile.</p>
+          <ul class="faq-pwa-pros">
+            <li>Si apre a <strong>schermo intero</strong>, senza barra del browser</li>
+            <li><strong>Icona sulla schermata Home</strong>, a portata di tap come qualsiasi altra app</li>
+            <li>Carica pi&ugrave; velocemente ad ogni apertura</li>
+            <li>Zero spazio sprecato: &egrave; un collegamento intelligente, non un file pesante</li>
+          </ul>
+          <p class="faq-pwa-detected" id="faqPwaDetected" hidden></p>
+          <div class="faq-pwa-steps">
+            <div class="faq-pwa-platform" data-pwa-platform="ios-iphone">
+              <span class="faq-pwa-platform-label">iPhone <span class="faq-pwa-platform-badge">Il tuo dispositivo</span></span>
+              <p class="faq-pwa-intro">Pochi tocchi, in ordine. Non serve capire nulla: fai solo quello che c&rsquo;&egrave; scritto.</p>
+              <ol>
+                <li>Apri questo sito con <strong>Safari</strong> (l&rsquo;app con la bussola blu)</li>
+                <li>Tocca i tre puntini <strong>&laquo;&bull;&bull;&bull;&raquo;</strong> vicino all&rsquo;indirizzo del sito</li>
+                <li>Tocca <span class="faq-pwa-key">Condividi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span></li>
+                <li>Scorri il dito <strong>verso il basso</strong> fino a <strong>&laquo;Aggiungi a schermata Home&raquo;</strong> e toccalo</li>
+                <li>Tocca <strong>&laquo;Aggiungi&raquo;</strong> in alto a destra. <strong>Fatto:</strong> l&rsquo;icona &egrave; sul telefono</li>
+              </ol>
+              <p class="faq-pwa-note">iPhone meno recente? Il tasto <strong>Condividi</strong> (un quadrato con una freccia verso l&rsquo;alto) &egrave; gi&agrave; visibile in basso al centro: toccalo e salta al punto&nbsp;4.</p>
+            </div>
+            <div class="faq-pwa-platform" data-pwa-platform="ios-ipad">
+              <span class="faq-pwa-platform-label">iPad <span class="faq-pwa-platform-badge">Il tuo dispositivo</span></span>
+              <p class="faq-pwa-intro">Pochi tocchi, in ordine. Non serve capire nulla: fai solo quello che c&rsquo;&egrave; scritto.</p>
+              <ol>
+                <li>Apri questo sito con <strong>Safari</strong> (l&rsquo;app con la bussola blu)</li>
+                <li>Tocca i tre puntini <strong>&laquo;&bull;&bull;&bull;&raquo;</strong> in alto a destra, vicino all&rsquo;indirizzo del sito</li>
+                <li>Tocca <span class="faq-pwa-key">Condividi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span></li>
+                <li>Scorri il dito <strong>verso il basso</strong> fino a <strong>&laquo;Aggiungi a schermata Home&raquo;</strong> e toccalo</li>
+                <li>Tocca <strong>&laquo;Aggiungi&raquo;</strong> in alto a destra. <strong>Fatto:</strong> l&rsquo;icona &egrave; sull&rsquo;iPad</li>
+              </ol>
+              <p class="faq-pwa-note">iPad meno recente? Il tasto <strong>Condividi</strong> (un quadrato con una freccia verso l&rsquo;alto) &egrave; gi&agrave; visibile in alto, senza il menu: toccalo e salta al punto&nbsp;4.</p>
+            </div>
+            <div class="faq-pwa-platform" data-pwa-platform="android">
+              <span class="faq-pwa-platform-label">Android <span class="faq-pwa-platform-badge">Il tuo dispositivo</span></span>
+              <p class="faq-pwa-intro">Pochi tocchi, in ordine. Non serve capire nulla: fai solo quello che c&rsquo;&egrave; scritto.</p>
+              <ol>
+                <li>Apri questo sito con <strong>Chrome</strong></li>
+                <li>Tocca i tre puntini <strong>&#8942;</strong> in alto a destra</li>
+                <li>Tocca <strong>&laquo;Installa app&raquo;</strong> (oppure <strong>&laquo;Aggiungi alla schermata Home&raquo;</strong>)</li>
+                <li>Tocca <strong>&laquo;Installa&raquo;</strong>. <strong>Fatto:</strong> l&rsquo;icona &egrave; sul telefono</li>
+              </ol>
+            </div>
+            <div class="faq-pwa-platform" data-pwa-platform="mac-safari">
+              <span class="faq-pwa-platform-label">Mac con Safari <span class="faq-pwa-platform-badge">Il tuo dispositivo</span></span>
+              <p class="faq-pwa-intro">Pochi clic, tutti dal menu in alto.</p>
+              <ol>
+                <li>Apri questo sito con <strong>Safari</strong></li>
+                <li>Nella barra dei menu in alto clicca <strong>&laquo;File&raquo;</strong></li>
+                <li>Scegli <strong>&laquo;Aggiungi al Dock&raquo;</strong></li>
+                <li>Conferma con <strong>&laquo;Aggiungi&raquo;</strong>. <strong>Fatto:</strong> l&rsquo;icona &egrave; nel Dock</li>
+              </ol>
+              <p class="faq-pwa-note">Non vedi la voce? Serve <strong>macOS Sonoma</strong> (versione&nbsp;14) o pi&ugrave; recente. Con un Mac meno aggiornato usa Chrome o Edge.</p>
+            </div>
+            <div class="faq-pwa-platform" data-pwa-platform="desktop">
+              <span class="faq-pwa-platform-label">Windows e Mac con Chrome o Edge <span class="faq-pwa-platform-badge">Il tuo dispositivo</span></span>
+              <p class="faq-pwa-intro">Ancora pi&ugrave; facile: due clic e basta.</p>
+              <ol>
+                <li>Apri questo sito con <strong>Chrome</strong> o <strong>Edge</strong></li>
+                <li>Clicca l&rsquo;icona <strong>Installa</strong> (uno schermo con una freccia verso il basso) a destra, dentro la barra dell&rsquo;indirizzo</li>
+                <li>Conferma con <strong>&laquo;Installa&raquo;</strong>. <strong>Fatto:</strong> si apre in una finestra tutta sua</li>
+              </ol>
+              <p class="faq-pwa-note">Non vedi l&rsquo;icona? Apri il menu del browser (i tre puntini in alto a destra) e cerca la voce per <strong>installare la pagina come app</strong>.</p>
+            </div>
+          </div>
+          <p class="faq-pwa-tip"><strong>Non trovi un passaggio?</strong> Su iPhone e iPad i tocchi sono sempre questi: &egrave; una scelta di Apple, nessun sito pu&ograve; saltarli o farlo al posto tuo. Se al punto&nbsp;4 non vedi <strong>&laquo;Aggiungi a schermata Home&raquo;</strong>, scorri ancora pi&ugrave; in basso: a volte tocca anche <strong>&laquo;Modifica azioni&raquo;</strong> in fondo all&rsquo;elenco e attivarla da l&igrave;. Niente paura: non si rompe nulla, al massimo chiudi e riprovi da capo.</p>
+        </div>
+      </details>
+
+      <details class="faq-item faq-grad-blue reveal" id="faq-personalizzazione">
+        <summary>
+          <h3 class="faq-q">Posso personalizzare l&rsquo;aspetto del sito? <span class="faq-pill faq-pill-blue">PERSONALIZZA</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">S&igrave;. Nella pagina <a href="/accessibilita.html" class="xlink">Area personale</a> puoi ingrandire il testo, ridurre le animazioni e attivare l&rsquo;alto contrasto. Il tema chiaro/scuro si cambia col pulsante in basso a destra di ogni pagina. Le impostazioni restano salvate <strong>sul tuo dispositivo</strong>: nessun account, nessun dato inviato online, esattamente come per la <a href="#faq-privacy" class="xlink">privacy</a>. Per usarlo come <a href="#faq-pwa" class="xlink">app</a> sul telefono ci sono istruzioni dedicate.</p>
+      </details>
+
+      <details class="faq-item faq-grad-green reveal" id="faq-gratuito">
+        <summary>
+          <h3 class="faq-q">Radar Benzina &egrave; davvero gratuito? <span class="faq-pill faq-pill-green">COSTI</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a"><strong>S&igrave;, 100%.</strong> Nessuna pubblicit&agrave;, nessun abbonamento, nessun dato venduto. Il progetto &egrave; indipendente, <a href="#faq-open-source" class="xlink">open source</a> e gira su <a href="#come-funziona" class="xlink">infrastruttura gratuita</a> (<code>GitHub Actions</code> + <code>Vercel</code>). Per sapere come e perch&eacute; &egrave; nato, leggi <a href="/articoli/perche-nato-progetto.html" class="xlink-blog">la storia del progetto</a>. Nessun dato venduto: <a href="/legale.html" class="xlink">privacy policy</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-green reveal" id="faq-open-source">
+        <summary>
+          <h3 class="faq-q">Il codice &egrave; pubblico? <span class="faq-pill faq-pill-green">OPEN SOURCE</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a"><strong>S&igrave;.</strong> Radar Benzina &egrave; open source con licenza <code>MIT</code>: trovi il codice su <a href="https://github.com/collabwithglab-rgb/radar-benzina" class="xlink" target="_blank" rel="noopener">GitHub</a>. Puoi leggere <a href="#come-funziona" class="xlink">come vengono calcolati i prezzi</a>, controllare che i conti tornino, segnalare un errore, proporre un miglioramento o creare la tua versione. Perch&eacute; ho deciso di aprirlo lo racconto in <a href="/articoli/addio-newsletter.html" class="xlink-blog">questo articolo</a>.</p>
+      </details>
+
+      <details class="faq-item faq-grad-purple reveal" id="faq-run-hash">
+        <summary>
+          <h3 class="faq-q">Cos&rsquo;&egrave; il run_hash nel footer? <span class="faq-pill faq-pill-purple">TECNICO</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <p class="faq-a">&Egrave; un codice di 16 caratteri (<code>SHA256</code> abbreviato) che funziona come una firma: se &egrave; uguale nei due file di dati del sito (<code>data.json</code> per medie e Top 3, <code>sicilia_completa.json</code> per la ricerca), i numeri vengono dalla stessa <a href="#come-funziona" class="xlink">esecuzione</a>. Garanzia che ogni pagina del sito parla degli stessi dati.</p>
+      </details>
+
+      <details class="faq-item faq-grad-glass reveal" id="faq-legenda">
+        <summary>
+          <h3 class="faq-q">Come leggere i risultati? <span class="faq-pill faq-pill-gray">LEGENDA</span></h3>
+          <span class="faq-arrow">&#8250;</span>
+        </summary>
+        <div class="faq-a">
+          <div class="badge-grid">
+            <div class="badge-row badge-row-gold">
+              <div class="badge-sample"><span class="b-winner">WINNER</span></div>
+              <div class="badge-divider"></div>
+              <div class="badge-desc">
+                <strong>Prezzo pi&ugrave; basso</strong>
+                <span>Primo posto nella Top 3 per la sua categoria. Lo riconosci dal bordo dorato.</span>
+              </div>
+            </div>
+            <div class="badge-row badge-row-green">
+              <div class="badge-sample"><span class="b-affidabile">AFFIDABILE</span></div>
+              <div class="badge-divider"></div>
+              <div class="badge-desc">
+                <strong>Stazione affidabile</strong>
+                <span>Compare in almeno il 25% dei giorni dello storico, con al massimo il 10% di dati INCERTO.</span>
+              </div>
+            </div>
+            <div class="badge-row badge-row-red">
+              <div class="badge-sample"><span class="b-incerto">INCERTO</span></div>
+              <div class="badge-divider"></div>
+              <div class="badge-desc">
+                <strong>Dato sospetto</strong>
+                <span>Il prezzo &egrave; troppo lontano dalla norma. La stazione resta visibile ma non entra nelle medie n&eacute; nella Top 3.</span>
+              </div>
+            </div>
+            <div class="badge-row badge-row-orange">
+              <div class="badge-sample"><span class="b-nv">NON VERIFICATO</span></div>
+              <div class="badge-divider"></div>
+              <div class="badge-desc">
+                <strong>Non trovato su OpenStreetMap</strong>
+                <span>Cercata entro 200 m su OSM, non trovata. Badge informativo, non penalizzante.</span>
+              </div>
+            </div>
+            <div class="badge-row badge-row-purple">
+              <div class="badge-sample">
+                <span class="b-f2">2gg fa</span>
+                <span class="b-f5">5gg fa</span>
+                <span class="b-f7">7gg fa</span>
+                <span class="b-f10">10+gg fa</span>
+              </div>
+              <div class="badge-divider"></div>
+              <div class="badge-desc">
+                <strong>Freschezza del dato</strong>
+                <span>Giorni dall&rsquo;ultima comunicazione del gestore. Pi&ugrave; il colore si scurisce, pi&ugrave; il dato &egrave; vecchio.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="faq-blog-bridge">
+      <p>Vuoi saperne di pi&ugrave;? Sul <a href="/blog.html" class="xlink-blog">blog</a> trovi articoli di approfondimento e il diario di bordo del progetto.</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- CONDIVIDI -->
+<div class="share-strip" id="condividi">
+  <button class="nl-share" id="shareBtn" type="button" aria-label="Condividi Radar Benzina con un amico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nl-share-icon"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
+    <span class="nl-share-label">Condividi con un amico</span>
+  </button>
+  <span class="nl-share-toast" id="shareToast" role="status" aria-live="polite" hidden>Link copiato!</span>
+</div>
+<script>
+/* ── Cross-link smooth navigation ── */
+(function(){
+  /* Le sezioni con content-visibility prendono la loro altezza vera solo mentre
+     si scorre: a scroll finito ricontrolla la posizione e, se serve, la corregge.
+     Si ferma appena l'utente scorre da solo. */
+  var settleTimers = [];
+  function stopSettle() { settleTimers.forEach(clearTimeout); settleTimers = []; }
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function(ev) {
+    window.addEventListener(ev, stopSettle, { passive: true });
+  });
+  function settleOn(el, offset) {
+    stopSettle();
+    [900, 1700, 2500].forEach(function(ms) {
+      settleTimers.push(setTimeout(function() {
+        var top = el.getBoundingClientRect().top;
+        if (Math.abs(top - offset) > 40) window.scrollTo({ top: top + window.scrollY - offset, behavior: 'smooth' });
+      }, ms));
+    });
+  }
+
+  /* Scroll + highlight + auto-open una FAQ */
+  function navigateToFaq(id) {
+    var el = document.getElementById(id);
+    if (!el || el.tagName !== 'DETAILS') return;
+    
+    var parent = el.closest('.faq-item');
+    if (parent && !parent.open) parent.open = true;
+    
+    var y = el.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    settleOn(el, 90);
+    el.classList.add('faq-xlink-target');
+    setTimeout(function() { if (!el.open) el.open = true; }, 500);
+    setTimeout(function() { el.classList.remove('faq-xlink-target'); }, 2800);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  /* Scroll smooth a una sezione generica con offset navbar */
+  function navigateToSection(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    var y = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    settleOn(target, 80);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  /* Usata da pwa-install.js quando l'installazione nativa non è disponibile */
+  window.navigateToFaq = navigateToFaq;
+
+  /* Ancore cambiate nel tempo: i vecchi link devono continuare a funzionare */
+  var OLD_ANCHORS = { 'newsletter': 'faq-pwa', 'app': 'faq-pwa', 'faq-disiscrizione': 'faq-newsletter' };
+  function resolveAnchor(id) { return OLD_ANCHORS[id] || id; }
+
+  /* A. Page load: deep-link da pagina esterna */
+  var urlParams = new URLSearchParams(window.location.search);
+  var faqQ = resolveAnchor(urlParams.get('faq'));
+  var h = resolveAnchor(location.hash && location.hash.slice(1));
+
+  if (faqQ && document.getElementById(faqQ)) {
+    // Scroll smooth cross-page da Radarino
+    if (history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + '#' + faqQ);
+    }
+    setTimeout(function() { navigateToFaq(faqQ); }, 400);
+  } else if (h && h.indexOf('faq-') === 0) {
+    setTimeout(function() { navigateToFaq(h); }, 300);
+  } else if (h === 'come-funziona' || h === 'faq' || h === 'ricerca') {
+    setTimeout(function() { navigateToSection(h); }, 300);
+  }
+
+  /* B. Click su .xlink che puntano a #faq-* */
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a.xlink[href*="#faq-"]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    var match = href.match(/#(faq-[a-z0-9-]+)/);
+    if (!match) return;
+    if (href.charAt(0) === '#' || href.indexOf('/#') === 0) {
+      e.preventDefault();
+      navigateToFaq(match[1]);
+    }
+  });
+
+  /* C. Click su qualsiasi link a #come-funziona (navbar, hpf-item, xlink) */
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href="#come-funziona"], a[href="/#come-funziona"]');
+    if (!link) return;
+    e.preventDefault();
+    navigateToSection('come-funziona');
+  });
+
+  /* D. Click su qualsiasi link a #faq (navbar) */
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href="#faq"], a[href="/#faq"]');
+    if (!link) return;
+    e.preventDefault();
+    navigateToSection('faq');
+  });
+
+  /* E. Vecchie ancore aperte a pagina già caricata */
+  window.addEventListener('hashchange', function() {
+    var id = resolveAnchor(location.hash.slice(1));
+    if ('#' + id === location.hash) return;
+    navigateToFaq(id);
+  });
+
+  /* F. Click su qualsiasi link a #ricerca (navbar, hero button) */
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href="#ricerca"], a[href="/#ricerca"]');
+    if (!link) return;
+    e.preventDefault();
+    navigateToSection('ricerca');
+  });
+})();
+
+  /* ── FAQ app: evidenzia la guida giusta ── */
+  (function() {
+    /* ── Rilevamento dispositivo: evidenzia la card giusta ── */
+    var ua = navigator.userAgent || '';
+    var isIpad = /iPad/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isIphone = /iPhone|iPod/.test(ua);
+    var isAndroid = /Android/.test(ua);
+    var isMacSafari = /Macintosh/.test(ua) && /Safari\//.test(ua) &&
+      !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+    var key = isIpad ? 'ios-ipad'
+      : isIphone ? 'ios-iphone'
+      : isAndroid ? 'android'
+      : isMacSafari ? 'mac-safari'
+      : 'desktop';
+    /* Radarino ha un solo nodo di assistenza per i computer */
+    var nodeKey = key === 'mac-safari' ? 'desktop' : key;
+    var msg = {
+      'ios-ipad': "Rilevato: iPad. Segui il riquadro evidenziato qui sotto.",
+      'ios-iphone': "Rilevato: iPhone. Segui il riquadro evidenziato qui sotto.",
+      'android': "Rilevato: Android. Segui il riquadro evidenziato qui sotto.",
+      'mac-safari': "Rilevato: Mac con Safari. Segui il riquadro evidenziato qui sotto.",
+      'desktop': "Rilevato: computer. Segui il riquadro evidenziato qui sotto."
+    };
+    var card = document.querySelector('.faq-pwa-platform[data-pwa-platform="' + key + '"]');
+    if (card) card.classList.add('is-detected');
+    var det = document.getElementById('faqPwaDetected');
+    if (det) { 
+        det.innerHTML = msg[key] + ' <br><a href="/supporto.html?node=pwa_assistenza_' + nodeKey + '" class="sa-link sa-btn-patch" style="display:inline-block; margin-top:8px;">Per assistenza specifica chiedi a Radarino 🤖</a>'; 
+        det.removeAttribute('hidden'); 
+    }
+  })();
+</script>
+{% endblock %}
+{% block page_dialogs %}
+<!-- RICERCA FOCUS MODE -->
+<div class="search-focus" id="searchFocus" role="dialog" aria-modal="true" aria-label="Ricerca stazioni" hidden inert>
+  <div class="sf-sidebar">
+    <header class="sf-header">
+      <div class="sf-search-shell" id="sfSearchShell"></div>
+    </header>
+    <div class="sf-radius-slot" id="sfRadiusSlot" hidden></div>
+    <button class="sf-sidebar-toggle" id="sfSidebarToggle" type="button" aria-label="Nascondi pannello" title="Nascondi pannello">&#8249;</button>
+    <section class="sheet" id="sfSheet" data-state="mid" aria-label="Risultati">
+      <div class="sheet-grabber" id="sfGrabber" aria-label="Scorri per espandere o ridurre">
+        <div class="sf-grabber-pill" aria-hidden="true"></div>
+      </div>
+      <div class="sheet-body" id="sfSheetBody"></div>
+    </section>
+  </div>
+  <button class="sf-close" id="sfCloseBtn" type="button" aria-label="Chiudi ricerca">&times;</button>
+  <div class="sf-map" id="sfMap"></div>
+  <div class="sf-fab-stack">
+    <button class="theme-toggle" id="sfThemeToggle" type="button" aria-label="Cambia tema" title="Cambia tema">
+      <svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      <svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.4" y1="5.4" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="18.6" y2="18.6"/><line x1="5.4" y1="18.6" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="18.6" y2="5.4"/></svg>
+    </button>
+    <button class="sf-gps-fab" id="sfGpsFab" type="button" aria-label="Attiva GPS" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- TUTORIAL OVERLAY -->
+{% include '_partials/tutorial-overlay.html.j2' %}
+{% endblock %}

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Radar Prezzi Benzina</title>
+  <style>
+    .rw  { border-bottom: 1px solid {{ C.sep2 }} }
+    .tp  { padding: 16px 18px 16px 0; vertical-align: middle }
+    .ti  { padding: 16px 0; vertical-align: middle; width: 100% }
+    .pb, .pd { display:inline-block; font-size:18px; font-weight:800; padding:6px 16px; border-radius:100px; letter-spacing:-.3px; white-space:nowrap; line-height:1.3 }
+    .pb  { background: {{ C.pill_green }}; color: {{ C.green }} }
+    .pd  { background: {{ C.pill_diesel }}; color: {{ C.diesel }} }
+    .bi, .bwi, .baf, .bnv { display:inline-block; font-size:10px; font-weight:800; padding:3px 9px; border-radius:12px; vertical-align:middle; letter-spacing:.5px; line-height:1.3 }
+    .bi  { background:#ffe5e5; color:#cc0000; border:1px solid #ffb3b3 }
+    .bwi { background:#fdf6e3; color:#a67c00; border:1px solid #FFD700 }
+    .baf { background:#e8f5e9; color:#1a7d34; border:1px solid #a5d6a7 }
+    .bnv { background:#fff5e0; color:#b45309; border:1px solid #fbd38d }
+    .bf  { display:inline-block; font-size:9px; font-weight:700; padding:2px 7px; border-radius:10px; vertical-align:middle; letter-spacing:.3px; line-height:1.3 }
+    .bf3  { background:#e0ecf4; color:#3a6d8c; border:1px solid #7baac8 }
+    .bf5  { background:#ece0f4; color:#6b3fa0; border:1px solid #b08acc }
+    .bf7  { background:#f4e0e8; color:#993558; border:1px solid #cc7a98 }
+    .bf10 { background:#e8d5dd; color:#6b3548; border:1px solid #a06478 }
+    .bl  { display:inline-block; background:{{ C.badge_bg }}; color:{{ C.badge_zona_txt }}; border:1px solid #add8e6; font-size:10px; font-weight:700; padding:3px 8px; border-radius:10px; vertical-align:middle; letter-spacing:.4px; line-height:1.3; white-space:nowrap }
+    .bn  { font-size:16px; font-weight:700; color:{{ C.text }}; line-height:1.35 }
+    .ad  { font-size:14px; color:{{ C.text3 }}; line-height:1.5 }
+    .bw  { margin-left:8px; vertical-align:middle; white-space:nowrap }
+    .hg  { background: linear-gradient(to right, transparent, rgba(255,215,0,.18), transparent) }
+    .hr  { background: linear-gradient(to right, transparent, rgba(204,0,0,.13), transparent) }
+    .pg  { background:#fdf6e3; color:#a67c00; border:1px solid #FFD700; box-shadow:0 0 6px rgba(255,215,0,.35) }
+    .pr  { background:#ffe5e5; color:#cc0000; border:1px solid #ffb3b3; box-shadow:0 0 6px rgba(204,0,0,.25) }
+    .paf { background:#e8f5e9; color:#1a7d34; border:1px solid #a5d6a7; box-shadow:0 0 4px rgba(46,125,50,.15) }
+    .pafd { border:1px solid #a5d6a7; box-shadow:0 0 4px rgba(46,125,50,.15) }
+    .haf { background: linear-gradient(to right, transparent, rgba(46,125,50,.13), transparent) }
+    .pnv { background:#fff5e0; color:#b45309; border:1px solid #fbd38d; box-shadow:0 0 6px rgba(180,83,9,.25) }
+    .hnv { background: linear-gradient(to right, transparent, rgba(180,83,9,.13), transparent) }
+    .nav-link { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:8px; text-decoration:none; letter-spacing:.3px; line-height:1.3; margin-right:4px; vertical-align:middle }
+    .nav-am { background:#f0f0f5; color:#1c1c1e; border:1px solid #c7c7cc }
+    .nav-wz { background:#e8f5fc; color:#05b1e0; border:1px solid #7dd3f0 }
+    .nav-gg { background:#fce4f0; color:#880e4f; border:1px solid #f48fb1 }
+  </style>
+{%- macro nav_links(r) -%}
+{%- if r.latitudine and r.longitudine -%}
+<a href="https://www.google.com/maps/search/?api=1&amp;query={{ r.latitudine }},{{ r.longitudine }}" class="nav-link nav-gg" target="_blank">Google</a><a href="https://maps.apple.com/?q={{ r.latitudine }},{{ r.longitudine }}" class="nav-link nav-am" target="_blank">Apple</a><a href="https://waze.com/ul?ll={{ r.latitudine }},{{ r.longitudine }}&amp;navigate=yes" class="nav-link nav-wz" target="_blank">Waze</a>
+{%- elif r.indirizzo -%}
+<a href="https://www.google.com/maps/search/?api=1&amp;query={{ r.indirizzo | urlencode }}" class="nav-link nav-gg" target="_blank">Google</a><a href="https://maps.apple.com/?q={{ r.indirizzo | urlencode }}" class="nav-link nav-am" target="_blank">Apple</a>
+{%- endif -%}
+{%- endmacro -%}
+</head>
+<body style="margin:0; padding:0; background:{{ C.bg }}; font-family:{{ FONT }}, -apple-system, Arial, sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" style="background:{{ C.bg }};">
+  <tr><td align="center" style="padding:24px 12px 36px;">
+
+    <table width="600" cellpadding="0" cellspacing="0"
+           style="max-width:600px; width:100%; background:{{ C.card }};
+                  border-radius:24px;
+                  box-shadow:0 4px 20px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+                  overflow:hidden;">
+      <tr><td>
+
+        {# ═══════════════ HEADER ═══════════════ #}
+        <table width="100%" cellpadding="0" cellspacing="0">
+          <tr><td width="100%"
+                  style="background-color:{{ C.card }}; padding:32px 28px 26px;
+                         text-align:center; border-radius:24px 24px 0 0;">
+            <div style="font-size:36px; line-height:1; margin-bottom:12px;">
+              <span>&#9981;</span>
+            </div>
+            <h1 style="margin:0 0 6px; font-size:26px; font-weight:800; letter-spacing:0.3px; color:{{ C.text }};">
+              Radar&nbsp;Benzina&#8482;
+            </h1>
+            <p style="margin:0 0 14px; font-size:13px; font-weight:500; color:{{ C.text3 }}; letter-spacing:0.2px; line-height:1.4;">
+              Il tuo radar giornaliero per risparmiare sul carburante
+            </p>
+            <span style="display:inline-block; background:#ebebf0; color:#636366;
+                         border:1px solid #c7c7cc; font-size:11px; font-weight:700;
+                         padding:3px 12px; border-radius:10px; letter-spacing:.6px;
+                         line-height:1.3; text-transform:uppercase;">
+              {{ orario }}
+            </span>
+          </td></tr>
+        </table>
+
+        <table width="100%" cellpadding="0" cellspacing="0">
+          <tr><td style="padding:24px 28px 36px;">
+
+            {# ═══════════════ AVVISO CLIPPING (condizionale) ═══════════════ #}
+            {% if mostra_avviso_clipping %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+              <tr><td style="background:#FCF7E3; border-radius:12px;
+                             padding:12px 18px; border:1px solid #F0E5BA;
+                             text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+                <p style="margin:0 0 5px; font-size:18px; line-height:1;">&#9888;&#65039;</p>
+                <p style="margin:0; font-size:12px; color:#7a5a00; line-height:1.6;">
+                  <span style="font-weight:600;">L&rsquo;email sembra tagliata a met&agrave;?</span><br>
+                  Se non vedi il report completo, scorri fino in fondo e clicca su
+                  <span style="font-weight:600;">&ldquo;Visualizza intero messaggio&rdquo;</span>
+                  (o sui <span style="font-weight:600;">tre puntini</span>) per caricarlo tutto.
+                </p>
+              </td></tr>
+            </table>
+            {% endif %}
+
+            {# ═══════════════ BLOCCO BENVENUTO ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+              <tr><td style="background:{{ C.card_alt }}; border-radius:16px;
+                             padding:16px 20px 14px; text-align:center;
+                             border:1px solid rgba(0,0,0,0.04);
+                             box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                <p style="margin:0 0 10px; font-size:16px; font-weight:800; color:{{ C.text }};
+                           letter-spacing:-0.2px; line-height:1.3;">
+                  &#128075;&nbsp;Benvenuto nel tuo Radar Prezzi!
+                </p>
+
+                {# ── Sub-blocco risparmio ── #}
+                {% if risparmio_b or risparmio_d %}
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:4px;">
+                  <tr><td style="text-align:center; padding:0;">
+                    <table cellpadding="0" cellspacing="0"
+                           style="display:inline-table; background:#eef6ee; border:1px solid #c8e6c9;
+                                  border-radius:14px;">
+                      {% if risparmio_b %}
+                      <tr>
+                        <td style="text-align:center; padding:6px 14px{% if risparmio_d %} 3px{% else %} 6px{% endif %};">
+                          <span style="font-size:12px; font-weight:700; color:#2e7d32;
+                                       letter-spacing:0.1px; line-height:1.3; white-space:nowrap;">
+                            &#128994;&nbsp;Benzina: risparmi fino a <span style="font-weight:800;">{{ "%.2f"|format(risparmio_b) }}&euro;</span> su 50&euro;
+                          </span>
+                        </td>
+                      </tr>
+                      {% endif %}
+                      {% if risparmio_d %}
+                      <tr>
+                        <td style="text-align:center; padding:{% if risparmio_b %}3px{% else %}6px{% endif %} 14px 6px;">
+                          <span style="font-size:12px; font-weight:700; color:#37474f;
+                                       letter-spacing:0.1px; line-height:1.3; white-space:nowrap;">
+                            &#9899;&nbsp;Gasolio: risparmi fino a <span style="font-weight:800;">{{ "%.2f"|format(risparmio_d) }}&euro;</span> su 50&euro;
+                          </span>
+                        </td>
+                      </tr>
+                      {% endif %}
+                    </table>
+                  </td></tr>
+                </table>
+                {% endif %}
+
+              </td></tr>
+            </table>
+
+            {# ═══════════════ BADGE "RICERCA PERSONALIZZATA" ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
+              <tr><td style="text-align:center;">
+                <a href="https://radar-benzina.vercel.app/"
+                   style="display:inline-block; background:#e3f2fd; color:#1565c0;
+                          border:1px solid #90caf9; font-size:12px; font-weight:700;
+                          padding:6px 16px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  Ricerca personalizzata &#128269; &rarr;
+                </a>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ BADGE "BLOG" ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
+              <tr><td style="text-align:center;">
+                <a href="https://radar-benzina.vercel.app/blog.html"
+                   style="display:inline-block; background:#fce4f0; color:#880e4f;
+                          border:1px solid #f48fb1; font-size:12px; font-weight:700;
+                          padding:6px 16px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  Visita il nostro blog &rarr;
+                </a>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ BADGE "SEGNALAZIONI & BUG E RADARINO" ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+              <tr><td style="text-align:center;">
+                <a href="https://radar-benzina.vercel.app/supporto.html"
+                   style="display:inline-block; background:#e0e7ff; color:#3730a3;
+                          border:1px solid #c7d2fe; font-size:12px; font-weight:700;
+                          padding:6px 16px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  &#129302;&nbsp;Supporto / Segnalazioni &amp; Bug &rarr;
+                </a>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ MEDIE NAZIONALI ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr><td style="border-bottom:2px solid {{ C.sep }}; padding-bottom:10px;">
+                <span style="font-size:22px; font-weight:800; color:{{ C.text }};
+                             letter-spacing:-0.5px; white-space:nowrap; vertical-align:middle;">
+                  &#127470;&#127481; Medie Nazionali
+                </span><br>
+                <span style="font-size:12px; color:{{ C.section_sub }}; letter-spacing:0.3px;">
+                  Media self-service Italia &nbsp;&middot;&nbsp; aggiornamento giornaliero
+                </span>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ BADGE GAMIFICATION ═══════════════ #}
+            {% if (diff_b and diff_b > 0.005) or (diff_d and diff_d > 0.005) %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr><td style="text-align:center;">
+                <div style="display:inline-block; background:#fdf6e3; color:#7a5a00;
+                             border:1px solid #f0e5ba; font-size:12px; font-weight:700;
+                             padding:8px 16px; border-radius:16px; letter-spacing:0.1px;
+                             line-height:1.4;">
+                  <div style="margin-bottom:4px;">&#127942;&nbsp;Scegliendo il miglior prezzo batti la media di</div>
+                  <div>
+                    {% if diff_b and diff_b > 0.005 %} <span style="display:inline-block; font-weight:800; color:#1a7d34; margin-right:{% if diff_d and diff_d > 0.005 %}12px{% else %}0{% endif %};">&#128994;&thinsp;{{ "%.3f"|format(diff_b) }}&euro;/L</span>{% endif %}
+                    {% if diff_d and diff_d > 0.005 %} <span style="display:inline-block; font-weight:800; color:#37474f;">&#9899;&thinsp;{{ "%.3f"|format(diff_d) }}&euro;/L</span>{% endif %}
+                  </div>
+                </div>
+              </td></tr>
+            </table>
+            {% endif %}
+
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
+              <tr>
+                <td width="50%" style="background:{{ C.card_alt }}; border-radius:16px 0 0 0;
+                                       padding:22px 16px; text-align:center;
+                                       border-right:1px solid {{ C.sep }};
+                                       border:1px solid rgba(0,0,0,0.04);
+                                       box-shadow:0 4px 16px rgba(0,0,0,0.05);">
+                  <p style="margin:0 0 7px; font-size:12px; font-weight:800; color:{{ C.green }};
+                             text-transform:uppercase; letter-spacing:1px; white-space:nowrap;">
+                    &#128994;&nbsp;Benzina
+                  </p>
+                  <p style="margin:0; font-size:32px; font-weight:800; color:{{ C.text }};
+                             letter-spacing:-1.5px; line-height:1.1; white-space:nowrap;">
+                    {{ media_naz_b }}<span style="font-size:14px; font-weight:400;
+                                              color:{{ C.text3 }}; letter-spacing:0;">&thinsp;&euro;/L</span>
+                  </p>
+                </td>
+                <td width="50%" style="background:{{ C.card_alt }}; border-radius:0 16px 0 0;
+                                       padding:22px 16px; text-align:center;
+                                       border:1px solid rgba(0,0,0,0.04);
+                                       box-shadow:0 4px 16px rgba(0,0,0,0.05);">
+                  <p style="margin:0 0 7px; font-size:12px; font-weight:800; color:{{ C.diesel }};
+                             text-transform:uppercase; letter-spacing:1px; white-space:nowrap;">
+                    &#9899;&nbsp;Gasolio
+                  </p>
+                  <p style="margin:0; font-size:32px; font-weight:800; color:{{ C.text }};
+                             letter-spacing:-1.5px; line-height:1.1; white-space:nowrap;">
+                    {{ media_naz_d }}<span style="font-size:14px; font-weight:400;
+                                              color:{{ C.text3 }}; letter-spacing:0;">&thinsp;&euro;/L</span>
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="background:{{ C.card_alt }}; border-radius:0 0 16px 16px;
+                                       padding:14px 20px 16px; text-align:center;
+                                       border:1px solid rgba(0,0,0,0.04);
+                                       border-top:1px solid {{ C.sep2 }};
+                                       box-shadow:0 4px 16px rgba(0,0,0,0.05);">
+                  <p style="margin:0; line-height:1; text-align:center;">
+                    <span style="display:inline-block; background:#ebebf0; color:#636366;
+                                 border:1px solid #c7c7cc; font-size:13px; font-weight:700;
+                                 padding:6px 16px; border-radius:100px; letter-spacing:.2px;
+                                 line-height:1.3; white-space:nowrap;">
+                      &#127755;&thinsp;Sicilia&nbsp;
+                      <span style="font-weight:800; color:{{ C.green }};">&#128994;&thinsp;{{ media_b }}</span><span style="font-size:11px; font-weight:400; color:#8e8e93;">&thinsp;&euro;/L</span>&nbsp;&middot;&nbsp;<span style="font-weight:800; color:{{ C.diesel }};">&#9899;&thinsp;{{ media_d }}</span><span style="font-size:11px; font-weight:400; color:#8e8e93;">&thinsp;&euro;/L</span>
+                    </span>
+                  </p>
+                </td>
+              </tr>
+            </table>
+
+            {% if mostra_grafico %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
+              <tr><td style="background:{{ C.card_alt }}; border-radius:16px;
+                             padding:14px 18px 16px;
+                             box-shadow:0 2px 8px rgba(0,0,0,0.04);
+                             border:1px solid rgba(0,0,0,0.04);">
+                <p style="margin:0 0 10px; font-size:11px; font-weight:800;
+                           color:{{ C.text3 }}; text-transform:uppercase;
+                           letter-spacing:1px; line-height:1;">
+                  &#128200;&nbsp;Trend ultimi 30 giorni
+                </p>
+                <div style="background:{{ C.bg }}; padding:12px; border-radius:12px; margin:0 auto;">
+                  <img src="cid:grafico_trend"
+                       style="width:100%; height:auto; display:block; border-radius:8px;"
+                       alt="Trend Prezzi">
+                </div>
+              </td></tr>
+            </table>
+            {% endif %}
+
+            {# ═══════════════ TREND INSIGHT (sotto grafico) ═══════════════ #}
+            {% if trend_txt %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
+              <tr><td style="background:#f2f2f7; border-radius:14px;
+                             padding:12px 16px; border:1px solid #d1d1d6;
+                             text-align:center;">
+                <table cellpadding="0" cellspacing="0" style="display:inline-table;">
+                  <tr>
+                    <td style="vertical-align:middle; text-align:center; padding-right:8px;">
+                      <span style="font-size:20px; line-height:1;">{{ trend_icon }}</span>
+                    </td>
+                    <td style="vertical-align:middle; white-space:nowrap;">
+                      <span style="font-size:12px; font-weight:700; color:#1a7d34; letter-spacing:0.1px;">Benzina</span>&nbsp;{% if trend_b_emoji is defined and trend_b_emoji %}<span style="font-size:11px;">{{ trend_b_emoji }}</span>{% endif %}{% if trend_b_pct is not none and (trend_b_pct > 0.3 or trend_b_pct < -0.3) %}<span style="font-size:13px; font-weight:800; letter-spacing:-0.2px; color:{% if trend_b_pct < 0 %}#34c759{% else %}#ff3b30{% endif %};">{{ trend_b_txt }}</span>{% else %}<span style="font-size:12px; font-weight:700; color:#8e8e93;">stabile</span>{% endif %}&nbsp;<span style="color:#c7c7cc;">&middot;</span>&nbsp;<span style="font-size:12px; font-weight:700; color:#3a3a40; letter-spacing:0.1px;">Gasolio</span>&nbsp;{% if trend_d_emoji is defined and trend_d_emoji %}<span style="font-size:11px;">{{ trend_d_emoji }}</span>{% endif %}{% if trend_d_pct is not none and (trend_d_pct > 0.3 or trend_d_pct < -0.3) %}<span style="font-size:13px; font-weight:800; letter-spacing:-0.2px; color:{% if trend_d_pct < 0 %}#34c759{% else %}#ff3b30{% endif %};">{{ trend_d_txt }}</span>{% else %}<span style="font-size:12px; font-weight:700; color:#8e8e93;">stabile</span>{% endif %}
+                    </td>
+                  </tr>
+                </table>
+              </td></tr>
+            </table>
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+              <tr><td style="text-align:center;">
+                <a href="https://radar-benzina.vercel.app/trend.html"
+                   style="display:inline-block; background:#e8f5e9; color:#1a7d34;
+                          border:1px solid #a5d6a7; font-size:12px; font-weight:700;
+                          padding:6px 16px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  &#128200;&nbsp;Analizza il trend sul sito &rarr;
+                </a>
+              </td></tr>
+            </table>
+            {% endif %}
+
+            {# ═══════════════ TOP 3 SICILIA ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
+              <tr><td style="border-bottom:2px solid {{ C.sep }}; padding-bottom:10px;">
+                <span style="font-size:22px; font-weight:800; color:{{ C.text }};
+                             letter-spacing:-0.5px; white-space:nowrap; vertical-align:middle;">
+                  &#127942; Top 3 Sicilia
+                </span><br>
+                <span style="font-size:12px; color:{{ C.section_sub }}; letter-spacing:0.3px;">
+                  Self service &nbsp;&middot;&nbsp; prezzi pi&ugrave; bassi dell&rsquo;isola
+                </span>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ BADGE ORARIO + MIMIT ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr><td style="text-align:center;">
+                <table cellpadding="0" cellspacing="0" style="display:inline-table; background:#f2f2f7;
+                             border:1px solid #d1d1d6; border-radius:100px;">
+                  <tr>
+                    <td style="padding:5px 0 5px 12px; vertical-align:middle; text-align:center;">
+                      <span style="font-size:14px; line-height:1;">&#128337;</span>
+                    </td>
+                    <td style="padding:5px 14px 5px 8px; vertical-align:middle;">
+                      <span style="font-size:11px; font-weight:600; color:#8e8e93;
+                                   letter-spacing:.2px; line-height:1.3;">
+                        Prezzi riferiti ore 8:30 &middot; potrebbero variare durante la giornata
+                      </span>
+                    </td>
+                  </tr>
+                </table>
+              </td></tr>
+            </table>
+
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr><td style="text-align:center;">
+                <a href="https://radar-benzina.vercel.app/classifica.html"
+                   style="display:inline-block; background:#fff8e6; color:#a67c00;
+                          border:1px solid #ffe8a1; font-size:12px; font-weight:700;
+                          padding:6px 16px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  &#127942;&nbsp;Scopri la Classifica Regionale e il Radar di tutti i Comuni &rarr;
+                </a>
+              </td></tr>
+            </table>
+
+            {# badge MIMIT spostato dopo Top 3, prima di Radar Locale #}
+
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr><td style="background:{{ C.card_alt }}; border-radius:16px;
+                             padding:8px 20px 18px;
+                             box-shadow:0 2px 8px rgba(0,0,0,0.04);
+                             border:1px solid rgba(0,0,0,0.04);">
+                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+
+                  <tr><td colspan="2" style="padding:14px 0 5px 0;">
+                    <span style="font-size:12px; font-weight:800; color:{{ C.green }};
+                                 text-transform:uppercase; letter-spacing:1.1px; line-height:1;">
+                      <span style="vertical-align:middle; font-size:14px;">&#128994;</span>
+                      &nbsp;<span style="vertical-align:middle;">BENZINA</span>
+                    </span>
+                  </td></tr>
+
+                  {% for r in top3_b %}
+                  {%- set is_winner = loop.first and not (r.giorni_fa and r.giorni_fa >= 7) -%}
+                  <tr><td colspan="2" class="rw{% if r.osm_ok is defined and r.osm_ok is sameas false %} hnv{% elif is_winner %} hg{% endif %}">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td class="tp">
+                          <span class="pb{% if r.osm_ok is defined and r.osm_ok is sameas false %} pnv{% elif is_winner %} pg{% endif %}">
+                            {{ "%.2f"|format(r.prezzo) }}&nbsp;&euro;
+                          </span>
+                        </td>
+                        <td class="ti">
+                          <span class="bn">{{ r.bandiera | e }}</span>
+                          <span class="bw">
+                            {% if r.osm_ok is defined and r.osm_ok is sameas false %}<span class="bnv">NON VERIFICATO</span>
+                            {% elif is_winner %}<span class="bwi">WINNER</span>
+                            {% elif r.affidabile %}<span class="baf">AFFIDABILE</span>
+                            {% endif %}
+                            {% if r.giorni_fa and r.giorni_fa >= 10 %}<span class="bf bf10">10+gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 7 %}<span class="bf bf7">7gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 5 %}<span class="bf bf5">5gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 3 %}<span class="bf bf3">3gg fa</span>{% endif %}
+                            {% if r.comune %}<span class="bl">&#128205; {{ r.comune | title | e }}</span>{% endif %}
+                          </span>
+                          <br>
+                          <a href="{% if r.latitudine and r.longitudine %}https://www.google.com/maps/search/?api=1&amp;query={{ r.latitudine }},{{ r.longitudine }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ r.indirizzo | urlencode }}{% endif %}"
+                             style="color:{{ C.text3 }}; text-decoration:none;"
+                             target="_blank">
+                            <span class="ad">{{ r.indirizzo | e }}</span>
+                          </a>
+                          <br>
+                          <span style="display:inline-block; margin-top:3px;">{{ nav_links(r) }}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td></tr>
+                  {% else %}
+                  <tr><td colspan="2" style="padding:8px 0 10px; font-size:12px; color:{{ C.text3 }};">
+                    Nessun dato disponibile
+                  </td></tr>
+                  {% endfor %}
+
+                  <tr><td colspan="2" style="padding:14px 0 5px 0;">
+                    <span style="font-size:12px; font-weight:800; color:{{ C.diesel }};
+                                 text-transform:uppercase; letter-spacing:1.1px; line-height:1;">
+                      <span style="vertical-align:middle; font-size:14px;">&#9899;</span>
+                      &nbsp;<span style="vertical-align:middle;">GASOLIO</span>
+                    </span>
+                  </td></tr>
+
+                  {% for r in top3_d %}
+                  {%- set is_winner = loop.first and not (r.giorni_fa and r.giorni_fa >= 7) -%}
+                  <tr><td colspan="2" class="rw{% if r.osm_ok is defined and r.osm_ok is sameas false %} hnv{% elif is_winner %} hg{% endif %}">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td class="tp">
+                          <span class="pd{% if r.osm_ok is defined and r.osm_ok is sameas false %} pnv{% elif is_winner %} pg{% endif %}">
+                            {{ "%.2f"|format(r.prezzo) }}&nbsp;&euro;
+                          </span>
+                        </td>
+                        <td class="ti">
+                          <span class="bn">{{ r.bandiera | e }}</span>
+                          <span class="bw">
+                            {% if r.osm_ok is defined and r.osm_ok is sameas false %}<span class="bnv">NON VERIFICATO</span>
+                            {% elif is_winner %}<span class="bwi">WINNER</span>
+                            {% elif r.affidabile %}<span class="baf">AFFIDABILE</span>
+                            {% endif %}
+                            {% if r.giorni_fa and r.giorni_fa >= 10 %}<span class="bf bf10">10+gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 7 %}<span class="bf bf7">7gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 5 %}<span class="bf bf5">5gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 3 %}<span class="bf bf3">3gg fa</span>{% endif %}
+                            {% if r.comune %}<span class="bl">&#128205; {{ r.comune | title | e }}</span>{% endif %}
+                          </span>
+                          <br>
+                          <a href="{% if r.latitudine and r.longitudine %}https://www.google.com/maps/search/?api=1&amp;query={{ r.latitudine }},{{ r.longitudine }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ r.indirizzo | urlencode }}{% endif %}"
+                             style="color:{{ C.text3 }}; text-decoration:none;"
+                             target="_blank">
+                            <span class="ad">{{ r.indirizzo | e }}</span>
+                          </a>
+                          <br>
+                          <span style="display:inline-block; margin-top:3px;">{{ nav_links(r) }}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td></tr>
+                  {% else %}
+                  <tr><td colspan="2" style="padding:8px 0 10px; font-size:12px; color:{{ C.text3 }};">
+                    Nessun dato disponibile
+                  </td></tr>
+                  {% endfor %}
+
+                </table>
+              </td></tr>
+            </table>
+
+
+
+            {# ═══════════════ MICRO GUIDA UTENTE ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
+              <tr><td style="text-align:center;">
+                <span style="display:inline-block; background:#fef9e7; color:#92780c;
+                             border:1px solid #f5e6a3; font-size:11px; font-weight:700;
+                             padding:5px 14px; border-radius:100px; letter-spacing:0.2px;
+                             line-height:1.3;">
+                  &#128161;&nbsp;Tocca l&rsquo;indirizzo per aprire Maps &nbsp;&middot;&nbsp; Apple/Waze per navigare
+                </span>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ RADAR LOCALE ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
+              <tr><td style="border-bottom:2px solid {{ C.sep }}; padding-bottom:10px;">
+                <span style="font-size:22px; font-weight:800; color:{{ C.text }};
+                             letter-spacing:-0.5px; white-space:nowrap; vertical-align:middle;">
+                  &#129517; Radar Locale
+                </span><br>
+                <span style="font-size:12px; color:{{ C.section_sub }}; letter-spacing:0.3px;">
+                  Top 3 per comune &nbsp;&middot;&nbsp; ordine alfabetico
+                </span>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ BADGE MIMIT — 2 LIVELLI ═══════════════ #}
+            {% if mimit_stale %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:4px; margin-bottom:16px;">
+              <tr><td style="text-align:center;">
+                <span style="display:inline-block; background:#fef2f2; color:#991b1b;
+                             border:1px solid #fca5a5; font-size:12px; font-weight:700;
+                             padding:5px 16px; border-radius:100px; letter-spacing:.2px;
+                             line-height:1.3; white-space:nowrap;">
+                  &#128680;&nbsp;Dati non aggiornati dal {{ data_ultimo_mimit or "N/D" }} &mdash; verifica in loco
+                </span>
+              </td></tr>
+            </table>
+            {% endif %}
+
+            {% set catania_zone = zone | selectattr("nome", "equalto", "Catania") | list %}
+            {% set other_zones = zone | rejectattr("nome", "equalto", "Catania") | sort(attribute="nome") %}
+            {% set sorted_zone = catania_zone + other_zones %}
+            {% for zona in sorted_zone %}
+            {% if zona.nome == 'Catania' %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:4px; margin-bottom:0px;">
+              <tr><td style="text-align:center;">
+                <a href="https://radar-benzina.vercel.app/"
+                   style="display:inline-block; background:#e3f2fd; color:#1565c0;
+                          border:1px solid #90caf9; font-size:12px; font-weight:700;
+                          padding:6px 16px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  &#128205;&nbsp;Trova i distributori più economici vicino a te con la Mappa GPS &rarr;
+                </a>
+              </td></tr>
+            </table>
+            {% endif %}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;">
+              <tr><td style="background:{{ C.card_zona }}; border-radius:16px;
+                             padding:18px 20px 8px;
+                             box-shadow:0 2px 8px rgba(0,0,0,0.04);
+                             border:1px solid rgba(0,0,0,0.04);">
+
+                <div style="margin-bottom:12px; text-align:center;">
+                  <span style="display:inline-block; background:{{ C.badge_bg }};
+                               color:{{ C.badge_zona_txt }}; border:1px solid #add8e6;
+                               font-size:14px; font-weight:800; padding:5px 14px 4px;
+                               border-radius:10px; letter-spacing:0.4px;
+                               line-height:1; white-space:nowrap;">
+                    &#128205; {{ zona.nome | e }}
+                  </span>
+                </div>
+
+                <table width="100%" cellpadding="0" cellspacing="0"
+                       style="border-collapse:collapse; font-family:{{ FONT }}, -apple-system, Arial, sans-serif;">
+
+                  <tr><td colspan="2" style="padding:10px 0 5px 0;">
+                    <span style="font-size:12px; font-weight:800; color:{{ C.green }};
+                                 text-transform:uppercase; letter-spacing:1.1px; line-height:1;">
+                      <span style="vertical-align:middle; font-size:14px;">&#128994;</span>
+                      &nbsp;<span style="vertical-align:middle;">BENZINA</span>
+                    </span>
+                  </td></tr>
+
+                  {% set ns_af_b = namespace(done=false) %}
+                  {% for r in zona.benzina %}
+                  {%- set is_first_af = r.affidabile and not ns_af_b.done and not (r.osm_ok is defined and r.osm_ok is sameas false) and not r.incerto -%}
+                  <tr><td colspan="2" class="rw{% if r.osm_ok is defined and r.osm_ok is sameas false %} hnv{% elif r.incerto %} hr{% elif is_first_af %} haf{% endif %}">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td class="tp">
+                          <span class="pb{% if r.osm_ok is defined and r.osm_ok is sameas false %} pnv{% elif r.incerto %} pr{% elif is_first_af %} paf{% endif %}">
+                            {{ "%.2f"|format(r.prezzo) }}&nbsp;&euro;
+                          </span>
+                        </td>
+                        <td class="ti">
+                          <span class="bn">{{ r.bandiera | e }}</span>
+                          <span class="bw">
+                            {% if r.osm_ok is defined and r.osm_ok is sameas false %}<span class="bnv">NON VERIFICATO</span>
+                            {% elif r.incerto %}<span class="bi">INCERTO</span>
+                            {% elif r.affidabile %}<span class="baf">AFFIDABILE</span>
+                            {% endif %}
+                            {% if r.giorni_fa and r.giorni_fa >= 10 %}<span class="bf bf10">10+gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 7 %}<span class="bf bf7">7gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 5 %}<span class="bf bf5">5gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 3 %}<span class="bf bf3">3gg fa</span>{% endif %}
+                          </span>
+                          <br>
+                          <a href="{% if r.latitudine and r.longitudine %}https://www.google.com/maps/search/?api=1&amp;query={{ r.latitudine }},{{ r.longitudine }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ r.indirizzo | urlencode }}{% endif %}"
+                             style="color:{{ C.text3 }}; text-decoration:none;"
+                             target="_blank">
+                            <span class="ad">{{ r.indirizzo | e }}</span>
+                          </a>
+                          <br>
+                          <span style="display:inline-block; margin-top:3px;">{{ nav_links(r) }}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td></tr>
+                  {% if is_first_af %}{% set ns_af_b.done = true %}{% endif %}
+                  {% else %}
+                  <tr><td colspan="2" style="padding:8px 0 10px; font-size:12px; color:{{ C.text3 }};">
+                    Nessun dato disponibile
+                  </td></tr>
+                  {% endfor %}
+
+                  <tr><td colspan="2" style="padding:14px 0 5px 0;">
+                    <span style="font-size:12px; font-weight:800; color:{{ C.diesel }};
+                                 text-transform:uppercase; letter-spacing:1.1px; line-height:1;">
+                      <span style="vertical-align:middle; font-size:14px;">&#9899;</span>
+                      &nbsp;<span style="vertical-align:middle;">GASOLIO</span>
+                    </span>
+                  </td></tr>
+
+                  {% set ns_af_d = namespace(done=false) %}
+                  {% for r in zona.gasolio %}
+                  {%- set is_first_af = r.affidabile and not ns_af_d.done and not (r.osm_ok is defined and r.osm_ok is sameas false) and not r.incerto -%}
+                  <tr><td colspan="2" class="rw{% if r.osm_ok is defined and r.osm_ok is sameas false %} hnv{% elif r.incerto %} hr{% elif is_first_af %} haf{% endif %}">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td class="tp">
+                          <span class="pd{% if r.osm_ok is defined and r.osm_ok is sameas false %} pnv{% elif r.incerto %} pr{% elif is_first_af %} pafd{% endif %}">
+                            {{ "%.2f"|format(r.prezzo) }}&nbsp;&euro;
+                          </span>
+                        </td>
+                        <td class="ti">
+                          <span class="bn">{{ r.bandiera | e }}</span>
+                          <span class="bw">
+                            {% if r.osm_ok is defined and r.osm_ok is sameas false %}<span class="bnv">NON VERIFICATO</span>
+                            {% elif r.incerto %}<span class="bi">INCERTO</span>
+                            {% elif r.affidabile %}<span class="baf">AFFIDABILE</span>
+                            {% endif %}
+                            {% if r.giorni_fa and r.giorni_fa >= 10 %}<span class="bf bf10">10+gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 7 %}<span class="bf bf7">7gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 5 %}<span class="bf bf5">5gg fa</span>
+                            {% elif r.giorni_fa and r.giorni_fa >= 3 %}<span class="bf bf3">3gg fa</span>{% endif %}
+                          </span>
+                          <br>
+                          <a href="{% if r.latitudine and r.longitudine %}https://www.google.com/maps/search/?api=1&amp;query={{ r.latitudine }},{{ r.longitudine }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ r.indirizzo | urlencode }}{% endif %}"
+                             style="color:{{ C.text3 }}; text-decoration:none;"
+                             target="_blank">
+                            <span class="ad">{{ r.indirizzo | e }}</span>
+                          </a>
+                          <br>
+                          <span style="display:inline-block; margin-top:3px;">{{ nav_links(r) }}</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td></tr>
+                  {% if is_first_af %}{% set ns_af_d.done = true %}{% endif %}
+                  {% else %}
+                  <tr><td colspan="2" style="padding:8px 0 10px; font-size:12px; color:{{ C.text3 }};">
+                    Nessun dato disponibile
+                  </td></tr>
+                  {% endfor %}
+
+                </table>
+              </td></tr>
+            </table>
+            {% endfor %}
+
+
+
+            {# ═══════════════ CTA CONDIVISIONE ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px; margin-bottom:4px;">
+              <tr><td style="text-align:center; padding:4px 0;">
+                <a href="https://radar-benzina.vercel.app/?share=1"
+                   style="display:inline-block; background:#007aff; color:#ffffff;
+                          font-size:13px; font-weight:700; padding:10px 22px;
+                          border-radius:100px; text-decoration:none;
+                          letter-spacing:0.2px; line-height:1.3;"
+                   target="_blank">
+                  &#128640;&nbsp;Fai risparmiare anche un amico
+                </a>
+              </td></tr>
+            </table>
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;">
+              <tr><td style="text-align:center; padding:6px 0;">
+                <a href="https://wa.me/?text=%E2%9B%BD%20Lo%20uso%20da%20un%20po%27%20per%20trovare%20la%20benzina%20pi%C3%B9%20economica%20in%20Sicilia%3A%20ogni%20mattina%20mi%20arrivano%20i%20distributori%20pi%C3%B9%20convenienti%20nella%20mia%20zona%2C%20con%20i%20dati%20ufficiali%20aggiornati%20giornalmente.%20Se%20guidi%20spesso%20pu%C3%B2%20tornarti%20utile%2C%20dagli%20un%27occhiata%2C%20%C3%A8%20gratis%21%20%F0%9F%91%87%20https%3A//radar-benzina.vercel.app/"
+                   style="display:inline-block; background:#dcf8c6; color:#1a7d34;
+                          border:1px solid #a5d6a7; font-size:11px; font-weight:700;
+                          padding:5px 14px; border-radius:100px; letter-spacing:0.2px;
+                          line-height:1.3; text-decoration:none; white-space:nowrap;"
+                   target="_blank">
+                  oppure condividi direttamente su WhatsApp &rarr;
+                </a>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ NOTE SULLA TRASPARENZA ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;">
+              <tr><td>
+                <table width="100%" cellpadding="0" cellspacing="0">
+                  <tr><td style="background:{{ C.card_alt }}; border-radius:16px;
+                                 padding:18px 22px 16px;
+                                 border:1px solid rgba(0,0,0,0.04);
+                                 box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                    <p style="margin:0 0 12px; text-align:center;">
+                      <span style="display:inline-block; background:#ebebf0; color:#636366;
+                                   border:1px solid #c7c7cc; font-size:11px; font-weight:800;
+                                   padding:4px 14px; border-radius:12px; letter-spacing:.4px; line-height:1.3;">
+                        &#8505;&#65039;&nbsp;&nbsp;Note sulla trasparenza
+                      </span>
+                    </p>
+                    <p style="margin:0 0 10px; font-size:12px; color:{{ C.text3 }}; line-height:1.7; text-align:left;">
+                      I prezzi sono comunicati dai gestori degli impianti al
+                      <span style="display:inline; background:#ebebf0; color:#636366;
+                                   border:1px solid #c7c7cc; font-size:9px; font-weight:800;
+                                   padding:1px 6px; border-radius:6px; letter-spacing:.3px;">MIMIT</span>
+                      e aggregati in questo report senza modifiche.
+                      Si riferiscono alle ore 8:30 e potrebbero variare durante la giornata.
+                      Imprecisioni o ritardi negli aggiornamenti sono attribuibili esclusivamente
+                      alla fonte ministeriale e non a questo servizio.
+                    </p>
+                    <p style="margin:0 0 10px; font-size:12px; color:{{ C.text3 }}; line-height:1.7; text-align:left;">
+                      Vengono esposti esclusivamente i prezzi
+                      <span style="display:inline; background:#fff5e0; color:#b45309;
+                                   border:1px solid #fbd38d; font-size:9px; font-weight:800;
+                                   padding:1px 6px; border-radius:6px; letter-spacing:.3px;">SELF&#8209;SERVICE</span>
+                      modalit&agrave; in cui l&rsquo;utente effettua autonomamente il rifornimento,
+                      al fine di garantire la massima comparabilit&agrave; tra impianti.
+                    </p>
+                    <p style="margin:0; font-size:12px; color:{{ C.text3 }}; line-height:1.7; text-align:left;">
+                      L&rsquo;unico prezzo con
+                      <span style="display:inline; background:{{ C.badge_bg }}; color:{{ C.badge_zona_txt }};
+                                   border:1px solid #add8e6; font-size:9px; font-weight:800;
+                                   padding:1px 6px; border-radius:6px; letter-spacing:.3px;">VALORE&nbsp;LEGALE</span>
+                      &egrave; quello esposto sul tabellone luminoso presso il punto vendita
+                      al momento del rifornimento.
+                      Questo report &egrave; un servizio di aggregazione di dati pubblici
+                      e non sostituisce la verifica diretta in loco.
+                    </p>
+                  </td></tr>
+                </table>
+              </td></tr>
+            </table>
+
+            {# ═══════════════ SEPARATORE + FOOTER ═══════════════ #}
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;">
+              <tr><td style="border-top:1px solid {{ C.sep }}; text-align:center; padding:18px 16px 8px;">
+                <p style="margin:0 0 10px; font-size:13px; font-weight:700; font-style:italic;
+                           color:{{ C.text3 }}; letter-spacing:0.1px; line-height:1.5;">
+                  Se conosci lo sviluppatore, sappi che gli devi un caff&egrave; &#9749;
+                </p>
+                <p style="margin:0 0 12px; font-size:11px; color:{{ C.text3 }}; letter-spacing:0.4px; line-height:1.8;">
+                  <a href="mailto:collab.with.glab@gmail.com"
+                     style="color:#007aff; text-decoration:none;">Contatti</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="https://radar-benzina.vercel.app/supporto.html" target="_blank"
+                     style="color:#007aff; text-decoration:none;">Supporto</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="https://radar-benzina.vercel.app/legale.html"
+                     style="color:#007aff; text-decoration:none;">Privacy</a>
+                  &nbsp;&middot;&nbsp;
+                  <a href="{{ unsub_url }}"
+                     style="color:#007aff; text-decoration:none;">Disiscriviti</a>
+                </p>
+                <p style="margin:0; font-size:10px; font-weight:300; color:#b8b8c0;
+                           letter-spacing:0.4px; line-height:1.6;">
+                  Dalla Sicilia con &#10084;&#65039;
+                  &nbsp;&middot;&nbsp;
+                  Radar Benzina&#8482; v{{ versione }}
+                </p>
+              </td></tr>
+            </table>
+
+          </td></tr>
+        </table>
+
+      </td></tr>
+    </table>
+
+  </td></tr>
+</table>
+</body>
+</html>

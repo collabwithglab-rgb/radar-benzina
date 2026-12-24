@@ -1,0 +1,231 @@
+[
+  {
+    "id": "patch-1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-24",
+    "title": "Versione 1.0: codice aperto e dati ricontrollati",
+    "radarino_msg": "Mi hanno messo sotto esame prima del debutto! 🔍 Prezzo per prezzo contro i file del Ministero. Ho ritrovato 33 distributori che mi ero perso per strada: Favara e Canicattì, scusatemi! 🙏",
+    "excerpt": "Prima versione pubblica: il codice è open source e tutti i prezzi sono stati confrontati con i file del Ministero. Recuperati 33 distributori siciliani che mancavano.",
+    "body": [
+      "Prima di aprire il codice ho confrontato ogni prezzo del sito con i file ufficiali del Ministero. Quelli pubblicati erano corretti, ma ne mancavano alcuni: una virgoletta mai chiusa nell'elenco ufficiale faceva sparire 32 distributori, tra cui tutti quelli di Favara e Canicattì. Un altro, a Gela, si perdeva per un difetto simile.",
+      "Ho corretto anche il modo in cui il sito racconta i dati. Il file che il Ministero pubblica ogni mattina contiene i prezzi del giorno prima: ora la data che vedi è quella. La numerazione riparte da 1.0 perché questa è la prima versione pubblica."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Codice open source con licenza <code>MIT</code>" },
+      { "type": "fix", "summary": "Recuperati <code>33 distributori</code> siciliani assenti dal sito" },
+      { "type": "fix", "summary": "In evidenza la data dei prezzi, non quella dell'aggiornamento" },
+      { "type": "fix", "summary": "Grafico Trend: i giorni senza dati ora si vedono come vuoti" },
+      { "type": "fix", "summary": "Semaforo del pieno: corretti i centesimi al giorno, prima mostrati <code>10 volte</code> più alti" }
+    ]
+  },
+  {
+    "id": "patch-6.25.0",
+    "version": "6.25.0",
+    "date": "2026-06-18",
+    "title": "Precisione Laser: Latenze e Filtri più Aggressivi",
+    "radarino_msg": "Mi dicevate che a volte i prezzi erano diversi da quelli alla pompa. Indagando, ho scoperto che alcuni grandi marchi usano sistemi centralizzati molto lenti! 🐢 Ora ho stretto le maglie dei filtri per avvisarvi subito. Non si scherza col vostro risparmio! 🎯",
+    "excerpt": "Perfezionata l'affidabilità dei dati esposti: tolleranze algoritmiche più severe (dal 15% al 10%) e taglio dei dati obsoleti ridotto da 14 a 10 giorni, affrontando di petto la latenza dei sistemi centralizzati.",
+    "body": [
+      "L'obiettivo di Radar Benzina è sempre stato la trasparenza radicale. Abbiamo analizzato alcune vostre preziose segnalazioni su lievi discrepanze tra il prezzo sull'app e quello reale alla pompa (specialmente per marchi specifici come Q8 ed Eni). La causa radice non era un errore dell'algoritmo, bensì la fisiologica latenza — da 1 a 3 giorni — che i sistemi IT centralizzati di questi gestori impiegano per inviare le variazioni di listino al Ministero.",
+      "Per disinnescare questo ritardo fisiologico, abbiamo deciso di stringere severamente le maglie del motore statistico. Il controllo di consistenza temporale ora fa scattare l'allarme INCERTO con deviazioni storiche del 10% (contro il 15% precedente). Il periodo massimo di tolleranza per le stazioni 'silenziose' è sceso da 14 a soli 10 giorni, dopodiché verranno rimosse dalle medie. Infine, il badge di freschezza in mappa diventerà molto più severo, accendendosi già al secondo giorno di mancato aggiornamento per farvi individuare a colpo d'occhio i distributori più 'pigri' della zona."
+    ],
+    "changes": [
+      { "type": "fix", "summary": "Motore consistenza temporale più severo: soglia anomalia abbassata dal <code>15%</code> al <code>10%</code>" },
+      { "type": "fix", "summary": "Taglio netto ai dati stantii: le stazioni che non aggiornano spariscono dopo <code>10 giorni</code> (prima erano 14)" },
+      { "type": "feature", "summary": "Badge freschezza più reattivo: ora scatta e vi avvisa fin dal <code>2° giorno</code> di mancato aggiornamento" },
+      { "type": "feature", "summary": "Trasparenza FAQ: documentata ufficialmente la problematica sui ritardi intrinseci dei sistemi centralizzati" }
+    ]
+  },
+  {
+    "id": "patch-6.20.0",
+    "version": "6.20.0",
+    "date": "2026-05-16",
+    "title": "Focus Mode: a11y, history e performance",
+    "radarino_msg": "Ho fatto un po' di magia sulla Mappa a tutto schermo! Ora se usi il tasto 'Indietro' del telefono non chiudi l'app per sbaglio, e consumi anche meno batteria. Un vero toccasana per le tue ricerche notturne! 📱✨",
+    "excerpt": "Perfezionata l'esperienza di ricerca fullscreen su mobile e desktop: navigazione nativa con tasto indietro, animazioni ottimizzate per il risparmio energetico e massima accessibilità da tastiera.",
+    "body": [
+      "La modalità Focus, cuore pulsante della ricerca su Radar Benzina, ha ricevuto un aggiornamento strutturale dedicato interamente all'usabilità e alle performance. L'intervento più atteso riguarda il supporto nativo alla history del browser: su dispositivi Android, la pressione del tasto fisico 'Indietro' ora chiude fluidamente la ricerca in sovrimpressione, riportando l'utente al punto esatto in cui aveva interrotto la navigazione in home page.",
+      "Sotto il cofano, l'interazione con l'overlay è stata ottimizzata per dispositivi meno performanti aggregando gli eventi di trascinamento, e sono state introdotte rigorose trap per il focus da tastiera (a11y) per impedire l'accesso accidentale a elementi invisibili. Infine, l'engine ora rispetta appieno le preferenze di sistema per la riduzione del movimento, disattivando animazioni superflue per gli utenti sensibili."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Tasto back del browser e di Android ora chiude la focus mode senza abbandonare la pagina" },
+      { "type": "feature", "summary": "Supporto completo a <code>prefers-reduced-motion</code> per disabilitare transizioni superflue" },
+      { "type": "fix", "summary": "Accessibilità: focus trap rinforzato per ignorare elementi resi invisibili dal CSS" },
+      { "type": "fix", "summary": "Performance: layout thrash azzerato durante il trascinamento del pannello (coalescing via rAF)" },
+      { "type": "fix", "summary": "Robustezza: l'invalidazione della mappa ora ascolta il completamento reale della transizione" }
+    ]
+  },
+  {
+    "id": "patch-6.19.0",
+    "version": "6.19.0",
+    "date": "2026-05-14",
+    "title": "SEO Brand Dominance e Ottimizzazione Open Graph",
+    "radarino_msg": "Mi sono messo il vestito elegante per Google! 👔 Ora Radar Benzina ha il suo logo fiammante nei risultati di ricerca ed è super leggero da condividere con gli amici. 😎",
+    "excerpt": "Aggiunto lo schema Organization, la favicon SVG e compresso l'asset Open Graph per migliorare la presenza del brand nei risultati di ricerca Google.",
+    "body": [
+      "Per garantire che 'Radar Benzina' appaia come un'entità riconosciuta da Google con il proprio logo accanto ai risultati di ricerca, è stata effettuata una completa revisione degli asset SEO.",
+      "È stato introdotto un nuovo logo vettoriale SVG perfettamente scalabile per la favicon e lo schema Organization JSON-LD è stato integrato nell'HTML per dichiarare il brand ai motori di ricerca. Infine, l'immagine di anteprima Open Graph è stata ottimizzata e ridotta drasticamente per velocizzare la condivisione sui social."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Implementato lo schema <code>Organization</code> per il riconoscimento del brand in SERP" },
+      { "type": "feature", "summary": "Aggiunto asset logo <code>SVG</code> scalabile e referenziato nel manifest" },
+      { "type": "fix", "summary": "Compressione drastica dell'immagine Open Graph (da 451KB a 109KB)" }
+    ]
+  },
+  {
+    "id": "patch-6.18.0",
+    "version": "6.18.0",
+    "date": "2026-05-11",
+    "title": "Audit di Robustezza: 13 Fix Preventivi",
+    "radarino_msg": "Ho passato la cera e tolto la cera! 🧹 Ho scovato e distrutto ben 13 piccoli bug prima ancora che potessero darvi fastidio. Prevenire è meglio che curare, no? 🐛💥",
+    "excerpt": "Il sito funzionava, ma un'analisi statica approfondita ha portato alla luce fragilità latenti distribuite su tutta la codebase — dal parser dati <code>MIMIT</code> al frontend, fino al loop di invio email. Nessun crash visibile, ma condizioni specifiche potevano innescarli. Li ho risolti preventivamente.",
+    "body": [
+      "Un audit sistematico del codice — senza aspettare i problemi — ha identificato 11 bug e 5 miglioramenti da applicare preventivamente. La categoria più interessante riguardava la <em>resilienza silenziosa</em>: punti in cui il sistema continuava a funzionare in condizioni normali, ma avrebbe potuto produrre dati inconsistenti o perdere informazioni in scenari di errore reali. Ad esempio, il parser <code>CSV MIMIT</code> inizializzava silenziosamente la variabile dell'header alla riga 0 se il campo <code>idimpianto</code> non veniva trovato: anziché fermarsi con un messaggio chiaro, avrebbe elaborato righe sbagliate propagando dati corrotti a valle. Il file storico delle medie poteva accumulare date duplicate in caso di run interrotti e ripresi. E due percorsi di errore nell'invio email loggavano ancora l'indirizzo del destinatario in chiaro, vanificando parzialmente un fix di privacy precedente.",
+      "Sul frontend, i listener agli eventi sui widget del run hash e delle schede carburante venivano re-aggiunti ad ogni render senza guardie di idempotenza — irrilevante oggi, ma un bug garantito appena si fosse introdotto il refresh automatico. Il caricamento del file dati principale ora ritenta automaticamente due volte con backoff progressivo prima di mostrare l'errore, migliorando la tolleranza ai momenti di latenza del <code>CDN Vercel</code>. Il cambiamento più rilevante riguarda però la policy di atomicità email-sito: se più del 50% degli invii fallisce in una singola esecuzione, la pipeline si interrompe prima di aggiornare il sito — garantendo che chi non ha ricevuto l'email non trovi dati più recenti online. Sotto quella soglia, un fallimento parziale viene tracciato nell'audit trail ma non blocca l'aggiornamento."
+    ],
+    "changes": [
+      { "type": "fix", "summary": "Parser <code>CSV MIMIT</code>: errore immediato e diagnostico chiaro se il formato header non viene riconosciuto" },
+      { "type": "fix", "summary": "Policy email-sito: fallimento parziale oltre il 50% interrompe la pipeline per garantire coerenza tra email ricevuta e dati visualizzati" },
+      { "type": "feature", "summary": "Frontend: 2 retry automatici con backoff sul caricamento dati prima di mostrare l'errore" },
+      { "type": "fix", "summary": "Privacy completata: nessun indirizzo email esposto nei log nemmeno in caso di errore <code>SMTP</code>" }
+    ]
+  },
+  {
+    "id": "patch-6.17.0",
+    "version": "6.17.0",
+    "date": "2026-05-08",
+    "title": "Rilevamento Anomalie su Tutta la Sicilia",
+    "radarino_msg": "Ho affinato il mio fiuto! 🐶 Prima controllavo solo i Comuni più famosi, ma ora scandaglio TUTTE le stazioni siciliane per beccare i furbetti che sbagliano i prezzi. Non mi scappa più nulla! 🕵️‍♂️",
+    "excerpt": "Il check sui prezzi anomali confrontava la storia solo per le stazioni nei comuni monitorati. Un errore di battitura su un qualsiasi altro impianto siciliano passava invisibile. Ora il controllo copre ogni stazione dell'isola.",
+    "body": [
+      "Il check di consistenza temporale — confrontare il prezzo di oggi con la mediana storica della stessa stazione — è il filtro più efficace contro gli errori di data-entry al <code>MIMIT</code> che sfuggono ai controlli di range e agli outlier <code>IQR</code>. Fino a questa versione, però, lo storico veniva aggiornato solo per le stazioni nei comuni della newsletter e per le prime tre più economiche dell'isola: le altre non avevano storia, e senza storia nessun confronto era possibile.",
+      "Il modulo di storicizzazione è stato esteso a coprire ogni stazione presente nel dataset siciliano post-filtro. Il file <code>storico_stazioni.json</code> cresce di conseguenza, ma il check di anomalia opera ora sull'intera regione. Ogni deviazione superiore al 15% viene in più registrata in un log dedicato, utile per identificare nel tempo gli impianti con comportamento cronicamente anomalo."
+    ],
+    "changes": [
+      { "type": "fix", "summary": "Storicizzazione prezzi estesa a tutte le stazioni siciliane, non solo ai comuni monitorati" },
+      { "type": "feature", "summary": "Nuovo log <code>quarantena_temporale.jsonl</code> per audit degli impianti con anomalie di prezzo ricorrenti" },
+      { "type": "fix", "summary": "Hash di run esteso con medie nazionali e conteggio stazioni per una verifica di coerenza più completa" },
+      { "type": "fix", "summary": "Controllo drift aggiunto sui timestamp <code>MIMIT</code> per rilevare date future o sfasamenti di fuso orario" }
+    ]
+  },
+  {
+    "id": "patch-6.13.0",
+    "version": "6.13.0",
+    "date": "2026-05-03",
+    "title": "Ottimizzazione SEO tecnica e Cross-Linking",
+    "radarino_msg": "Ti sei mai chiesto come fai a trovarci su Google? 🧐 Ho costruito una mappa automatica che dice ai motori di ricerca dove trovare i prezzi migliori senza spendere un centesimo! 🗺️",
+    "excerpt": "Dopo aver completato il prodotto, il problema era renderlo 'scopribile'. Rilascio di tutta l'infrastruttura di indicizzazione automatizzata e ottimizzazione della navigazione interna.",
+    "body": [
+      "Per permettere a Google di comprendere la mole di dati elaborata quotidianamente, sono stati implementati i dati strutturati (<code>JSON-LD</code>) direttamente nei template <code>Jinja2</code>, senza plugin o appesantimenti.",
+      "È stata inoltre sviluppata una funzione in <code>Python</code> che genera dinamicamente la <code>sitemap.xml</code> ad ogni build, azzerando i costi di crawling esterni."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Implementazione <code>JSON-LD</code> dinamico (Breadcrumbs, FAQ, Dataset)" },
+      { "type": "feature", "summary": "Sitemap auto-generata in <code>Python</code> durante la build" },
+      { "type": "fix", "summary": "Accessibilità migliorata sul grafico storico (fallback canvas)" },
+      { "type": "feature", "summary": "Riorganizzazione totale dei link interni per SEO" }
+    ]
+  },
+  {
+    "id": "patch-6.12.0",
+    "version": "6.12.0",
+    "date": "2026-04-27",
+    "title": "Sistema di Intelligent Cross-Linking",
+    "radarino_msg": "Ho trasformato il sito in un'app super fluida! 🚀 Ora se clicchi un link che porta a una FAQ o a un grafico, ti ci porto scivolando come sull'olio... ops, volevo dire sulla benzina! 🛢️",
+    "excerpt": "Un restyling profondo dell'architettura di navigazione per abbattere le barriere tra le diverse anime del sito, rendendolo esplorabile come una vera e propria app.",
+    "body": [
+      "Fino ad ora, le sezioni Ricerca, Classifica e Blog vivevano in compartimenti stagni. È stato implementato un sistema di ancore intelligenti gestito in <code>JavaScript</code> che traccia l'intento dell'utente.",
+      "Se arrivi al sito tramite un link diretto a una FAQ o a un grafico, il layout si anima, espande le sezioni necessarie ed evidenzia visivamente l'elemento cercato con transizioni fluide."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Navigazione 'pill' dinamica per interconnettere Homepage e FAQ" },
+      { "type": "feature", "summary": "Deep-linking <code>JavaScript</code> per il caricamento contestuale dei widget" },
+      { "type": "fix", "summary": "Risolto il problema dell'overflow orizzontale su device mobile" }
+    ]
+  },
+  {
+    "id": "patch-6.10.0",
+    "version": "6.10.0",
+    "date": "2026-04-20",
+    "title": "Motore Statistico e Anomalie",
+    "radarino_msg": "I gestori a volte sbagliano a scrivere i prezzi (tipo 0,18€ invece di 1,80€). Ho imparato a riconoscere questi errori e a segnalarteli con un bollino giallo. Non mi si frega facilmente! 🎯",
+    "excerpt": "I gestori a volte sbagliano a digitare i prezzi al MIMIT (es. 0,18€ invece di 1,80€). È stata implementata una pipeline a 14 step per intercettare gli errori senza nascondere i dati.",
+    "body": [
+      "Invece della classica 'media aritmetica' che veniva sballata dal minimo errore di data-entry, ora il motore calcola la Mediana Robusta e l'Intervallo Interquartile (<code>IQR</code>).",
+      "I dati fuori scala non vengono cancellati, ma marcati visivamente con il badge 'INCERTO' a fini di trasparenza, permettendo all'utente di fare le proprie valutazioni."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Aggiunta della sezione 'Come Calcoliamo i Prezzi' con timeline interattiva" },
+      { "type": "feature", "summary": "Algoritmo <code>IQR</code> per l'identificazione degli outlier" },
+      { "type": "fix", "summary": "Risolto crash delle tabelle in presenza di dati MIMIT incompleti" }
+    ]
+  },
+  {
+    "id": "patch-6.8.0",
+    "version": "6.8.0",
+    "date": "2026-04-05",
+    "title": "Gestione Iscrizioni e Sicurezza Anti-Bot",
+    "radarino_msg": "Odio lo spam quanto te! 🛡️ Quando c'era ancora la newsletter, le iscrizioni erano protette da firme crittografiche. Oggi non raccolgo più nessuna email: ancora più semplice! 🤖🚫",
+    "excerpt": "Riscritto da zero il sistema di acquisizione iscritti alla newsletter per proteggermi dagli attacchi automatizzati e garantire la massima privacy (stateless double opt-in).",
+    "body": [
+      "Gestire le email degli utenti comporta enormi responsabilità. Piuttosto che utilizzare un database esposto per memorizzare le iscrizioni in attesa di conferma, ho implementato un sistema di <code>Double Opt-in</code> firmato crittograficamente con <code>HMAC</code>.",
+      "Questa infrastruttura blocca lo spam alla radice, integrando <code>rate-limiting</code> e verifiche <code>CAPTCHA</code> senza intaccare l'esperienza d'uso legittima e senza gravare sui costi server."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Implementazione crittografia <code>HMAC</code> per conferme via email" },
+      { "type": "feature", "summary": "Nuovo livello di rate-limiting e difesa anti-spam" },
+      { "type": "fix", "summary": "Eliminato il rischio di data-leak grazie all'architettura senza database" }
+    ]
+  },
+  {
+    "id": "patch-6.5.0",
+    "version": "6.5.0",
+    "date": "2026-03-15",
+    "title": "Ricerca Spaziale e GPS",
+    "radarino_msg": "Basta scorrere liste infinite! 📍 Ora uso il tuo GPS (se me lo permetti) per dirti subito chi è il più economico vicino a te. Calcolo le distanze in millisecondi! 🏎️💨",
+    "excerpt": "Spulciare elenchi statici era diventato un collo di bottiglia. Ho riscritto la logica client-side per gestire migliaia di coordinate in tempo reale su mappa.",
+    "body": [
+      "Il 'Radar Locale' ora utilizza le <code>API</code> di geolocalizzazione del browser per calcolare le distanze con la formula dell'Haversine, senza alcuna chiamata server-side.",
+      "L'intero database di stazioni siciliane viene caricato in un payload compresso, rendendo la ricerca istantanea."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Attivazione GPS e rilevamento prossimità" },
+      { "type": "feature", "summary": "Motore di ricerca testuale per Comune e Bandiera" },
+      { "type": "fix", "summary": "Ottimizzazione rendering <code>DOM</code> per liste lunghe" }
+    ]
+  },
+  {
+    "id": "patch-6.3.0",
+    "version": "6.3.0",
+    "date": "2026-02-20",
+    "title": "Motore Grafico Trend 90 Giorni",
+    "radarino_msg": "I numeri ti annoiano? 📈 Ti ho preparato dei grafici bellissimi che ti mostrano l'andamento dei prezzi degli ultimi 90 giorni. Scoprirai subito se è il momento di fare il pieno o aspettare! 📊",
+    "excerpt": "Per comprendere davvero le variazioni del mercato serviva un impatto visivo netto. Rilascio della dashboard 'Andamento' con storicizzazione e confronto dati.",
+    "body": [
+      "È stato ingegnerizzato un sistema basato su <code>Canvas</code> e <code>Chart.js</code> capace di plottare istantaneamente 90 giorni di mediane, paragonando in real-time l'andamento del prezzo siciliano con la media nazionale italiana.",
+      "L'interfaccia include crosshair mobili e un tool-tip dinamico che permette all'utente di esaminare i differenziali di costo per ogni singolo giorno del trimestre passato."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Rendering grafico ad alte prestazioni (<code>Canvas</code>)" },
+      { "type": "feature", "summary": "Aggregazione storica a 14, 30, 60 e 90 giorni" },
+      { "type": "fix", "summary": "Calibrato il responsive design dei grafici per dispositivi molto piccoli" }
+    ]
+  },
+  {
+    "id": "patch-6.0.0",
+    "version": "6.0.0",
+    "date": "2026-02-01",
+    "title": "Lancio della piattaforma web",
+    "radarino_msg": "È qui che è iniziato tutto! 🎉 Da una semplice newsletter a un sito vero e proprio, super veloce e che si spegne da solo per non consumare corrente. Sono nato qui! 🎂",
+    "excerpt": "Radar Benzina non è più solo una newsletter. L'intera infrastruttura è stata migrata per servire i dati MIMIT su una vera e propria web-app serverless.",
+    "body": [
+      "Dopo mesi di invii email, il progetto fa il salto di qualità. La nuova architettura è costruita al 100% su <code>GitHub Actions</code> per l'estrazione dati e <code>Vercel</code> per l'hosting statico.",
+      "Zero database, zero costi server, velocità massima garantita dalla pre-generazione <code>HTML</code> (<code>SSG</code>) tramite <code>Jinja2</code>."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Rilascio dashboard principale e classifica stazioni" },
+      { "type": "feature", "summary": "Automazione build <code>Python</code> + <code>Jinja2</code> (sotto i 10 secondi)" },
+      { "type": "feature", "summary": "Integrazione <code>API MIMIT</code>" }
+    ]
+  }
+]

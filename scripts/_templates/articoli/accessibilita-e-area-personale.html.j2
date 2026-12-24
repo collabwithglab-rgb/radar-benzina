@@ -1,0 +1,35 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+
+<!-- INTRODUZIONE -->
+<p class="lead">Quando abbiamo progettato Radar Benzina, avevamo due obiettivi chiari: fornire dati precisi e aggiornati ogni giorno e garantire che la piattaforma fosse utilizzabile da chiunque, indipendentemente dal dispositivo o da esigenze specifiche. Ecco come è nata l'Area Personale: un concentrato di iper-personalizzazione, rigorosamente stateless.</p>
+
+<p>L'Area Personale di Radar Benzina non è una semplice pagina di impostazioni. È il centro di comando che ti permette di plasmare l'interfaccia a tua immagine e somiglianza, senza mai dover creare un account, senza password e senza cedere i tuoi dati personali a un server.</p>
+
+<h2 class="article-h2">Privacy by Design: L'Architettura Stateless</h2>
+<p>Nel 99% dei siti web, salvare le tue preferenze significa registrarsi, accettare cookie profilanti e cedere la propria email a un database remoto. In Radar Benzina abbiamo ribaltato il paradigma. <strong>L'Area Personale è 100% Stateless.</strong></p>
+<p>Tutte le personalizzazioni (il tuo comune di riferimento, i distributori salvati, il colore del tema) risiedono esclusivamente nel browser del tuo dispositivo tramite la tecnologia <code>LocalStorage</code>. Nessun dato lascia mai il tuo telefono. Questo ci ha permesso di creare un'esperienza estremamente veloce, privata e senza noiosi banner di consenso o login obbligatori.</p>
+
+<h2 class="article-h2">Accessibilità e Inclusione Digitale (A11y)</h2>
+<p>Il web deve essere per tutti. Abbiamo implementato una suite di strumenti per l'accessibilità visiva e cognitiva che vanno ben oltre le funzioni standard dei browser:</p>
+<ul>
+    <li><strong>Font per la Dislessia:</strong> Un set di caratteri appositamente studiato per migliorare la leggibilità (OpenDyslexic) e ridurre lo sforzo cognitivo durante la consultazione dei dati.</li>
+    <li><strong>Modalità per Daltonici (Colorblind Mode):</strong> Le scale cromatiche dei prezzi (verde, ambra, rosso) sono state ri-mappate. Inoltre, l'interfaccia aggiunge icone esplicite (✅ o ⚠️) per distinguere i livelli di convenienza e affidabilità senza dipendere dal colore.</li>
+    <li><strong>Alto Contrasto e Spaziatura:</strong> Possibilità di ingrandire i testi, aumentare l'interlinea (Spaziatura testo) e attivare l'Alto Contrasto per superare i problemi di leggibilità sotto la luce diretta del sole mentre si è in auto.</li>
+</ul>
+
+<h2 class="article-h2">Performance Tuning e Risparmio Energetico</h2>
+<p>Non tutti possiedono l'ultimo modello di smartphone. Per garantire un'esperienza a 60 FPS (frame al secondo) anche su dispositivi più datati, l'Area Personale funge da "Pannello di Controllo" per le performance:</p>
+<p>Puoi attivare lo <strong>Sfondo Semplice</strong> (che spegne le animazioni in background), usare i <strong>Font di Sistema</strong> (evitando il download di caratteri web) e disattivare gli effetti di trasparenza avanzati tramite il <strong>No-Glass Mode</strong>. Se usi il Tema Scuro su uno schermo OLED, selezionando la variante <strong>Tema OLED</strong> i pixel neri verranno letteralmente spenti, prolungando drasticamente la durata della tua batteria.</p>
+
+<h2 class="article-h2">Iper-Personalizzazione e Comfort</h2>
+<p>L'Area Personale offre anche strumenti per adattare l'app alle tue abitudini quotidiane:</p>
+<ul>
+    <li><strong>Schermata di avvio personalizzata:</strong> Sei un pendolare? Imposta Radar Benzina per aprire automaticamente la <a href="/?focus=1">Mappa</a> o la tua <a href="/classifica.html">Classifica</a> ogni volta che avvii l'app, saltando la <a href="/">Home Page</a>.</li>
+    <li><strong>Layout Compatto:</strong> Per chi vuole dominare i dati. Riduce le spaziature per mostrare il 30% di stazioni in più in una singola schermata, ideale per analisi veloci.</li>
+    <li><strong>Nascondi l'Assistente Radarino:</strong> Ami un'interfaccia minimale e senza distrazioni? Un semplice interruttore ti permette di far sparire globalmente l'assistente virtuale Radarino, garantendo una UI ancora più pulita.</li>
+</ul>
+
+<p>Per provare tutte queste funzioni, ti basta visitare la pagina <a href="/accessibilita.html">Area Personale</a> dal menu principale. Gioca con i toggle, cambia i colori, attiva la modalità per dislessici: goditi il potere di plasmare la tua applicazione perfetta, sapendo che i tuoi dati sono e resteranno sempre tuoi.</p>
+
+{% endblock %}

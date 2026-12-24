@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+{% set bp = base_path | default('.') %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description | default('Radar Benzina: ogni giorno i prezzi reali di benzina e gasolio in Sicilia. Dati MIMIT, analisi statistica, zero pubblicità.') }}">
+<meta name="theme-color" content="#0a0f1a" id="metaThemeColor">
+<meta name="geo.region" content="IT-82">
+<meta name="geo.placename" content="Sicilia, Italia">
+<meta name="geo.position" content="37.5;14.0">
+<meta name="ICBM" content="37.5, 14.0">
+<meta name="google-site-verification" content="PbE7L6--tv5kRT46wyou0Xb6_1VCSNa04zeiBp3cTbk" />
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="{{ og_type | default('website') }}">
+<meta property="og:site_name" content="Radar Benzina">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description | default('Radar Benzina: ogni giorno i prezzi reali di benzina e gasolio in Sicilia. Dati MIMIT, analisi statistica, zero pubblicità.') }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="https://radar-benzina.vercel.app/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://radar-benzina.vercel.app/og-image.png">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ description | default('Radar Benzina: ogni giorno i prezzi reali di benzina e gasolio in Sicilia. Dati MIMIT, analisi statistica, zero pubblicità.') }}">
+<link rel="icon" href="{{ bp }}/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ bp }}/img/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="{{ bp }}/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Radar Benzina">
+<link rel="manifest" href="{{ bp }}/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rb-theme')||'dark');}catch(_){document.documentElement.setAttribute('data-theme','dark');}})();
+(function(){try{var sp=localStorage.getItem('rb-start-page');var allowed={'focus':1,'classifica':1,'trend':1,'accessibilita':1};if(!sp||!allowed[sp])return;var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;if(location.hash||location.search)return;if(document.referrer&&document.referrer.indexOf(location.origin)===0)return;location.replace(sp==='focus'?'/?focus=1':('/'+sp+'.html'));}catch(_){}})();
+(function(){try{var e=document.documentElement,l=localStorage,v,f;f=l.getItem('rb-fontscale');if(f==='70'||f==='90'||f==='112'||f==='125')e.style.fontSize=f+'%';if(v=l.getItem('rb-motion'))e.setAttribute('data-rb-motion',v);if(v=l.getItem('rb-contrast'))e.setAttribute('data-rb-contrast',v);if(v=l.getItem('rb-theme-variant'))e.setAttribute('data-theme-variant',v);if(v=l.getItem('rb-dyslexia'))e.setAttribute('data-rb-dyslexia',v);if(v=l.getItem('rb-spacing'))e.setAttribute('data-rb-spacing',v);if(v=l.getItem('rb-colorblind'))e.setAttribute('data-rb-colorblind',v);if(v=l.getItem('rb-essential'))e.setAttribute('data-rb-essential',v);if(v=l.getItem('rb-no-glass'))e.setAttribute('data-rb-no-glass',v);if(v=l.getItem('rb-highlight-links'))e.setAttribute('data-rb-highlight-links',v);if(v=l.getItem('rb-left-align'))e.setAttribute('data-rb-left-align',v);if(v=l.getItem('rb-accent'))e.setAttribute('data-rb-accent',v);if(v=l.getItem('rb-layout-compact'))e.setAttribute('data-rb-layout','compact');if(v=l.getItem('rb-simple-bg'))e.setAttribute('data-rb-simple-bg',v);if(v=l.getItem('rb-sysfont'))e.setAttribute('data-rb-sysfont',v);if(v=l.getItem('rb-no-radarino'))e.setAttribute('data-rb-no-radarino',v);}catch(_){}})();
+</script>
+{% if use_search %}<link rel="stylesheet" href="{{ bp }}/vendor/leaflet/leaflet.css">
+{% endif %}<link rel="stylesheet" href="{{ bp }}/css/tokens.css?v={{ asset_v }}" fetchpriority="high">
+<link rel="stylesheet" href="{{ bp }}/css/base.css?v={{ asset_v }}" fetchpriority="high">
+<link rel="stylesheet" href="{{ bp }}/css/components.css?v={{ asset_v }}">
+<link rel="stylesheet" href="{{ bp }}/css/tutorial.css?v={{ asset_v }}">
+<link rel="stylesheet" href="{{ bp }}/css/pages.css?v={{ asset_v }}">
+{% block extra_styles %}{% endblock %}
+<script defer src="{{ bp }}/js/state.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/utils.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/ui-feedback.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/data-loader.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/chart-trend-engine.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/chart-trend-interactions.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/sparklines.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/render-prices.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/render-top3.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/nav.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/theme.js?v={{ asset_v }}"></script>
+{% if use_search %}<script defer src="{{ bp }}/js/ui-input.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/vendor/leaflet/leaflet.min.js"></script>
+<script defer src="{{ bp }}/js/favorites.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/search.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/recent-searches.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/focus.js?v={{ asset_v }}"></script>
+  <script defer src="{{ bp }}/js/assistant.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/sheet.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/map.js?v={{ asset_v }}"></script>{% endif %}
+<script defer src="{{ bp }}/js/tutorial.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/timeline.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/render-classifica.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/bg-effects.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/app.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/pwa-install.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/page-transition.js?v={{ asset_v }}"></script>
+{% block extra_scripts %}{% endblock %}
+{% block extra_head %}{% endblock %}
+{% if breadcrumbs is defined and breadcrumbs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {% for bc in breadcrumbs %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": {{ bc.name | tojson }},
+      "item": {{ bc.url | tojson }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+
+<!-- Background effects -->
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"><canvas id="bgGridCanvas" class="bg-grid-beams" aria-hidden="true"></canvas></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<!-- Mobile nav overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- NAVIGATION -->
+{% include '_partials/navbar.html.j2' %}
+
+<main id="main-content">
+{% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+{% include '_partials/footer.html.j2' %}
+
+<!-- Theme toggle (floating) -->
+<button class="theme-toggle" id="themeToggle" aria-label="Cambia tema" title="Cambia tema">
+  <svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  <svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.4" y1="5.4" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="18.6" y2="18.6"/><line x1="5.4" y1="18.6" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="18.6" y2="5.4"/></svg>
+</button>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Torna su">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+</button>
+
+{% block page_dialogs %}{% endblock %}
+
+</body>
+</html>

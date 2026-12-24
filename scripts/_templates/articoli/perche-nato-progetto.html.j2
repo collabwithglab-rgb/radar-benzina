@@ -1,0 +1,99 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+{% include '_partials/nota-newsletter.html.j2' %}
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>L'intuizione e il problema</h2>
+
+  <p>Tutto è partito da un bisogno semplice: <strong>sapere quanto costa la benzina vicino a me, senza perdere tempo</strong>.</p>
+
+  <p>Le alternative sul mercato esistevano già, certo. Ma dopo averle provate, il quadro era sempre lo stesso: app lente, interfacce macchinose, banner pubblicitari ovunque e, soprattutto, un <strong>login obbligatorio</strong> prima ancora di poter consultare un singolo prezzo. Una frizione inutile per un'operazione che dovrebbe richiedere dieci secondi.</p>
+
+  <p>Così, con la mentalità di chi preferisce costruire piuttosto che lamentarsi, ho deciso di farlo da solo. Il primissimo prototipo non era nemmeno un sito: era una <strong>semplice newsletter automatica</strong>. Un messaggio che arrivava ogni mattina con i prezzi dei distributori nella mia zona, estratti direttamente dai dati ufficiali del <a href="/#faq-fonte-dati" class="xlink">MIMIT</a> (Ministero delle Imprese e del Made in Italy). Nessun fronzolo, nessuna registrazione complessa. Solo i dati che servivano.</p>
+
+  <figure class="article-figure">
+    <img src="/img/blog/newsletter-prototype.jpg" alt="Screenshot del primissimo prototipo della newsletter Radar Benzina, con i prezzi di benzina e gasolio per Acireale" class="article-img" loading="lazy">
+    <figcaption class="article-figcaption">Il primissimo prototipo della newsletter, marzo 2026. Niente grafica, solo dati grezzi direttamente nella casella di posta.</figcaption>
+  </figure>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>La validazione e i primi utenti</h2>
+
+  <p>Quello che è iniziato come un progetto personale ha preso una piega diversa molto in fretta. Bastava parlarne con amici e colleghi per rendersi conto di un dettaglio fondamentale: <strong>il problema non era solo mio</strong>.</p>
+
+  <p>Molti non conoscevano affatto l'esistenza di app per confrontare i prezzi del carburante; altri le conoscevano, ma le evitavano per le stesse ragioni che mi avevano spinto a cercare un'alternativa. Troppi passaggi, troppa pubblicità, troppo poco valore in cambio del proprio tempo (e dei propri dati).</p>
+
+  <p>A quel punto la direzione era chiara: costruire un'alternativa <strong>proprietaria, indipendente e gratuita al 100%</strong>. La newsletter ha iniziato a crescere in modo organico, e con essa le richieste: <em>"Puoi aggiungere anche la mia zona?"</em>, <em>"A Palermo funziona?"</em>, <em>"E per Siracusa?"</em>. Ogni nuova zona geografica aggiunta era una risposta diretta a una richiesta reale.</p>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Dalla newsletter al sito web</h2>
+
+  <p>Con l'aumentare degli utenti, il formato della newsletter ha iniziato a mostrare i suoi limiti. Leggere un lungo elenco statico di comuni e prezzi andava bene per cinque persone, ma non scalava. Il bisogno emergente era diverso: una vera <strong>comodità spaziale</strong>.</p>
+
+  <p>Poter vedere i distributori <strong>esattamente intorno alla propria posizione</strong>, senza dover scorrere una lista alla ricerca del proprio comune. Una ricerca geolocalizzata, immediata, su mappa.</p>
+
+  <p>Da lì è nato il sito che vedete oggi: <strong><a href="/" class="xlink">Radar Benzina</a></strong>. Una piattaforma web pensata per essere rapida, pulita e senza nessun tipo di registrazione. Ogni sezione (dalla <a href="/#ricerca" class="xlink">ricerca</a> alla <a href="/classifica.html" class="xlink">classifica</a>, dal <a href="/trend.html" class="xlink">trend</a> ai report giornalieri) è stata progettata con un unico obiettivo: <strong>dare il dato giusto nel minor tempo possibile</strong>.</p>
+
+  <p>La newsletter ha continuato a funzionare per mesi, ogni mattina alle 8:30, per chi preferiva ricevere il report in casella. <a href="/#faq-newsletter" class="xlink">A dicembre 2026 l'ho chiusa</a>, ma il sito va avanti.</p>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Le sfide tecniche</h2>
+
+  <p class="article-teaser-intro">Dietro un'interfaccia semplice ci sono settimane di lavoro su problemi tutt'altro che banali. Ecco un assaggio delle sfide principali; ognuna avrà un articolo dedicato qui sul blog.</p>
+
+  <div class="article-challenge-grid">
+    <div class="article-challenge">
+      <div class="article-challenge-icon">☁️</div>
+      <h3 class="article-challenge-title"><a href="/articoli/architettura-serverless-zero-costi.html" class="xlink" style="text-decoration: none; color: inherit;">Architettura Serverless</a></h3>
+      <p class="article-challenge-desc"><a href="/#come-funziona" class="xlink">Pipeline su <code>GitHub Actions</code></a>, frontend su <code>Vercel</code>, zero costi.</p>
+      <a href="/articoli/architettura-serverless-zero-costi.html" class="blog-card-article-link" style="margin-top: 16px;">Leggi articolo completo <span class="blog-card-article-arrow">&rarr;</span></a>
+    </div>
+
+    <div class="article-challenge">
+      <div class="article-challenge-icon">📬</div>
+      <h3 class="article-challenge-title"><a href="/articoli/gestione-utenti-stateless.html" class="xlink" style="text-decoration: none; color: inherit;">Gestione utenti</a></h3>
+      <p class="article-challenge-desc">L'integrazione fluida dell'iscrizione alla newsletter direttamente dentro il sito, con un sistema di <a href="/articoli/gestione-utenti-stateless.html" class="xlink"><code>double opt-in</code> completamente <code>stateless</code></a>, senza database.</p>
+      <a href="/articoli/gestione-utenti-stateless.html" class="blog-card-article-link" style="margin-top: 16px;">Leggi articolo completo <span class="blog-card-article-arrow">&rarr;</span></a>
+    </div>
+
+    <div class="article-challenge">
+      <div class="article-challenge-icon">🛡️</div>
+      <h3 class="article-challenge-title"><a href="/articoli/sicurezza-anti-bot.html" class="xlink" style="text-decoration: none; color: inherit;">Sicurezza anti-bot</a></h3>
+      <p class="article-challenge-desc">L'implementazione di <code>CAPTCHA</code>, <code>rate limiting</code> e protezione <code>HMAC</code> per difendere le risorse da abusi automatizzati. Nessun dato utente esposto, nessun compromesso.</p>
+      <a href="/articoli/sicurezza-anti-bot.html" class="blog-card-article-link" style="margin-top: 16px;">Leggi articolo completo <span class="blog-card-article-arrow">&rarr;</span></a>
+    </div>
+
+    <div class="article-challenge">
+      <div class="article-challenge-icon">⚡</div>
+      <h3 class="article-challenge-title"><a href="/articoli/ottimizzazione-costi-api.html" class="xlink" style="text-decoration: none; color: inherit;">Ottimizzazione dei costi</a></h3>
+      <p class="article-challenge-desc">Il bilanciamento chirurgico di API e task automatizzati per aggiornare i prezzi quotidianamente mantenendo a zero i costi e il consumo di crediti. Ogni richiesta conta.</p>
+      <a href="/articoli/ottimizzazione-costi-api.html" class="blog-card-article-link" style="margin-top: 16px;">Leggi articolo completo <span class="blog-card-article-arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>Il bilancio e la missione</h2>
+
+  <p>Ad oggi, Radar Benzina rappresenta <strong>oltre due mesi di sviluppo</strong> e iterazioni continue. Ogni dettaglio, dall'<a href="/#faq-anomalia" class="xlink">algoritmo di rilevamento anomalie</a> dei prezzi alla micro-animazione di un bottone, è stato pensato, testato e ripensato.</p>
+
+  <p>Ma il motore principale dietro queste ore di codice non è solo offrire un servizio utile. C'è un obiettivo più grande, più personale: <strong>fare networking</strong>. Conoscere altre persone con la stessa <em>voglia di fare</em>, confrontarsi con altri sviluppatori e creatori, imparare da chi ha affrontato sfide simili in modi diversi.</p>
+
+  <p>Per chi non mi conoscesse: mi chiamo <strong>Giuseppe Pappalardo</strong>, classe 2004. Al momento della scrittura di questo articolo sono al terzo anno di <strong>Economia Aziendale</strong> all'università. Radar Benzina è nato nel tempo libero tra un esame e l'altro, alimentato dalla curiosità e dalla convinzione che un buon progetto possa aprire porte che un curriculum da solo non aprirebbe mai.</p>
+
+  <p>A tutti gli utenti che stanno già utilizzando e apprezzando il progetto: <strong>grazie davvero</strong>. Ogni feedback, ogni segnalazione, ogni richiesta di una nuova zona è una conferma che questo lavoro ha un senso.</p>
+
+  <div class="article-closing-cta">
+    <p>Le idee per il futuro sono ancora tante: ci sono funzionalità in cantiere, miglioramenti da implementare e nuove sfide tecniche da raccontare. Il progetto è in <strong>continuo sviluppo</strong>, passa ogni tanto dal <a href="/blog.html">blog</a> per rimanere aggiornato sulle ultime novità! 🚀</p>
+  </div>
+</section>
+
+{% endblock %}

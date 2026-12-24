@@ -1,0 +1,153 @@
+{% extends "_base.html.j2" %}
+{% block content %}
+
+<div class="container" style="padding-top:100px; padding-bottom:24px;">
+  <a href="/" class="back-link">&#8592; Torna alla home</a>
+</div>
+
+<!-- RADARINO BANNER -->
+<div class="container">
+  {% set id = 'blog' %}
+{% set radarino_messages = [
+    "Sapevi che questo progetto è nato per frustrazione? 😅 Ero stanco di app piene di pubblicità e dati vecchi. Ho scritto un articoletto su come tutto ha avuto inizio.<br><br><a href='/articoli/perche-nato-progetto.html' class='sa-link sa-btn-patch'>Leggi le origini</a>",
+    "Come fa un sito del genere a costare zero euro al mese? ☁️ Semplice: non abbiamo server! Usiamo un'architettura 'Serverless' che si accende solo quando serve. Ti spiego il trucco qui.<br><br><a href='/articoli/architettura-serverless-zero-costi.html' class='sa-link sa-btn-patch'>L'Architettura Serverless</a>",
+    "Odio i Captcha con i semafori. 🚦 Quando c'era la newsletter la proteggevo con un controllo anti-bot quasi invisibile. Oggi non serve più, ma ho raccontato come funzionava.<br><br><a href='/articoli/sicurezza-anti-bot.html' class='sa-link sa-btn-patch'>Leggi com'era fatto</a>",
+    "Non ti sei mai registrato eppure mi ricordo se preferisci il tema Scuro o Chiaro. Come faccio? 🧠 Sfrutto la memoria locale del tuo telefono (Stateless). Niente database, totale privacy.<br><br><a href='/articoli/accessibilita-e-area-personale.html' class='sa-link sa-btn-patch'>Come funziona lo Stateless?</a>",
+    "Il Ministero ci mette a disposizione i dati gratis. 🇮🇹 Ma scaricarli e pulirli senza far bloccare i server è stata una vera sfida! Se sei un nerd o un programmatore, questa lettura ti piacerà.<br><br><a href='/articoli/ottimizzazione-costi-api.html' class='sa-link sa-btn-patch'>Ottimizzazione API</a>",
+    "Siamo primi su Google per la benzina in Sicilia? 🚀 Forse non ancora, ma ci stiamo lavorando. Ho scritto un diario sulle nostre sfide SEO per farci trovare dagli automobilisti siciliani.<br><br><a href='/articoli/sfida-seo-radar-benzina.html' class='sa-link sa-btn-patch'>Le Sfide SEO</a>",
+    "Hai notato il box 'Area Personale'? 📱 Sembra l'impostazione di una vera App nativa, ma è tutto costruito sul web. Ti svelo come abbiamo progettato quell'interfaccia a zero latenza.<br><br><a href='/articoli/accessibilita-e-area-personale.html' class='sa-link sa-btn-patch'>Design dell'Area Personale</a>",
+    "Vuoi sapere come ragiona il mio cervello? 🤖 Ho una guida che spiega esattamente come scarto i prezzi finti, come calcolo le mediane e come assegno i bollini verdi.<br><br><a href='/articoli/come-funziona-radarino.html' class='sa-link sa-btn-patch'>Il cervello di Radarino</a>",
+    "Non ti interessano le chiacchiere e vuoi solo vedere le novità tecniche del sito? 🛠️ Clicca qui sotto e filtrerò istantaneamente tutti i log degli aggiornamenti.<br><br><button onclick=\"document.getElementById('btnFilterPatch').click(); document.getElementById('blogFilters').scrollIntoView({behavior: 'smooth', block: 'start'})\" class='sa-link sa-btn-patch-viola'>Filtra le Patch</button>",
+    "Amo la trasparenza. 🔍 Ogni volta che correggo un bug o aggiungo una funzione, pubblico una 'Patch Note' in questo Diario. Puoi leggerle tutte attivando l'apposito filtro.<br><br><button onclick=\"document.getElementById('btnFilterPatch').click(); document.getElementById('blogFilters').scrollIntoView({behavior: 'smooth', block: 'start'})\" class='sa-link sa-btn-patch'>Guarda il Changelog</button>",
+    "Se la barra qui sopra è verde, significa che non ci sono intoppi. Se è rossa, probabilmente il Ministero è in ritardo con i dati! 🚨 Trovi tutti i dettagli tecnici nel nostro blog.<br><br><a href='/articoli/come-funziona-radarino.html' class='sa-link sa-btn-patch'>Come gestiamo le crisi</a>",
+    "Cerchi notizie fresche sui carburanti o vuoi solo leggere guide tecniche? 📰 Usa le 'pillole' di filtro qui sotto. Il sito nasconderà magicamente tutto il resto senza ricaricare la pagina.<br><br><button onclick=\"document.getElementById('blogFilters').scrollIntoView({behavior: 'smooth', block: 'start'})\" class='sa-link sa-btn-patch'>Usa i Filtri</button>",
+    "Sono così leggero che l'intera pagina del Blog pesa meno di un'immagine scaricata da WhatsApp! 🪶 È questo il segreto per farti navigare fluidamente anche in autostrada con una tacca di 3G.<br><br><a href='/articoli/architettura-serverless-zero-costi.html' class='sa-link sa-btn-patch'>L'ossessione per la leggerezza</a>",
+    "A differenza di altri siti, noi non rubiamo i testi per fare numero. ✍️ Ogni articolo che trovi qui sotto l'ho scritto io, Giuseppe, basandomi sul codice reale che fa girare la baracca.<br><br><button onclick=\"document.getElementById('btnFilterArticoli').click(); document.getElementById('blogFilters').scrollIntoView({behavior: 'smooth', block: 'start'})\" class='sa-link sa-btn-patch'>Filtra per Articoli</button>",
+    "Hai un vecchio smartphone e temi che le mie animazioni lo blocchino? 🥵 Vai in Area Personale e disattiva tutto: il sito tornerà nudo, crudo e fulmineo. Accessibilità prima di tutto.<br><br><a href='/articoli/accessibilita-e-area-personale.html' class='sa-link sa-btn-patch'>Come curiamo l'accessibilità</a>",
+    "Scommetto che odi i furbetti che mettono la benzina a 9€ solo per fare click-bait. 🛑 Anche io! Nell'articolo su come funziono ti spiego esattamente l'algoritmo che uso per ignorarli.<br><br><a href='/articoli/come-funziona-radarino.html' class='sa-link sa-btn-patch'>Leggi come li blocco</a>",
+    "Se non sai da dove iniziare, ti consiglio l'articolo sulle nostre origini. ☕ Prenditi un caffè e scopri come un piccolo esperimento è diventato il radar dei prezzi siciliani.<br><br><a href='/articoli/perche-nato-progetto.html' class='sa-link sa-btn-patch'>Le origini del Radar</a>",
+    "Il vero eroe di questo progetto è il sistema di 'caching'. 🧊 Praticamente congelo i prezzi calcolati una volta al giorno e li distribuisco in giro per il mondo. Così, quando entri, trovi tutto già pronto!<br><br><a href='/articoli/ottimizzazione-costi-api.html' class='sa-link sa-btn-patch'>Scopri il Caching</a>",
+    "Il codice di Radar Benzina ora è pubblico! 🔓 Puoi leggere come calcolo i prezzi, controllare che i conti tornino o creare la tua versione. Nello stesso articolo racconto anche perché ho chiuso la newsletter.<br><br><a href='/articoli/addio-newsletter.html' class='sa-link sa-btn-patch'>Leggi l'articolo</a>",
+    "In futuro avremo una sezione 'Notizie' con aggiornamenti flash sul mondo auto. 🚗 Per ora puoi filtrare il nostro storico tecnico o leggere le guide. Rimani sintonizzato!<br><br><button onclick=\"document.getElementById('blogFilters').scrollIntoView({behavior: 'smooth', block: 'start'})\" class='sa-link sa-btn-patch'>Esplora il Diario</button>",
+    "Questo Blog non ha commenti per un motivo: odio lo spam! 🚫 Se hai idee geniali o vuoi segnalare un bug, usa la pagina di Supporto. Leggo tutte le email personalmente.<br><br><a href='/supporto.html' class='sa-link sa-btn-patch'>Vai al Supporto</a>"
+] %}
+  {% include '_partials/radarino-banner.html.j2' %}
+</div>
+
+<section class="section" style="padding-top:24px; padding-bottom:0;">
+  <div class="container container-narrow" style="text-align:center;padding-bottom:24px">
+    <div class="section-tag">Blog</div>
+    <h1 class="page-title">Diario di bordo</h1>
+    <p class="page-subtitle">Articoli, insight e aggiornamenti dal progetto Radar Benzina.</p>
+  </div>
+</section>
+
+
+<!-- FILTRI -->
+<section class="container" style="padding-bottom:24px">
+  <div class="blog-filters" id="blogFilters" role="tablist" aria-label="Filtra per categoria">
+    <button class="blog-pill active" data-category="tutto" role="tab" aria-selected="true">Tutto</button>
+    <button class="blog-pill" data-category="notizie" role="tab" aria-selected="false">Notizie</button>
+    <button class="blog-pill" data-category="articoli" role="tab" aria-selected="false" id="btnFilterArticoli">Articoli</button>
+    <button class="blog-pill" data-category="patch" role="tab" aria-selected="false" id="btnFilterPatch">Patch</button>
+  </div>
+  <p class="blog-count" id="blogCount" aria-live="polite"></p>
+</section>
+
+<!-- BACHECA —  patch auto da patches.json + articoli manuali -->
+<section class="container" style="padding-bottom:80px; min-height: 60vh;">
+  <div class="blog-grid" id="blogGrid">
+
+    {# ── ARTICOLI PINNED ── #}
+    {% for a in articles if a.get('pinned') %}
+    <article class="blog-card blog-card--article blog-card--pinned" id="{{ a.id }}" data-category="articoli">
+      <div class="blog-card-pin-badge" title="Articolo Fissato">📌</div>
+      <div class="blog-card-header">
+        <span class="blog-tag blog-tag-articoli">Articolo</span>
+      </div>
+      <h2 class="blog-card-title">{{ a.title }}</h2>
+      <p class="blog-card-excerpt">{{ a.excerpt }}</p>
+      <a href="{{ a.url }}" class="blog-card-article-link">Leggi articolo completo <span class="blog-card-article-arrow">&rarr;</span></a>
+    </article>
+    {% endfor %}
+
+    {# ── ARTICOLI (da blog/articles.json) ── #}
+    {% for a in articles if not a.get('pinned') %}
+    <article class="blog-card blog-card--article" id="{{ a.id }}" data-category="articoli">
+      <div class="blog-card-header">
+        <span class="blog-tag blog-tag-articoli">Articolo</span>
+      </div>
+      <h2 class="blog-card-title">{{ a.title }}</h2>
+      <p class="blog-card-excerpt">{{ a.excerpt }}</p>
+      <a href="{{ a.url }}" class="blog-card-article-link">Leggi articolo completo <span class="blog-card-article-arrow">&rarr;</span></a>
+    </article>
+    {% endfor %}
+
+    {# ── PATCH CARDS (auto-generate da blog/patches.json) ── #}
+    {% for p in patches %}
+    <article class="blog-card" id="{{ p.id }}" data-category="patch">
+      <div class="blog-card-header">
+        <span class="blog-tag blog-tag-patch">Patch</span>
+        <time class="blog-card-date" datetime="{{ p.date }}">{{ p.date_display }}</time>
+      </div>
+      <h2 class="blog-card-title">v{{ p.version }} — {{ p.title }}</h2>
+      <p class="blog-card-excerpt">{{ p.excerpt }}</p>
+      <details class="blog-card-details">
+        <summary class="blog-card-readmore"><span>Leggi tutto</span><svg class="blog-card-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></summary>
+        <div class="blog-card-body">
+          {% for paragraph in p.body %}
+          <p>{{ paragraph | safe }}</p>
+          {% endfor %}
+          {% if p.changes %}
+          <ul class="blog-patch-changes">
+            {% for c in p.changes %}
+            <li><span class="blog-patch-type blog-patch-{{ c.type }}">{{ c.type }}</span> {{ c.summary | safe }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </details>
+    </article>
+    {% endfor %}
+
+  </div>
+
+  <!-- Controlli di paginazione JS -->
+  <div class="blog-pagination" id="blogPagination" hidden>
+    <button class="blog-page-arrow" id="blogPagePrev" aria-label="Pagina precedente" disabled>&larr;</button>
+    <div class="blog-page-dots" id="blogPageDots"></div>
+    <button class="blog-page-arrow" id="blogPageNext" aria-label="Pagina successiva">&rarr;</button>
+  </div>
+
+  <!-- Empty state (nessuna card corrisponde al filtro) -->
+  <div class="blog-empty" id="blogEmpty" hidden>
+    <div class="blog-empty-icon">🔍</div>
+    <p>Nessun articolo in questa categoria.</p>
+  </div>
+
+  <!-- Coming soon: Notizie (mostrato via JS quando tab attivo) -->
+  <div id="blogCsNotizie" class="blog-cs-section" hidden>
+    <div class="blog-coming-soon">
+      <div class="blog-cs-icon">📰</div>
+      <p class="blog-cs-label">Notizie in arrivo</p>
+      <p class="blog-cs-sub">Aggiornamenti dal mondo del carburante in Sicilia. Torna presto.</p>
+    </div>
+  </div>
+
+  <!-- Coming soon: Articoli (mostrato solo se non ci sono articoli) -->
+  {% if not articles %}
+  <div id="blogCsArticoli" class="blog-cs-section" hidden>
+    <div class="blog-coming-soon">
+      <div class="blog-cs-icon">✍️</div>
+      <p class="blog-cs-label">Articoli in arrivo</p>
+      <p class="blog-cs-sub">Analisi, insight e approfondimenti sul progetto. Torna presto.</p>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script defer src="{{ bp }}/js/blog.js?v={{ asset_v }}"></script>
+{% endblock %}

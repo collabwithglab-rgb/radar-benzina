@@ -1,0 +1,75 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+{% include '_partials/nota-newsletter.html.j2' %}
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>Il Paradigma "Zero-Cost Serverless"</h2>
+
+  <p>Quando ho iniziato a progettare <a href="/" class="xlink">Radar Benzina</a>, avevo un vincolo fondamentale: <strong>doveva costare zero</strong>. Non volevo server da mantenere, istanze database da pagare mensilmente, o servizi cloud che potessero scalare improvvisamente generando fatture a sorpresa.</p>
+
+  <p>L'approccio tradizionale per un progetto del genere prevede solitamente un server <code>VPS</code> (es. <code>DigitalOcean</code> o <code>AWS EC2</code>) che esegue un <code>cronjob</code>, scarica i dati, li salva in un database relazionale (come <code>PostgreSQL</code>) e un <code>backend API</code> che serve quei dati al frontend. Questo approccio è solido, ma comporta costi fissi.</p>
+
+  <p>Ho quindi optato per un'architettura <strong>100% serverless e statica</strong>, sfruttando strumenti gratuiti per sviluppatori con un'efficienza chirurgica. Nessun database, nessun backend sempre attivo.</p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>Il "Backend": GitHub Actions</h2>
+
+  <p>Il cuore pulsante del progetto è un singolo file <code>YAML</code>: <code>orologio.yml</code>. Invece di usare <code>GitHub Actions</code> solo per la <code>Continuous Integration (CI/CD)</code>, lo utilizzo come un vero e proprio <strong><a href="/#come-funziona" class="xlink"><code>cronjob</code> schedulato</a></strong>.</p>
+
+  <p>Ogni giorno (più avvii programmati dalle 9, che però possono slittare di qualche ora), <code>GitHub Actions</code> avvia un runner <code>Ubuntu</code>. Questo runner installa <code>Python 3.12</code> (una scelta specifica per migliorare l'efficienza rispetto alle versioni precedenti) ed esegue il mio script principale <code>main.py</code>.</p>
+  
+  <p>Lo script si occupa di:</p>
+  <ul>
+    <li>Scaricare i file aperti (Open Data) dal Ministero (<code>MIMIT</code>).</li>
+    <li>Calcolare la <a href="/classifica.html">classifica dei prezzi</a> e le <a href="/trend.html">statistiche regionali</a>.</li>
+    <li>Segnalare le anomalie, senza cancellarle, tramite calcolo statistico dell'<code>IQR</code>.</li>
+    <li>Inviare le email automatizzate agli iscritti della newsletter (<a href="/articoli/addio-newsletter.html" class="xlink-blog">fino a dicembre 2026</a>).</li>
+  </ul>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Lo Storage: Git come Database</h2>
+
+  <p>Se non c'è un database, dove vengono salvati i dati? La risposta è: <strong>direttamente nel repository Git</strong>.</p>
+
+  <p>Alla fine dell'esecuzione dello script, i dati puliti e aggregati vengono salvati in file <code>JSON</code> statici (es. <code>public/data.json</code> e <code>public/sicilia_completa.json</code>) e file <code>CSV</code> per lo storico. Lo stesso workflow di <code>GitHub Actions</code> fa un semplice <code>git commit</code> e <code>git push</code> di questi file nel branch principale.</p>
+
+  <div class="article-challenge-grid">
+    <div class="article-challenge" style="flex: 1; text-align: center;">
+      <h3 class="article-challenge-title" style="margin-bottom: 0;">Flusso Dati</h3>
+      <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+        MIMIT Data ➔ GitHub Actions (Python) ➔ JSON Files ➔ Git Push ➔ Vercel Deploy
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Il Frontend: Vercel e Static Generation</h2>
+
+  <p>Ogni volta che <code>GitHub Actions</code> fa il push dei nuovi dati <code>JSON</code>, <strong><code>Vercel</code> intercetta il commit</strong>. In automatico, <code>Vercel</code> ricostruisce il sito servendo direttamente i file statici sulla sua <code>Edge Network</code> globale.</p>
+
+  <p>L'interfaccia utente (<code>HTML</code>, <code>CSS vanilla</code>, e <code>JavaScript</code>) non fa altro che leggere questi file <code>JSON</code> statici. Non ci sono chiamate <code>API</code> verso un backend lento: il caricamento dei dati è istantaneo, sfruttando la cache dei <code>CDN</code> di <code>Vercel</code>.</p>
+  
+  <p>Questo approccio ha due vantaggi enormi: una <strong>velocità di caricamento fulminea</strong> per gli utenti e <strong>nessuna superficie d'attacco</strong> sul backend, essendo composto solo da file statici pubblici.</p>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>Considerazioni sulla sicurezza e scalabilità</h2>
+
+  <p>Sebbene il progetto sia open, i <em>secrets</em> (come, ai tempi della newsletter, le password per l'invio delle email o le chiavi <code>HMAC</code>) erano custoditi in modo sicuro all'interno dei <strong><code>GitHub Secrets</code></strong>. Oggi non ne serve più nessuno, e nel codice sorgente non ci sono informazioni sensibili.</p>
+
+  <p>Questo paradigma <code>Zero-Cost Serverless</code> dimostra che per molti progetti di automazione dati non è necessario noleggiare macchine virtuali. Sfruttando creativamente l'integrazione tra <code>GitHub Actions</code> e l'hosting statico, è possibile creare pipeline robuste, scalabili e soprattutto <strong>completamente gratuite</strong>.</p>
+
+  <div class="article-closing-cta">
+    <p>Questo è solo il primo pilastro tecnico di Radar Benzina. Nel prossimo articolo, approfondiremo una sfida ancora più intrigante: <strong><a href="/articoli/gestione-utenti-stateless.html" class="xlink">come gestire un sistema di utenti (double opt-in) senza possedere alcun database</a></strong>. Resta sintonizzato! 🚀</p>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "articolo.html.j2" %}
+{% block article_body %}
+
+<!-- SEZIONE 1 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">01</span>Costruire non basta: il problema della "scopribilità"</h2>
+
+  <p>Quando sviluppi un prodotto utile, la prima illusione in cui cadi è: <em>"È così comodo che la gente lo troverà da sola"</em>. Purtroppo, Internet non funziona così. Puoi costruire il miglior servizio del mondo, veloce, senza pubblicità e con dati precisi al millesimo, ma se i motori di ricerca non sanno che esisti, sarai invisibile.</p>
+
+  <p>Fin dal giorno uno, <a href="/" class="xlink">Radar Benzina</a> ha avuto un'anima tecnica: <a href="/#come-funziona" class="xlink">pipeline automatizzate</a>, calcoli statistici complessi e architettura serverless. Ma per far sì che il progetto crescesse organicamente e potesse essere letto "anche tra 2 anni", avevo bisogno di fare un passo indietro e tradurre tutto questo in una lingua che Google potesse comprendere senza sforzo. È iniziata così la mia sfida con la SEO (Search Engine Optimization).</p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">02</span>Parlare la lingua dei motori: JSON-LD e Dati Strutturati</h2>
+
+  <p>Il primo grande scoglio tecnico è stato spiegare ai crawler cosa ci fosse esattamente dentro le pagine del sito. Non bastava mostrare un prezzo in un bel contenitore HTML; dovevo etichettare quel dato in modo inequivocabile.</p>
+
+  <p>Ho quindi implementato massicciamente i <strong>dati strutturati in formato <code>JSON-LD</code></strong>. Questo significa che sotto il "cofano" di ogni pagina, Google legge una mappa precisa: sa che la Homepage non è solo una pagina web, ma un <em>Dataset</em> aggiornato quotidianamente. Sa che le <a href="/#faq" class="xlink">FAQ</a> non sono solo testo, ma risposte strutturate pronte per essere mostrate nei risultati di ricerca. Persino la navigazione (i famosi "breadcrumbs") è stata codificata matematicamente.</p>
+  
+  <p>L'approccio è stato chirurgico: zero plugin, zero codice inutile. Solo iniezioni pure nei template <code>Jinja2</code>, mantenendo il peso delle pagine prossimo allo zero assoluto.</p>
+</section>
+
+<!-- SEZIONE 3 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">03</span>Automazione a costo zero: la Sitemap Dinamica</h2>
+
+  <p>Uno dei vincoli principali di Radar Benzina è sempre stato chiaro: <strong>mantenere i costi infrastrutturali a zero</strong>, sfruttando strumenti open-source e servizi gratuiti per la community. Non volevamo abbonamenti a costosi crawler esterni per generare la mappa del sito.</p>
+
+  <p>La soluzione? Integrare la generazione della <code>sitemap.xml</code> direttamente all'interno del ciclo di build in <code>Python</code>. Ogni volta che il sistema riceve nuovi dati dal MIMIT, o ogni volta che pubblichiamo un articolo come questo, lo script analizza autonomamente i file, calcola le date di ultimo aggiornamento e "sputa" fuori una sitemap perfetta, pronta per essere digerita da Google Search Console.</p>
+
+  <p>È un paradigma in cui l'ottimizzazione SEO non è un'attività manuale o un pensiero successivo, ma una parte integrante del <strong>codice stesso</strong>.</p>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">04</span>Performance e Accessibilità come segnali di qualità</h2>
+
+  <p>Oggi la SEO non è più solo questione di "inserire le parole chiave giuste". Google premia i siti che rispettano l'utente (i cosiddetti <em>Core Web Vitals</em>). Visto che il sito non ha pubblicità o tracciatori esterni che rallentano la pagina, partivo avvantaggiato, ma ho voluto spingere l'acceleratore.</p>
+
+  <p>Ho configurato policy di caching aggressive (headers <code>Cache-Control</code>) per i file statici, alleggerendo il carico sia sui dispositivi mobili che sui server. Ho inoltre curato i dettagli dell'<strong>accessibilità</strong>: i grafici storici (nella <a href="/trend.html" class="xlink">pagina andamento</a>) ora contengono un fallback testuale per chi naviga con screen reader, e tutti i pulsanti sono navigabili da tastiera. Un sito accessibile e veloce è un sito che i motori di ricerca amano proporre.</p>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="article-section">
+  <h2 class="article-h2"><span class="article-h2-num">05</span>L'impatto reale: una maratona, non uno sprint</h2>
+
+  <p>La parte più difficile della SEO è l'attesa. A differenza di una campagna a pagamento in cui vedi i risultati in dieci minuti, l'ottimizzazione organica è come piantare un albero: richiede tempo per mettere radici, ma una volta cresciuto, lavora per te gratuitamente, ogni singolo giorno.</p>
+
+  <p>Grazie all'infrastruttura tecnica che ho appena completato, <a href="/" class="xlink">Radar Benzina</a> non è più solo una comoda web-app "nascosta" su un link. Ora è un'entità strutturata che intercetta i bisogni reali (chi cerca il risparmio, chi cerca le anomalie nei prezzi del carburante) e li trasforma in visite qualificate e organiche.</p>
+  
+  <p>Questo è solo uno dei tanti <a href="/blog.html">diari di bordo</a>. Le sfide tecniche dietro le quinte non si fermano, ma sapere che ogni riga di codice ora contribuirà a farci trovare da migliaia di potenziali utenti... be', è la spinta migliore per continuare a costruire. 🚀</p>
+</section>
+{% endblock %}

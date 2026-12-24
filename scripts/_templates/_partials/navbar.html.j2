@@ -1,0 +1,26 @@
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand"><span>&#9981;</span> Radar Benzina</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <button class="nav-close" id="navClose" aria-label="Chiudi menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/blog.html"{% if active_nav == 'blog' %} class="nav-blog-pill nav-active"{% else %} class="nav-blog-pill"{% endif %}>Blog</a></li>
+      <li><a href="/#ricerca">Cerca</a></li>
+      <li><a href="/classifica.html"{% if active_nav == 'classifica' %} class="nav-active"{% endif %}>Classifica</a></li>
+      <li><a href="/trend.html"{% if active_nav == 'trend' %} class="nav-active"{% endif %}>Trend</a></li>
+      <li><a href="/#come-funziona">Come funziona</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/accessibilita.html"{% if active_nav == 'accessibilita' %} class="nav-active"{% endif %}>Area Personale</a></li>
+      <li><a href="/supporto.html">Supporto <span class="nav-mobile-robot" aria-hidden="true">🤖</span></a></li>
+      <li><a href="/legale.html"{% if active_nav == 'legale' %} class="nav-active"{% endif %}>Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+<style>
+.nav-mobile-robot { display: inline-block; animation: radarinoJumpLoop 4s infinite ease-in-out; transform-origin: bottom center; margin-left: 6px; font-size: 1.1em; }
+@media (min-width: 900px) { .nav-mobile-robot { display: none !important; } }
+</style>
