@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-app-version="{{ app_version }}" data-app-build="{{ asset_v }}">
 <head>
 {% set bp = base_path | default('.') %}
 <meta charset="utf-8">
@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="{{ bp }}/css/components.css?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ bp }}/css/tutorial.css?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ bp }}/css/pages.css?v={{ asset_v }}">
+<link rel="stylesheet" href="{{ bp }}/css/pwa-update.css?v={{ asset_v }}">
 {% block extra_styles %}{% endblock %}
 <script defer src="{{ bp }}/js/state.js?v={{ asset_v }}"></script>
 <script defer src="{{ bp }}/js/utils.js?v={{ asset_v }}"></script>
@@ -76,6 +77,7 @@
 <script defer src="{{ bp }}/js/bg-effects.js?v={{ asset_v }}"></script>
 <script defer src="{{ bp }}/js/app.js?v={{ asset_v }}"></script>
 <script defer src="{{ bp }}/js/pwa-install.js?v={{ asset_v }}"></script>
+<script defer src="{{ bp }}/js/app-update.js?v={{ asset_v }}"></script>
 <script defer src="{{ bp }}/js/page-transition.js?v={{ asset_v }}"></script>
 {% block extra_scripts %}{% endblock %}
 {% block extra_head %}{% endblock %}

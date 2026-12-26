@@ -1,17 +1,26 @@
-const CACHE_NAME = 'rb-cache-v3';
+const CACHE_NAME = 'rb-cache-1.0.1-4e549a12';
 
 self.addEventListener('install', event => {
-  self.skipWaiting(); // Forza l'aggiornamento immediato all'installazione
+  // Il nuovo Service Worker resta in stato "waiting" finché l'utente non
+  // conferma l'aggiornamento dall'app installata (messaggio SKIP_WAITING)
+  // oppure non riapre tutte le schede chiuse.
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', event => {
-  // Pulisce eventuali cache vecchie
+  // Pulisce eventuali cache vecchie e prende subito il controllo dei client
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-    ))
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
-  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', event => {
@@ -21,6 +30,12 @@ self.addEventListener('fetch', event => {
   // Escludi richieste non-GET, non-HTTP e cross-origin (font, mappe, Tally)
   if (req.method !== 'GET' || !url.protocol.startsWith('http')) return;
   if (url.origin !== self.location.origin) return;
+
+  // 0. Controllo versione app -> Sempre rete (mai in cache SW)
+  if (url.pathname === '/version.json') {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
 
   // 1. Dati Sensibili (JSON) -> Network First
   // Garantisce che i prezzi siano SEMPRE aggiornati. Fallback alla cache solo se offline.

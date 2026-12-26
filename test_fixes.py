@@ -681,5 +681,48 @@ class TestServeAggiornare(unittest.TestCase):
         self.assertTrue(self._serve(23, None, None, 10))
 
 
+class TestAggiornamentiPWA(unittest.TestCase):
+    """v1.0.1: version.json, Service Worker, header Vercel e Area Personale allineati."""
+
+    def test_version_json_allineato(self):
+        import json
+        from core import config
+        v_path = Path("public/version.json")
+        self.assertTrue(v_path.exists(), "public/version.json mancante")
+        data = json.loads(v_path.read_text(encoding="utf-8"))
+        patches = json.loads(Path("blog/patches.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["version"], config.VERSIONE)
+        self.assertEqual(data["version"], patches[0]["version"])
+        self.assertTrue(data.get("build"))
+
+    def test_service_worker_skip_waiting_controllato(self):
+        import re
+        from core import config
+        sw = Path("public/sw.js").read_text(encoding="utf-8")
+        self.assertIn(f"const CACHE_NAME = 'rb-cache-{config.VERSIONE}-", sw)
+        self.assertIn("SKIP_WAITING", sw)
+        self.assertIn("/version.json", sw)
+        m_install = re.search(r"addEventListener\('install'[\s\S]*?\}\);", sw)
+        self.assertIsNotNone(m_install)
+        self.assertNotIn("skipWaiting()", m_install.group(0))
+
+    def test_vercel_headers_sw_e_version(self):
+        import json
+        vj = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+        by_src = {h["source"]: dict((x["key"], x["value"]) for x in h["headers"]) for h in vj.get("headers", [])}
+        self.assertIn("/sw.js", by_src)
+        self.assertIn("must-revalidate", by_src["/sw.js"].get("Cache-Control", ""))
+        self.assertIn("/version.json", by_src)
+        self.assertIn("must-revalidate", by_src["/version.json"].get("Cache-Control", ""))
+
+    def test_area_personale_e_base_html(self):
+        ap = Path("public/accessibilita.html").read_text(encoding="utf-8")
+        self.assertIn("apCheckUpdate", ap)
+        self.assertIn("apClearCache", ap)
+        self.assertIn("data-app-version", ap)
+        self.assertIn("app-update.js", ap)
+        self.assertIn("pwa-update.css", ap)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,5 +1,14 @@
 # Radar Benzina — Changelog
 
+## v1.0.1 — Aggiornamenti in-app e controllo versione (2026-12-26)
+
+### App (PWA) e aggiornamenti
+- Avviso automatico con finestra delle novità nello stile di Radar Benzina **solo** per chi apre l'app installata su mobile o desktop (mai per chi visita il sito dal browser)
+- Pulsante **Installa aggiornamento** che svuota le vecchie cache del Service Worker, attiva la nuova versione e ricarica l'app senza toccare preferiti, ricerche recenti o impostazioni
+- Nuovo riquadro **App e Aggiornamenti** nell'Area Personale con versione corrente, controllo manuale aggiornamenti, rilettura novità e pulsante **Ricarica cache app**
+- Generazione automatica di `public/version.json` e del nome cache versionato in `public/sw.js` durante la build (`scripts/build_pages.py`)
+- Regole `Cache-Control` dedicate in `vercel.json` per `/sw.js`, `/version.json` e `/manifest.webmanifest`
+
 ## v1.0.0 — Prima versione pubblica (2026-12-24)
 
 _La numerazione riparte da qui. Le versioni interne precedenti arrivavano alla 6.25.1._

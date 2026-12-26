@@ -41,7 +41,7 @@ class ConfigError(RadarError):
 # ──────────────────────────────────────────────────────────────────────────────
 
 # Versione centralizzata: aggiornare qui propaga a log, JSON del sito e template.html
-VERSIONE = "1.0.0"
+VERSIONE = "1.0.1"
 
 # URL MIMIT. Il vecchio dominio MISE rimanda a una pagina http non cifrata:
 # resta solo come riserva.

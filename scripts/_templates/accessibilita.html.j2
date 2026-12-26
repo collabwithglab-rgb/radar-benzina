@@ -386,7 +386,19 @@ window.highlightSetting = function(elementId) {
 
     <!-- ==================== 6. GESTIONE DATI ==================== -->
     <h3 class="faq-group-title" style="margin-top:48px">🛠️ Gestione Dati</h3>
-    
+
+    <!-- App e Aggiornamenti -->
+    <div class="ap-group" id="apUpdateGroup">
+      <h2>App e Aggiornamenti <span class="ap-upd-ver-pill">v{{ app_version }}</span></h2>
+      <p class="ap-hint">Radar Benzina si aggiorna da sola. Da qui puoi controllare subito se &egrave; uscita una nuova versione, rileggere le novit&agrave; o ricaricare i file in cache senza perdere preferiti n&eacute; impostazioni.</p>
+      <p class="ap-upd-status" id="apUpdateStatus" aria-live="polite">Versione corrente: v{{ app_version }}</p>
+      <div class="ap-upd-actions">
+        <button type="button" class="ap-upd-btn ap-upd-btn-primary" id="apCheckUpdate">Controlla aggiornamenti</button>
+        <button type="button" class="ap-upd-btn" id="apViewChangelog">Novit&agrave; v{{ app_version }}</button>
+        <button type="button" class="ap-upd-btn ap-upd-btn-cache" id="apClearCache">Ricarica cache app</button>
+      </div>
+    </div>
+
     <!-- Reset -->
     <style>
       .ap-btn-info summary::-webkit-details-marker { display: none; }

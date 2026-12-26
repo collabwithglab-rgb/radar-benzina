@@ -1,5 +1,23 @@
 [
   {
+    "id": "patch-1.0.1",
+    "version": "1.0.1",
+    "date": "2026-12-26",
+    "title": "Aggiornamenti automatici per l'app",
+    "radarino_msg": "Da oggi se hai installato l'app ti avviso io appena esce una novità! 🚀 Un tocco per installare l'aggiornamento e ripulire i file vecchi, senza perdere preferiti né impostazioni.",
+    "excerpt": "Chi usa Radar Benzina come app installata riceve un avviso con le novità ogni volta che esce una nuova versione, più un nuovo pannello nell'Area Personale per controllare gli aggiornamenti a mano.",
+    "body": [
+      "Finora l'app installata si aggiornava in silenzio in background: chi la apriva su telefono o computer non aveva modo di sapere che era uscita una patch né cosa fosse cambiato. Da questa versione compare una finestra dedicata nello stile di Radar Benzina, ma solo per chi usa l'app installata.",
+      "Con un tocco puoi installare la nuova versione e svuotare i vecchi file in cache, lasciando intatti preferiti, ricerche recenti e impostazioni salvate sul dispositivo. Nell'Area Personale trovi inoltre il nuovo riquadro App e Aggiornamenti per vedere la versione installata, rileggere le novità o forzare la pulizia della cache."
+    ],
+    "changes": [
+      { "type": "feature", "summary": "Avviso automatico con elenco novità per chi ha installato l'app su mobile o desktop" },
+      { "type": "feature", "summary": "Pulizia automatica della vecchia cache al clic su <code>Installa aggiornamento</code>, senza toccare preferiti o impostazioni" },
+      { "type": "feature", "summary": "Nuovo riquadro <code>App e Aggiornamenti</code> nell'Area Personale con controllo manuale e ricarica cache" },
+      { "type": "fix", "summary": "Gestione cache migliorata per <code>sw.js</code> e <code>version.json</code> così le nuove patch vengono rilevate subito" }
+    ]
+  },
+  {
     "id": "patch-1.0.0",
     "version": "1.0.0",
     "date": "2026-12-24",

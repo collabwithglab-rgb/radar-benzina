@@ -784,7 +784,7 @@
         var prefs = {};
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
-          if (k && k.indexOf('rb-') === 0) {
+          if (k && k.indexOf('rb-') === 0 && k !== 'rb-app-version' && k !== 'rb-app-build') {
             prefs[k] = localStorage.getItem(k);
           }
         }

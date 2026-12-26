@@ -167,7 +167,7 @@ def build() -> None:
     css_dir = ROOT / "public" / "css"
     css_files = [
         "tokens.css", "base.css", "components.css", "pages.css",
-        "tutorial.css", "hero.css", "support_assistant.css",
+        "tutorial.css", "hero.css", "support_assistant.css", "pwa-update.css",
     ]
     print("\nMinificazione CSS:")
     for css_name in css_files:
@@ -196,6 +196,62 @@ def build() -> None:
 
     # 3. Calcola asset_v sugli asset già compilati e minificati (100% idempotente)
     asset_v = _asset_version()
+
+    # 3b. Determina versione corrente e ultima patch da blog/patches.json (fallback core/config.py)
+    latest_patch: dict | None = None
+    patches_data: list[dict] = []
+    if PATCHES_FILE.exists():
+        patches_data = json.loads(PATCHES_FILE.read_text(encoding="utf-8"))
+        if patches_data:
+            latest_patch = dict(patches_data[0])
+            latest_patch["date_display"] = _format_date_it(latest_patch.get("date", ""))
+
+    if latest_patch and latest_patch.get("version"):
+        app_version = str(latest_patch["version"])
+    else:
+        cfg_path = ROOT / "core" / "config.py"
+        app_version = "1.0.0"
+        if cfg_path.exists():
+            m_ver = re.search(r'^VERSIONE\s*=\s*["\']([^"\']+)["\']', cfg_path.read_text(encoding="utf-8"), re.M)
+            if m_ver:
+                app_version = m_ver.group(1)
+
+    # 3c. Genera public/version.json per il controllo aggiornamenti in-app (idempotente)
+    version_payload = {
+        "version": app_version,
+        "build": asset_v,
+        "date": latest_patch.get("date", "") if latest_patch else "",
+        "date_display": latest_patch.get("date_display", "") if latest_patch else "",
+        "id": latest_patch.get("id", f"patch-{app_version}") if latest_patch else f"patch-{app_version}",
+        "title": latest_patch.get("title", f"Radar Benzina v{app_version}") if latest_patch else f"Radar Benzina v{app_version}",
+        "radarino_msg": latest_patch.get("radarino_msg", "") if latest_patch else "",
+        "excerpt": latest_patch.get("excerpt", "") if latest_patch else "",
+        "changes": latest_patch.get("changes", []) if latest_patch else [],
+        "url": f"/blog.html#{latest_patch.get('id', f'patch-{app_version}')}" if latest_patch else "/blog.html",
+    }
+    version_path = ROOT / "public" / "version.json"
+    version_text = json.dumps(version_payload, ensure_ascii=False, indent=2) + "\n"
+    if not version_path.exists() or version_path.read_text(encoding="utf-8") != version_text:
+        version_path.write_text(version_text, encoding="utf-8", newline="\n")
+    print(f"  ✓ public/version.json generated (v{app_version}, build={asset_v}).")
+
+    # 3d. Aggiorna CACHE_NAME in public/sw.js con versione e build (idempotente)
+    sw_path = ROOT / "public" / "sw.js"
+    if sw_path.exists():
+        sw_orig = sw_path.read_text(encoding="utf-8")
+        new_cache_name = f"rb-cache-{app_version}-{asset_v}"
+        sw_updated, count = re.subn(
+            r"const\s+CACHE_NAME\s*=\s*'rb-cache-[^']*';",
+            f"const CACHE_NAME = '{new_cache_name}';",
+            sw_orig,
+            count=1,
+        )
+        if count == 0:
+            print("  ! CACHE_NAME non trovato in public/sw.js, skip.", file=sys.stderr)
+        elif sw_updated != sw_orig:
+            sw_path.write_text(sw_updated, encoding="utf-8", newline="\n")
+            print(f"  ✓ public/sw.js CACHE_NAME → {new_cache_name}")
+
     built: list[str] = []
     errors: list[str] = []
 
@@ -204,13 +260,12 @@ def build() -> None:
             tmpl = env.get_template(page["template"])
             ctx = {k: v for k, v in page.items() if k not in ("template", "output")}
             ctx["asset_v"] = asset_v
+            ctx["app_version"] = app_version
 
             # Inietta le patch notes e gli articoli solo per la pagina blog
             if page.get("slug") == "blog":
-                if PATCHES_FILE.exists():
-                    patches = json.loads(PATCHES_FILE.read_text(encoding="utf-8"))
-                    for p in patches:
-                        p["date_display"] = _format_date_it(p["date"])
+                if patches_data:
+                    patches = [dict(p, date_display=_format_date_it(p["date"])) for p in patches_data]
                     ctx["patches"] = patches
                 else:
                     ctx["patches"] = []
@@ -249,6 +304,7 @@ def build() -> None:
                     "active_nav": "blog",
                     "use_search": False,
                     "asset_v": asset_v,
+                    "app_version": app_version,
                     "base_path": "..",  # articoli/ is one level below public/
                     "article_title": art["title"],
                     "article_subtitle": art["excerpt"],
