@@ -1,3 +1,5 @@
+<img src=".github/assets/logo.png" width="96" alt="Logo di Radar Benzina">
+
 # ⛽ Radar Benzina
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
