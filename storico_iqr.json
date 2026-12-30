@@ -1,24 +1,4 @@
 {
-  "2026-12-23": {
-    "SR_benzina": 0.0125,
-    "SR_gasolio": 0.021,
-    "CL_benzina": 0.02,
-    "CL_gasolio": 0.019,
-    "PA_benzina": 0.042,
-    "PA_gasolio": 0.04075,
-    "TP_benzina": 0.03125,
-    "TP_gasolio": 0.044,
-    "RG_benzina": 0.011,
-    "RG_gasolio": 0.011,
-    "CT_benzina": 0.041,
-    "CT_gasolio": 0.031,
-    "ME_benzina": 0.01,
-    "ME_gasolio": 0.01,
-    "AG_benzina": 0.01,
-    "AG_gasolio": 0.02,
-    "EN_benzina": 0.03025,
-    "EN_gasolio": 0.03525
-  },
   "2026-12-24": {
     "SR_benzina": 0.0145,
     "SR_gasolio": 0.0185,
@@ -138,5 +118,25 @@
     "AG_gasolio": 0.014,
     "EN_benzina": 0.0355,
     "EN_gasolio": 0.041
+  },
+  "2026-12-30": {
+    "SR_benzina": 0.02,
+    "SR_gasolio": 0.016,
+    "CL_benzina": 0.028,
+    "CL_gasolio": 0.016,
+    "PA_benzina": 0.042,
+    "PA_gasolio": 0.04,
+    "TP_benzina": 0.037,
+    "TP_gasolio": 0.048,
+    "RG_benzina": 0.011,
+    "RG_gasolio": 0.021,
+    "CT_benzina": 0.041,
+    "CT_gasolio": 0.041,
+    "ME_benzina": 0.009,
+    "ME_gasolio": 0.01,
+    "AG_benzina": 0.011,
+    "AG_gasolio": 0.017,
+    "EN_benzina": 0.036,
+    "EN_gasolio": 0.036
   }
 }
